@@ -195,7 +195,7 @@ class OrientationController {
           // Bottom-bar 상태 관리 (v2.0)
           bottomBarMode: 'auto',     // 'auto', 'full', 'compact', 'minimal', 'hidden'
           lastBottomBarMode: 'auto', // 이전 bottom-bar 모드 
-          bottomBarManager: null,    // BottomBarManager 인스턴스
+          layoutManager: null,       // LayoutManager 인스턴스 (구 bottomBarManager)
           
           // 모드별 설정 프리셋
           presets: {
@@ -217,8 +217,8 @@ class OrientationController {
           }
         };
         
-        // BottomBarManager 연결 설정
-        this.setupBottomBarConnection();
+        // LayoutManager 연결 설정
+        this.setupLayoutConnection();
       }
       
       this.initialized = true;
@@ -236,22 +236,22 @@ class OrientationController {
   }
   
   /**
-   * BottomBarManager 연결 설정 (v2.0)
+   * LayoutManager 연결 설정 (v2.0)
    */
-  setupBottomBarConnection() {
+  setupLayoutConnection() {
     try {
-      console.log('🔗 BottomBarManager 연결 설정 시작...');
+      console.log('🔗 LayoutManager 연결 설정 시작...');
       
-      // 전역 bottomBarManager가 있는지 확인
-      if (typeof window.bottomBarManager !== 'undefined') {
-        gameState.orientation.bottomBarManager = window.bottomBarManager;
+      // 전역 layoutManager가 있는지 확인
+      if (typeof window.layoutManager !== 'undefined') {
+        gameState.orientation.layoutManager = window.layoutManager;
         
-        // BottomBarManager가 활성화되어 있는지 확인
-        if (window.bottomBarManager.isEnabled && window.bottomBarManager.isEnabled()) {
-          // BottomBarManager에 orientation 변경 콜백 등록
-          if (typeof window.bottomBarManager.onModeChange === 'function') {
-            window.bottomBarManager.onModeChange((data) => {
-              console.log('📱 BottomBarManager 모드 변경:', data);
+        // LayoutManager가 활성화되어 있는지 확인
+        if (window.layoutManager.isEnabled && window.layoutManager.isEnabled()) {
+          // LayoutManager에 orientation 변경 콜백 등록
+          if (typeof window.layoutManager.onModeChange === 'function') {
+            window.layoutManager.onModeChange((data) => {
+              console.log('📱 LayoutManager 모드 변경:', data);
               
               // gameState에 모드 변경 반영
               if (gameState.orientation) {
@@ -263,38 +263,38 @@ class OrientationController {
             // 초기 모드 설정
             this.updateBottomBarMode();
             
-            console.log('✅ BottomBarManager 연결 완료');
+            console.log('✅ LayoutManager 연결 완료');
           } else {
-            console.log('ℹ️ BottomBarManager.onModeChange 메소드가 없음 (안전 모드)');
+            console.log('ℹ️ LayoutManager.onModeChange 메소드가 없음 (안전 모드)');
           }
         } else {
-          console.log('ℹ️ BottomBarManager가 비활성화됨 (안전 모드)');
+          console.log('ℹ️ LayoutManager가 비활성화됨 (안전 모드)');
         }
-      
         
-      } else {
-        // BottomBarManager가 아직 로드되지 않았을 경우 대기
+        
+        } else {
+        // LayoutManager가 아직 로드되지 않았을 경우 대기
         let attempts = 0;
         const maxAttempts = 50; // 5초 대기 (100ms × 50)
         
-        const waitForBottomBarManager = () => {
+        const waitForLayoutManager = () => {
           attempts++;
           
-          if (typeof window.bottomBarManager !== 'undefined') {
-            console.log(`✅ BottomBarManager 대기 완료 (${attempts}회 시도)`);
-            this.setupBottomBarConnection(); // 재귀 호출
+          if (typeof window.layoutManager !== 'undefined') {
+            console.log(`✅ LayoutManager 대기 완료 (${attempts}회 시도)`);
+            this.setupLayoutConnection(); // 재귀 호출
           } else if (attempts < maxAttempts) {
-            setTimeout(waitForBottomBarManager, 100);
+            setTimeout(waitForLayoutManager, 100);
           } else {
-            console.warn('⚠️ BottomBarManager 로드 대기 시간 초과');
+            console.warn('⚠️ LayoutManager 로드 대기 시간 초과');
           }
         };
         
-        waitForBottomBarManager();
-      }
-      
-    } catch (error) {
-      console.error('❌ BottomBarManager 연결 설정 실패:', error);
+        waitForLayoutManager();
+        }
+        
+        } catch (error) {
+        console.error('❌ LayoutManager 연결 설정 실패:', error);
     }
   }
 
@@ -742,13 +742,13 @@ class OrientationController {
         preset: preset
       });
       
-      // BottomBarManager가 있으면 모드 적용
-      if (orientation.bottomBarManager && typeof orientation.bottomBarManager.setMode === 'function') {
-        this.applyBottomBarMode(orientation.bottomBarManager, preset);
-      } else if (typeof window.bottomBarManager !== 'undefined') {
-        // 전역 bottomBarManager 사용
-        orientation.bottomBarManager = window.bottomBarManager;
-        this.applyBottomBarMode(window.bottomBarManager, preset);
+      // LayoutManager가 있으면 모드 적용
+      if (orientation.layoutManager && typeof orientation.layoutManager.setMode === 'function') {
+        this.applyLayoutMode(orientation.layoutManager, preset);
+      } else if (typeof window.layoutManager !== 'undefined') {
+        // 전역 layoutManager 사용
+        orientation.layoutManager = window.layoutManager;
+        this.applyLayoutMode(window.layoutManager, preset);
       }
       
       // Orientation 오버레이 표시/숨김 처리
@@ -757,51 +757,51 @@ class OrientationController {
       // 시각적 피드백 제공
       this.showOrientationFeedback(currentMode);
       
-    } catch (error) {
-      console.error('❌ Bottom-bar 모드 업데이트 실패:', error);
-    }
-  }
-  
-  /**
-   * BottomBarManager에 모드 적용
-   */
-  applyBottomBarMode(bottomBarManager, preset) {
+      } catch (error) {
+      console.error('❌ Layout 모드 업데이트 실패:', error);
+      }
+      }
+      
+      /**
+      * LayoutManager에 모드 적용
+      */
+      applyLayoutMode(layoutManager, preset) {
     try {
       // 모드별 처리
       if (preset.bottomBarMode === 'hidden') {
         // 세로모드: bottom-bar 숨김
-        if (bottomBarManager.bottomBar) {
-          bottomBarManager.bottomBar.style.display = 'none';
-          bottomBarManager.bottomBar.classList.add('orientation-hidden');
+        if (layoutManager.bottomBar) {
+          layoutManager.bottomBar.style.display = 'none';
+          layoutManager.bottomBar.classList.add('orientation-hidden');
         }
       } else if (preset.bottomBarMode === 'auto') {
         // 가로모드: 자동 크기 조절
-        if (bottomBarManager.bottomBar) {
-          bottomBarManager.bottomBar.style.display = '';
-          bottomBarManager.bottomBar.classList.remove('orientation-hidden');
+        if (layoutManager.bottomBar) {
+          layoutManager.bottomBar.style.display = '';
+          layoutManager.bottomBar.classList.remove('orientation-hidden');
         }
         
         // 동적 계산 재실행
-        if (typeof bottomBarManager.calculateOptimalHeight === 'function') {
-          bottomBarManager.calculateOptimalHeight();
+        if (typeof layoutManager.calculateOptimalHeight === 'function') {
+          layoutManager.calculateOptimalHeight();
         }
       } else {
         // 특정 모드 강제 설정
-        if (bottomBarManager.bottomBar) {
-          bottomBarManager.bottomBar.style.display = '';
-          bottomBarManager.bottomBar.classList.remove('orientation-hidden');
+        if (layoutManager.bottomBar) {
+          layoutManager.bottomBar.style.display = '';
+          layoutManager.bottomBar.classList.remove('orientation-hidden');
         }
         
-        if (typeof bottomBarManager.setMode === 'function') {
-          bottomBarManager.setMode(preset.bottomBarMode);
+        if (typeof layoutManager.setMode === 'function') {
+          layoutManager.setMode(preset.bottomBarMode);
         }
       }
       
-      console.log('✅ BottomBarManager 모드 적용 완료:', preset.bottomBarMode);
+      console.log('✅ LayoutManager 모드 적용 완료:', preset.bottomBarMode);
       
-    } catch (error) {
-      console.error('❌ BottomBarManager 모드 적용 실패:', error);
-    }
+      } catch (error) {
+      console.error('❌ LayoutManager 모드 적용 실패:', error);
+      }
   }
   
   /**
