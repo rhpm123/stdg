@@ -1,0 +1,307 @@
+ /* ============================================
+    틀린그림찾기 게임 - 네비게이션 컴포넌트
+    ============================================
+    
+    @author Shrimp Task Manager
+    @version 1.0.0
+    @description 모든 네비게이션 컴포넌트 스타일
+    ============================================ */
+ 
+ /* ============================================
+    사이드바 네비게이션 컴포넌트
+    ============================================ */
+ .right-sidebar {
+   background: linear-gradient(135deg, rgba(102, 126, 234, 0.95), rgba(118, 75, 162, 0.95));
+   color: white;
+   backdrop-filter: blur(10px);
+   -webkit-backdrop-filter: blur(10px);
+   border-left: 1px solid rgba(255, 255, 255, 0.1);
+   padding: var(--game-spacing-md);
+   display: flex;
+   flex-direction: column;
+   gap: var(--game-spacing-lg);
+ }
+ 
+ /* 사이드바 섹션들 */
+ .sidebar-section {
+   display: flex;
+   flex-direction: column;
+   gap: var(--game-spacing-sm);
+   padding: var(--game-spacing-md);
+   background: rgba(255, 255, 255, 0.1);
+   border-radius: var(--game-border-radius);
+   border: 1px solid rgba(255, 255, 255, 0.1);
+ }
+ 
+ .sidebar-section h4 {
+   margin: 0 0 var(--game-spacing-sm) 0;
+   font-size: 0.9rem;
+   font-weight: 600;
+   color: rgba(255, 255, 255, 0.9);
+   text-align: center;
+   text-transform: uppercase;
+   letter-spacing: 0.5px;
+ }
+ 
+ /* 사이드바 통계 섹션 */
+ .sidebar-stats {
+   flex-direction: column;
+   gap: var(--game-spacing-sm);
+ }
+ 
+ .sidebar-stats .game-stats {
+   display: flex;
+   flex-direction: column;
+   gap: var(--game-spacing-xs);
+   align-items: stretch;
+ }
+ 
+ .sidebar-stats .stat-value {
+   background: rgba(255, 255, 255, 0.1);
+   backdrop-filter: blur(5px);
+   -webkit-backdrop-filter: blur(5px);
+   border-radius: var(--game-border-radius-small);
+   padding: var(--game-spacing-sm);
+   transition: all var(--game-transition-fast);
+   border: 1px solid rgba(255, 255, 255, 0.1);
+   text-align: center;
+   min-height: 45px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   flex-direction: column;
+   gap: 2px;
+ }
+ 
+ /* 사이드바용 통계 아이템 중요도별 스타일 */
+ .sidebar-stats .stat-value:has(#score) {
+   background: linear-gradient(135deg, rgba(255, 193, 7, 0.25), rgba(255, 152, 0, 0.25));
+   border-color: rgba(255, 193, 7, 0.5);
+   box-shadow: 0 4px 12px rgba(255, 193, 7, 0.2);
+   font-weight: 700;
+   font-size: 1.1rem;
+   color: #FFD54F;
+   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+ }
+ 
+ .sidebar-stats .stat-value:has(#timer) {
+   background: linear-gradient(135deg, rgba(33, 150, 243, 0.25), rgba(3, 169, 244, 0.25));
+   border-color: rgba(33, 150, 243, 0.5);
+   box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
+   font-weight: 600;
+   font-size: 1rem;
+   color: #64B5F6;
+   font-family: 'Courier New', monospace;
+ }
+ 
+ .sidebar-stats .stat-value:has(#found) {
+   background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(139, 195, 74, 0.2));
+   border-color: rgba(76, 175, 80, 0.4);
+   color: #81C784;
+   font-weight: 600;
+   font-size: 0.9rem;
+ }
+ 
+ .sidebar-stats .stat-value:has(#lives) {
+   background: linear-gradient(135deg, rgba(244, 67, 54, 0.2), rgba(233, 30, 99, 0.2));
+   border-color: rgba(244, 67, 54, 0.4);
+   color: #EF5350;
+   font-weight: 600;
+   font-size: 0.9rem;
+ }
+ 
+ .sidebar-stats .stat-value:hover {
+   background: rgba(255, 255, 255, 0.2);
+   transform: translateX(-2px);
+   box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+ }
+ 
+ /* 사이드바 진행바 섹션 */
+ .sidebar-progress {
+   flex-direction: column;
+   gap: var(--game-spacing-sm);
+ }
+ 
+ .sidebar-progress .progress-bar {
+   width: 100%;
+   height: 8px;
+   background: rgba(255, 255, 255, 0.2);
+   border-radius: var(--game-border-radius-small);
+   overflow: hidden;
+ }
+ 
+ .sidebar-progress .progress-fill {
+   height: 100%;
+   background: var(--game-success-gradient);
+   transition: width var(--game-transition-normal);
+   border-radius: var(--game-border-radius-small);
+ }
+ 
+ /* 사이드바 컴트롤 섹션 */
+ .sidebar-controls {
+   flex-direction: column;
+   gap: var(--game-spacing-sm);
+ }
+ 
+ .sidebar-controls .game-controls {
+   display: flex;
+   flex-direction: column;
+   gap: var(--game-spacing-xs);
+   align-items: stretch;
+ }
+ 
+ .sidebar-controls .control-btn {
+   width: 100%;
+   padding: var(--game-spacing-sm) var(--game-spacing-md);
+   border: none;
+   border-radius: var(--game-border-radius-small);
+   background: rgba(255, 255, 255, 0.1);
+   color: white;
+   font-weight: 500;
+   font-size: 0.9rem;
+   transition: all var(--game-transition-fast);
+   cursor: pointer;
+   border: 1px solid rgba(255, 255, 255, 0.1);
+   min-height: 40px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+ }
+ 
+ .sidebar-controls .control-btn:hover {
+   background: rgba(255, 255, 255, 0.2);
+   transform: translateX(-2px);
+   box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+ }
+ 
+ .sidebar-controls .control-btn:active {
+   transform: translateX(0);
+   box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.2);
+ }
+ 
+ .sidebar-controls .control-btn:disabled {
+   opacity: 0.5;
+   cursor: not-allowed;
+   transform: none;
+ }
+ 
+ /* ============================================
+    네비게이션 사이드바 애니메이션
+    ============================================ */
+ .sidebar-animation {
+   position: fixed;
+   top: 0;
+   right: 0;
+   height: 100vh;
+   z-index: 1000;
+   transition: transform var(--game-transition-normal), opacity var(--game-transition-normal);
+   opacity: 1;
+   transform: translateX(0);
+ }
+ 
+ .sidebar-animation.hidden {
+   transform: translateX(100%);
+   opacity: 0;
+ }
+ 
+ .sidebar-animation.visible {
+   transform: translateX(0);
+   opacity: 1;
+ }
+ 
+ .sidebar-animation.slide-in {
+   transform: translateX(100%);
+   opacity: 0;
+ }
+ 
+ .sidebar-animation.slide-out {
+   transform: translateX(0);
+   opacity: 1;
+ }
+ 
+ /* ============================================
+    브레드크럼 네비게이션
+    ============================================ */
+ .breadcrumb {
+   display: flex;
+   align-items: center;
+   gap: var(--game-spacing-xs);
+   margin-bottom: var(--game-spacing-md);
+   padding: var(--game-spacing-sm) var(--game-spacing-md);
+   background: rgba(255, 255, 255, 0.1);
+   border-radius: var(--game-border-radius-sm);
+   font-size: 0.85rem;
+ }
+ 
+ .breadcrumb-item {
+   color: rgba(255, 255, 255, 0.7);
+   text-decoration: none;
+   transition: all var(--game-transition-fast);
+ }
+ 
+ .breadcrumb-item:hover {
+   color: white;
+ }
+ 
+ .breadcrumb-item.active {
+   color: white;
+   font-weight: 600;
+ }
+ 
+ .breadcrumb-separator {
+   color: rgba(255, 255, 255, 0.5);
+   font-size: 0.7rem;
+ }
+ 
+ /* ============================================
+    모바일 네비게이션 반응형
+    ============================================ */
+ @media (max-width: 768px) {
+   .right-sidebar {
+     position: fixed;
+     top: 0;
+     right: -100%;
+     height: 100vh;
+     width: 280px;
+     z-index: 1000;
+     transition: right var(--game-transition-normal);
+   }
+   
+   .right-sidebar.active {
+     right: 0;
+   }
+   
+   .sidebar-section {
+     padding: var(--game-spacing-sm);
+   }
+   
+   .sidebar-stats .stat-value {
+     min-height: 40px;
+   }
+ }
+ 
+ @media (max-width: 480px) {
+   .right-sidebar {
+     width: 100%;
+     right: -100%;
+   }
+   
+   .sidebar-section {
+     padding: var(--game-spacing-xs);
+   }
+   
+   .sidebar-section h4 {
+     font-size: 0.8rem;
+   }
+   
+   .sidebar-stats .stat-value {
+     min-height: 35px;
+     font-size: 0.8rem;
+   }
+   
+   .sidebar-controls .control-btn {
+     min-height: 35px;
+     font-size: 0.8rem;
+   }
+ }
+ 

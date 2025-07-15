@@ -1,0 +1,176 @@
+ /* ============================================
+    틀린그림찾기 게임 - 메시지 시스템 컴포넌트
+    ============================================
+    
+    @author Shrimp Task Manager
+    @version 1.0.0
+    @description 모든 메시지 시스템 스타일 컴포넌트
+    ============================================ */
+ 
+ /* ============================================
+    게임 컴트롤 및 메시지 시스템
+    ============================================ */
+ .game-controls {
+   display: flex;
+   flex-direction: row;
+   flex-wrap: wrap;
+   gap: 4px;
+   justify-content: center;
+   align-items: center;
+ }
+ 
+ .message-area {
+   margin-top: var(--game-spacing-xs);
+ }
+ 
+ .sidebar-message {
+   padding: 4px 8px;
+   border-radius: 4px;
+   margin: 2px 0;
+   font-size: 11px;
+   text-align: center;
+   animation: slideIn var(--game-animation-fast) ease-out;
+ }
+ 
+ .error-msg {
+   background-color: rgba(231, 76, 60, 0.9);
+   color: white;
+   border-left: 3px solid #e74c3c;
+ }
+ 
+ .success-msg {
+   background-color: rgba(39, 174, 96, 0.9);
+   color: white;
+   border-left: 3px solid #27ae60;
+ }
+ 
+ .loading-msg {
+   background-color: rgba(52, 152, 219, 0.9);
+   color: white;
+   border-left: 3px solid #3498db;
+   animation: pulse 1.5s ease-in-out infinite alternate;
+ }
+ 
+ /* ============================================
+    상태 메시지 스타일
+    ============================================ */
+ .error {
+   background-color: var(--game-color-error);
+   color: white;
+   padding: var(--game-spacing-md);
+   border-radius: var(--game-border-radius-sm);
+   margin: var(--game-spacing-lg) 0;
+   text-align: center;
+ }
+ 
+ .success {
+   background-color: var(--game-color-success);
+   color: white;
+   padding: var(--game-spacing-md);
+   border-radius: var(--game-border-radius-sm);
+   margin: var(--game-spacing-lg) 0;
+   text-align: center;
+ }
+ 
+ /* ============================================
+    알림 메시지 스타일
+    ============================================ */
+ .info-msg {
+   background-color: rgba(52, 152, 219, 0.9);
+   color: white;
+   border-left: 3px solid #3498db;
+   padding: 8px 12px;
+   border-radius: 4px;
+   margin: 4px 0;
+   font-size: 12px;
+   text-align: center;
+ }
+ 
+ .warning-msg {
+   background-color: rgba(255, 193, 7, 0.9);
+   color: #333;
+   border-left: 3px solid #ffc107;
+   padding: 8px 12px;
+   border-radius: 4px;
+   margin: 4px 0;
+   font-size: 12px;
+   text-align: center;
+ }
+ 
+ /* ============================================
+    애니메이션 효과
+    ============================================ */
+ @keyframes slideIn {
+   from {
+     opacity: 0;
+     transform: translateY(-10px);
+   }
+   to {
+     opacity: 1;
+     transform: translateY(0);
+   }
+ }
+ 
+ @keyframes pulse {
+   0% {
+     opacity: 0.7;
+   }
+   100% {
+     opacity: 1;
+   }
+ }
+ 
+ @keyframes fadeIn {
+   from {
+     opacity: 0;
+   }
+   to {
+     opacity: 1;
+   }
+ }
+ 
+ @keyframes fadeOut {
+   from {
+     opacity: 1;
+   }
+   to {
+     opacity: 0;
+   }
+ }
+ 
+ /* ============================================
+    메시지 반응형 스타일
+    ============================================ */
+ @media (max-width: 768px) {
+   .message-area {
+     margin-top: var(--game-spacing-sm);
+   }
+   
+   .sidebar-message {
+     font-size: 10px;
+     padding: 3px 6px;
+   }
+   
+   .error, .success {
+     padding: var(--game-spacing-sm);
+     font-size: 14px;
+   }
+ }
+ 
+ @media (max-width: 480px) {
+   .sidebar-message {
+     font-size: 9px;
+     padding: 2px 4px;
+   }
+   
+   .error, .success {
+     padding: var(--game-spacing-xs);
+     font-size: 12px;
+   }
+   
+   .info-msg, .warning-msg {
+     font-size: 11px;
+     padding: 6px 8px;
+   }
+ }
+ 

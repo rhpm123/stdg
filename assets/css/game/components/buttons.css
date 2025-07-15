@@ -1,0 +1,156 @@
+ /* ============================================
+    틀린그림찾기 게임 - 버튼 컴포넌트
+    ============================================
+    
+    @author Shrimp Task Manager
+    @version 1.0.0
+    @description 모든 버튼 스타일 컴포넌트
+    ============================================ */
+ 
+ /* ============================================
+    기본 버튼 스타일
+    ============================================ */
+ .control-btn {
+   padding: 2px var(--game-spacing-xs);
+   margin: 0;
+   border: none;
+   border-radius: var(--game-border-radius-small);
+   font-size: 10px;
+   font-weight: 500;
+   cursor: pointer;
+   transition: all var(--game-transition-fast);
+   text-decoration: none;
+   display: inline-block;
+   text-align: center;
+   min-height: 24px;
+   line-height: 1.2;
+   white-space: nowrap;
+   flex-shrink: 0;
+ }
+ 
+ .control-btn:hover {
+   transform: translateY(-1px);
+   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+ }
+ 
+ .control-btn:active {
+   transform: translateY(0);
+ }
+ 
+ .control-btn:disabled {
+   opacity: 0.6;
+   cursor: not-allowed;
+   transform: none !important;
+ }
+ 
+ /* ============================================
+    버튼 비지어리언트 스타일
+    ============================================ */
+ .btn-primary {
+   background-color: var(--game-color-primary);
+   color: white;
+ }
+ 
+ .btn-primary:hover {
+   background-color: var(--game-color-primary-dark);
+   transform: translateY(-2px);
+ }
+ 
+ .btn-secondary {
+   background-color: var(--game-color-secondary);
+   color: white;
+ }
+ 
+ .btn-secondary:hover {
+   background-color: var(--game-color-secondary-dark);
+ }
+ 
+ .btn-primary-large {
+   background-color: var(--game-color-primary);
+   color: white;
+   padding: 12px 24px;
+   font-size: 16px;
+   font-weight: 600;
+   min-height: 48px;
+   border-radius: 8px;
+   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+ }
+ 
+ .btn-primary-large:hover {
+   background-color: var(--game-color-primary-dark);
+   transform: translateY(-3px);
+   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+ }
+ 
+ /* ============================================
+    특수 버튼 스타일
+    ============================================ */
+ .hint-btn-compact {
+   background: rgba(255, 193, 7, 0.15);
+   backdrop-filter: blur(5px);
+   -webkit-backdrop-filter: blur(5px);
+   border: 1px solid rgba(255, 193, 7, 0.3);
+   border-radius: var(--game-border-radius-small);
+   padding: var(--game-spacing-xs) var(--game-spacing-sm);
+   font-size: 0.85rem;
+   font-weight: 500;
+   color: #FFD54F;
+   cursor: pointer;
+   transition: all var(--game-transition-fast);
+   min-height: calc(var(--dynamic-bottom-bar-height, 55px) * 0.7);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   margin-left: 8px;
+   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+ }
+ 
+ .hint-btn-compact:hover {
+   background: rgba(255, 193, 7, 0.25);
+   border-color: rgba(255, 193, 7, 0.5);
+   transform: translateY(-1px);
+   box-shadow: 0 2px 8px rgba(255, 193, 7, 0.3);
+ }
+ 
+ .hint-btn-compact:disabled {
+   opacity: 0.5;
+   cursor: not-allowed;
+   transform: none !important;
+ }
+ 
+ /* ============================================
+    게임 컴트롤 패널 버튼
+    ============================================ */
+ #gameControls {
+   position: fixed;
+   top: var(--game-spacing-lg);
+   right: var(--game-spacing-lg);
+   display: flex;
+   flex-direction: column;
+   gap: var(--game-spacing-sm);
+   z-index: 1001;
+ }
+ 
+ #gameControls button {
+   padding: var(--game-spacing-sm) var(--game-spacing-md);
+   background: var(--game-white-90);
+   border: 2px solid #4CAF50;
+   border-radius: var(--game-border-radius-md);
+   font-size: 14px;
+   font-weight: bold;
+   cursor: pointer;
+   transition: all var(--game-animation-fast) ease;
+   box-shadow: var(--game-shadow-sm);
+ }
+ 
+ #gameControls button:hover {
+   background: #4CAF50;
+   color: white;
+   transform: translateY(-2px);
+   box-shadow: var(--game-shadow-md);
+ }
+ 
+ #gameControls button:active {
+   transform: translateY(0);
+ }
+ 

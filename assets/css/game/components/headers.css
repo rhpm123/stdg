@@ -1,0 +1,145 @@
+ /* ============================================
+    틀린그림찾기 게임 - 헤더 컴포넌트
+    ============================================
+    
+    @author Shrimp Task Manager
+    @version 1.0.0
+    @description 모든 헤더 컴포넌트 스타일
+    ============================================ */
+ 
+ /* ============================================
+    상단 헤더 컴포넌트 (모던한 글래스 효과)
+    ============================================ */
+ .game-header-top {
+   background: linear-gradient(135deg, rgba(102, 126, 234, 0.95), rgba(118, 75, 162, 0.95));
+   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+ }
+ 
+ .game-header {
+   flex: 1;
+   text-align: center;
+ }
+ 
+ .game-title {
+   font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+   font-weight: 700;
+   margin: 0;
+   color: white;
+   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+   letter-spacing: 0.5px;
+ }
+ 
+ /* ============================================
+    사용자 섹션 (상단 헤더용)
+    ============================================ */
+ .user-section {
+   /* base.css에서 기본 스타일 정의됨 */
+   color: white;
+   min-width: 200px;
+   text-align: right;
+ }
+ 
+ .user-section .user-info {
+   display: flex;
+   align-items: center;
+   justify-content: flex-end;
+   gap: var(--game-spacing-sm);
+ }
+ 
+ .user-section .user-name {
+   font-size: 0.9rem;
+   font-weight: 600;
+   opacity: 0.95;
+ }
+ 
+ .user-section .user-level {
+   font-size: 0.8rem;
+   opacity: 0.85;
+   background: rgba(255, 255, 255, 0.2);
+   padding: 2px 8px;
+   border-radius: 12px;
+   backdrop-filter: blur(5px);
+ }
+ 
+ .user-section .user-score {
+   font-size: 0.85rem;
+   font-weight: 500;
+   opacity: 0.9;
+   margin-top: 2px;
+ }
+ 
+ /* ============================================
+    헤더 버튼 스타일
+    ============================================ */
+ .header-action-btn {
+   padding: 6px 12px;
+   background: rgba(255, 255, 255, 0.1);
+   border: 1px solid rgba(255, 255, 255, 0.2);
+   border-radius: 6px;
+   color: white;
+   font-size: 0.85rem;
+   font-weight: 500;
+   cursor: pointer;
+   transition: all var(--game-transition-fast);
+   backdrop-filter: blur(5px);
+ }
+ 
+ .header-action-btn:hover {
+   background: rgba(255, 255, 255, 0.2);
+   border-color: rgba(255, 255, 255, 0.3);
+   transform: translateY(-1px);
+ }
+ 
+ .header-action-btn:active {
+   transform: translateY(0);
+ }
+ 
+ /* ============================================
+    반응형 헤더 스타일
+    ============================================ */
+ @media (max-width: 768px) {
+   .game-header-top {
+     padding: var(--game-spacing-sm);
+   }
+   
+   .game-title {
+     font-size: 1.1rem;
+   }
+   
+   .user-section {
+     min-width: auto;
+     flex-direction: column;
+     align-items: flex-end;
+   }
+   
+   .user-section .user-info {
+     flex-direction: column;
+     gap: 2px;
+   }
+   
+   .header-action-btn {
+     padding: 4px 8px;
+     font-size: 0.8rem;
+   }
+ }
+ 
+ @media (max-width: 480px) {
+   .game-header-top {
+     padding: var(--game-spacing-xs);
+   }
+   
+   .game-title {
+     font-size: 1rem;
+     letter-spacing: 0.3px;
+   }
+   
+   .user-section {
+     font-size: 0.8rem;
+   }
+   
+   .user-section .user-level {
+     font-size: 0.7rem;
+     padding: 1px 6px;
+   }
+ }
+ 
