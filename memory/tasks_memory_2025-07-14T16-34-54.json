@@ -60,9 +60,7 @@
           "lineEnd": 200
         },
         {
-          "path": "assets/js/bottom-bar-manager.js",
-          "type": "REFERENCE",
-          "description": "삭제된 파일의 기능 참조",
+          
           "lineStart": 1,
           "lineEnd": 100
         }

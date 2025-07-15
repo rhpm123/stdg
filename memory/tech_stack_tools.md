@@ -33,7 +33,7 @@ assets/js/
 ├── game-logic.js           (864라인) - 핵심 게임 로직
 ├── game-state.js           (267라인) - 상태 관리
 ├── orientation-controller.js (1170라인) - 화면 방향 제어
-├── bottom-bar-manager.js   (149라인) - UI 하단 바 관리
+
 ├── answer-display.js       (517라인) - 정답 표시 시스템
 ├── click-handler.js        (548라인) - 클릭 이벤트 처리
 ├── health-bar-system.js    (295라인) - 체력 시스템

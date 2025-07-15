@@ -79,7 +79,7 @@ const supabase = createClient(supabaseUrl, supabaseKey);
 ```
 modified:   WebGUI.md
 deleted:    api/index.js
-modified:   assets/js/bottom-bar-manager.js
+
 modified:   assets/js/cache-buster.js  
 modified:   assets/js/game-state.js
 modified:   assets/js/orientation-controller.js
