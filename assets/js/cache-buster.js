@@ -190,8 +190,8 @@ class CacheBuster {
     // 2. DOM 요소 상태 확인
     this.checkDOMElements();
     
-    // 3. BottomBarManager 상태 확인
-    this.checkBottomBarManager();
+    // 3. LayoutManager 상태 확인
+    this.checkLayoutManager();
     
     // 4. CSS 규칙 적용 상태 확인
     this.checkCSSRules();
@@ -251,14 +251,14 @@ class CacheBuster {
   }
 
   /**
-   * BottomBarManager 상태 확인
+   * LayoutManager 상태 확인
    */
-  checkBottomBarManager() {
-    console.log('\n🔧 3. BottomBarManager 상태 확인');
+  checkLayoutManager() {
+    console.log('\n🔧 3. LayoutManager 상태 확인');
     
-    if (window.bottomBarManager) {
-      const manager = window.bottomBarManager;
-      console.log('  ✅ BottomBarManager 존재');
+    if (window.layoutManager) {
+      const manager = window.layoutManager;
+      console.log('  ✅ LayoutManager 존재');
       console.log(`     enabled: ${manager.enabled}`);
       console.log(`     minHeight: ${manager.minHeight}px`);
       console.log(`     maxHeight: ${manager.maxHeight}px`);
@@ -268,11 +268,16 @@ class CacheBuster {
       try {
         const optimalHeight = manager.calculateOptimalHeight();
         console.log(`     계산된 최적 높이: ${optimalHeight}px`);
+        
+        // bottomBar 요소 확인
+        if (manager.bottomBar) {
+          console.log(`     현재 크기: ${manager.bottomBar.offsetWidth}×${manager.bottomBar.offsetHeight}px`);
+        }
       } catch (error) {
         console.log(`     ❌ 높이 계산 오류: ${error.message}`);
       }
     } else {
-      console.log('  ❌ BottomBarManager를 찾을 수 없음');
+      console.log('  ❌ LayoutManager를 찾을 수 없음');
     }
   }
 
