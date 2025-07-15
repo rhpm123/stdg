@@ -43,7 +43,7 @@ let gameState = {
     // Bottom-bar 상태 관리 (v2.0)
     bottomBarMode: 'auto',     // 'auto', 'full', 'compact', 'minimal', 'hidden'
     lastBottomBarMode: 'auto', // 이전 bottom-bar 모드 
-    bottomBarManager: null,    // BottomBarManager 인스턴스
+    layoutManager: null,       // LayoutManager 인스턴스 (구 bottomBarManager)
     
     // 모드별 설정 프리셋
     presets: {
