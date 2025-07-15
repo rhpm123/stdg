@@ -167,7 +167,7 @@
      * @param {number} maxRetries - 최대 재시도 횟수
      * @returns {Promise<boolean>} - 모든 모듈 로드 완료 여부
      */
-    waitForModules(requiredModules, maxRetries = 50) {
+    waitForModules(requiredModules, maxRetries = 150) {
       return new Promise((resolve) => {
         let retries = 0;
         
@@ -175,25 +175,44 @@
           const missing = requiredModules.filter(name => !this.isReady(name));
           
           if (missing.length === 0) {
-            console.log('✅ 모든 필수 모듈 로드 완료');
+            console.log('✅ 모든 필수 모듈 로드 완료', { 
+              소요시간: `${retries * 100}ms`, 
+              로드된모듈: requiredModules 
+            });
             resolve(true);
             return;
           }
           
           retries++;
           if (retries >= maxRetries) {
-            console.error(`❌ 모듈 로드 타임아웃 (누락: [${missing.join(', ')}])`);
+            const timeoutDuration = (maxRetries * 100) / 1000;
+            console.error(`❌ 모듈 로드 타임아웃 (${timeoutDuration}초 초과)`);
+            console.error('타임아웃 상세 정보:', {
+              누락모듈: missing,
+              전체모듈: requiredModules,
+              시도횟수: `${retries}/${maxRetries}`,
+              예상시간: `${timeoutDuration}초`,
+              실제소요시간: `${retries * 100}ms`
+            });
+            
+            // 누락된 모듈의 상세 정보 추가
+            missing.forEach(moduleName => {
+              const deps = this.dependencies.get(moduleName) || [];
+              const missingDeps = deps.filter(dep => !this.isReady(dep));
+              console.error(`  ❌ ${moduleName}: 누락된 의존성 [${missingDeps.join(', ')}]`);
+            });
+            
             resolve(false);
             return;
           }
           
           console.log(`⏳ 모듈 대기 중... (${retries}/${maxRetries}) 누락: [${missing.join(', ')}]`);
           setTimeout(checkModules, 100);
-        };
-        
-        checkModules();
-      });
-    }
+          };
+          
+          checkModules();
+          });
+          }
   }
   
   // 전역 인스턴스 생성
