@@ -17,8 +17,8 @@ class ForceJSExecution {
     console.log('🔍 JavaScript 실행 상태 완전 점검 시작...');
     console.log('='.repeat(60));
     
-    // 1. BottomBarManager 존재 확인
-    this.checkBottomBarManager();
+    // 1. LayoutManager 존재 확인
+    this.checkLayoutManager();
     
     // 2. CSS 변수 설정 상태 확인
     this.checkCSSVariables();
@@ -34,14 +34,14 @@ class ForceJSExecution {
   }
 
   /**
-   * BottomBarManager 상태 상세 확인
+   * LayoutManager 상태 상세 확인
    */
-  checkBottomBarManager() {
-    console.log('\n🤖 1. BottomBarManager 상태 확인');
+  checkLayoutManager() {
+    console.log('\n🤖 1. LayoutManager 상태 확인');
     
-    if (window.bottomBarManager) {
-      const manager = window.bottomBarManager;
-      console.log('  ✅ BottomBarManager 존재');
+    if (window.layoutManager) {
+      const manager = window.layoutManager;
+      console.log('  ✅ LayoutManager 존재');
       console.log(`     enabled: ${manager.enabled}`);
       console.log(`     minHeight: ${manager.minHeight}px`);
       console.log(`     maxHeight: ${manager.maxHeight}px`);
@@ -57,7 +57,7 @@ class ForceJSExecution {
       
       return true;
     } else {
-      console.log('  ❌ BottomBarManager 존재하지 않음');
+      console.log('  ❌ LayoutManager 존재하지 않음');
       return false;
     }
   }
@@ -122,29 +122,39 @@ class ForceJSExecution {
   }
 
   /**
-   * BottomBarManager 강제 초기화
+   * LayoutManager 강제 초기화
    */
-  forceInitializeBottomBarManager() {
-    console.log('💪 BottomBarManager 강제 초기화 시작...');
+  forceInitializeLayoutManager() {
+    console.log('💪 LayoutManager 강제 초기화 시작...');
     
     try {
       // 기존 인스턴스가 있다면 정리
-      if (window.bottomBarManager) {
-        console.log('🧹 기존 BottomBarManager 정리 중...');
-        window.bottomBarManager.destroy();
+      if (window.layoutManager) {
+        console.log('🧹 기존 LayoutManager 정리 중...');
+        if (typeof window.layoutManager.destroy === 'function') {
+          window.layoutManager.destroy();
+        }
       }
-
+  
       // 새 인스턴스 생성
-      console.log('🆕 새 BottomBarManager 인스턴스 생성 중...');
-      window.bottomBarManager = new BottomBarManager();
-      
-      // 초기화 강제 실행
-      window.bottomBarManager.initialize();
-      
-      console.log('✅ BottomBarManager 강제 초기화 완료');
-      return true;
+      console.log('🆕 새 LayoutManager 인스턴스 생성 중...');
+      // LayoutManager 생성자가 존재하는지 확인
+      if (typeof LayoutManager !== 'undefined') {
+        window.layoutManager = new LayoutManager();
+        
+        // 초기화 강제 실행
+        if (typeof window.layoutManager.initialize === 'function') {
+          window.layoutManager.initialize();
+        }
+        
+        console.log('✅ LayoutManager 강제 초기화 완료');
+        return true;
+      } else {
+        console.log('❌ LayoutManager 클래스를 찾을 수 없음');
+        return false;
+      }
     } catch (error) {
-      console.error('❌ BottomBarManager 강제 초기화 실패:', error);
+      console.error('❌ LayoutManager 강제 초기화 실패:', error);
       return false;
     }
   }
@@ -232,8 +242,8 @@ class ForceJSExecution {
     // Step 1: 상태 점검
     this.checkExecutionStatus();
     
-    // Step 2: BottomBarManager 강제 초기화
-    const initSuccess = this.forceInitializeBottomBarManager();
+    // Step 2: LayoutManager 강제 초기화
+    const initSuccess = this.forceInitializeLayoutManager();
     
     // Step 3: CSS 변수 강제 설정
     const cssSuccess = this.forceCSSVariables();
@@ -294,7 +304,7 @@ window.forceJSExecution = new ForceJSExecution();
 window.forceUtils = {
   checkStatus: () => window.forceJSExecution.checkExecutionStatus(),
   forceAll: () => window.forceJSExecution.executeForceAll(),
-  forceInit: () => window.forceJSExecution.forceInitializeBottomBarManager(),
+  forceInit: () => window.forceJSExecution.forceInitializeLayoutManager(),
   forceCss: () => window.forceJSExecution.forceCSSVariables(),
   forceReflow: () => window.forceJSExecution.forceDOMReflow(),
   verify: () => window.forceJSExecution.verifyExecution()
@@ -304,6 +314,6 @@ console.log('🛠️ JavaScript 강제 실행 도구 로드 완료');
 console.log('사용법:');
 console.log('  - forceUtils.checkStatus(): 상태 점검');
 console.log('  - forceUtils.forceAll(): 모든 단계 강제 실행 (추천!)');
-console.log('  - forceUtils.forceInit(): BottomBarManager 강제 초기화');
+console.log('  - forceUtils.forceInit(): LayoutManager 강제 초기화');
 console.log('  - forceUtils.forceCss(): CSS 변수 강제 설정');
 console.log('  - forceUtils.verify(): 결과 검증'); 
