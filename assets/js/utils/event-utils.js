@@ -368,4 +368,4 @@ if (typeof window !== 'undefined') {
   if (typeof window.registerModule === 'function') {
     window.registerModule('EventUtils', window.EventUtils, ['CommonUtils']);
   }
-  } 
+} 
