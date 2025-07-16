@@ -8,12 +8,12 @@ class LayoutManager {
   constructor() {
     console.log('🚀 통합 LayoutManager 초기화 시작...');
     
-    // 사이드바 크기 설정
+    // 사이드바 크기 설정 (모바일 최적화)
     this.sidebarWidth = {
       desktop: 280,
       tablet: 240, 
-      mobile: 200,
-      mini: 160
+      mobile: 160,  // 모바일에서 더 작은 크기
+      mini: 140     // 소형 모바일에서 최소 크기
     };
     
     // 바텀바 크기 설정 (기존 bottom-bar-manager 기능)
@@ -24,7 +24,7 @@ class LayoutManager {
       mini: 60
     };
     
-    this.currentMode = 'bottom-bar'; // 'bottom-bar' | 'sidebar'
+    this.currentMode = 'sidebar'; // 기본값을 사이드바로 변경
     this.isInitialized = false;
     this.deviceType = 'desktop';
     this.previousDeviceType = null; // 히스테리시스용 이전 디바이스 타입
@@ -313,57 +313,58 @@ class LayoutManager {
   }
 
   /**
-   * 초기 레이아웃 모드 결정 (768px 브레이크포인트 기준)
+   * 초기 레이아웃 모드 결정 (모든 디바이스에서 사이드바 활성화)
    */
   determineInitialMode() {
-    // 768px 이상(desktop, tablet)에서는 사이드바, 미만(mobile, mini)에서는 바텀바
-    if (this.deviceType === 'desktop' || this.deviceType === 'tablet') {
-      this.switchToSidebar();
-    } else {
-      this.switchToBottomBar();
-    }
+    // 모든 디바이스에서 사이드바 모드 활성화
+    // 모바일에서는 더 작은 사이드바 크기로 조정
+    this.switchToSidebar();
     
     console.log(`🎯 초기 레이아웃 모드: ${this.currentMode} (${this.deviceType})`);
   }
 
   /**
-   * 바텀바에서 사이드바로 전환
+   * 사이드바 모드로 전환 (모든 디바이스 지원)
    */
   switchToSidebar() {
     this.currentMode = 'sidebar';
     this.applySidebarMode();
-    console.log('🔄 사이드바 모드로 전환됨');
+    console.log('🔄 사이드바 모드로 전환');
   }
 
   /**
-   * 사이드바에서 바텀바로 전환
-   */
-  switchToBottomBar() {
-    this.currentMode = 'bottom-bar';
-    this.applyBottomBarMode();
-    console.log('🔄 바텀바 모드로 전환됨');
-  }
-
-  /**
-   * 사이드바 모드 적용
+   * 사이드바 모드 적용 (모바일 최적화)
    */
   applySidebarMode() {
+    // 바텀바 숨김
     if (this.bottomBar) {
       this.bottomBar.style.display = 'none';
     }
     
+    // 사이드바 표시
     if (this.rightSidebar) {
-      this.rightSidebar.style.display = 'block';
+      this.rightSidebar.style.display = 'flex';
+      this.rightSidebar.classList.add('active');
     }
     
-    // 메인 콘텐츠 영역 조정 (사이드바용)
+    // 메인 콘텐츠 영역 조정
     if (this.mainContent) {
-      this.mainContent.style.marginRight = `${this.sidebarWidth[this.deviceType]}px`;
+      const sidebarWidth = this.sidebarWidth[this.deviceType];
+      this.mainContent.style.marginRight = `${sidebarWidth}px`;
       this.mainContent.style.marginBottom = '0';
     }
     
+    // 모바일에서 사이드바 강제 활성화
+    if (this.deviceType === 'mobile' || this.deviceType === 'mini') {
+      document.documentElement.style.setProperty('--game-right-sidebar-width', 
+        `${this.sidebarWidth[this.deviceType]}px`);
+    }
+    
     if (typeof logger !== 'undefined') {
-      logger.debug('📐 사이드바 모드 레이아웃 적용 완료');
+      logger.debug('📐 사이드바 모드 레이아웃 적용 완료', {
+        deviceType: this.deviceType,
+        sidebarWidth: this.sidebarWidth[this.deviceType]
+      });
     }
   }
 

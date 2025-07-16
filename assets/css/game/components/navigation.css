@@ -260,11 +260,12 @@
    .right-sidebar {
      position: fixed;
      top: 0;
-     right: -100%;
+     right: 0; /* 모바일에서도 사이드바 표시 */
      height: 100vh;
-     width: 280px;
+     width: 160px; /* 모바일에서 사이드바 크기 최소화 */
      z-index: 1000;
      transition: right var(--game-transition-normal);
+     display: flex !important; /* 강제 표시 */
    }
    
    .right-sidebar.active {
@@ -272,18 +273,23 @@
    }
    
    .sidebar-section {
-     padding: var(--game-spacing-sm);
+     padding: var(--game-spacing-xs); /* 패딩 최소화 */
    }
    
    .sidebar-stats .stat-value {
-     min-height: 40px;
+     min-height: 35px; /* 높이 최소화 */
+     font-size: 0.8rem; /* 폰트 크기 축소 */
+   }
+   
+   .sidebar-section h4 {
+     font-size: 0.75rem; /* 제목 폰트 크기 축소 */
+     margin-bottom: 4px; /* 마진 최소화 */
    }
  }
  
  @media (max-width: 480px) {
    .right-sidebar {
-     width: 100%;
-     right: -100%;
+     width: 140px; /* 소형 모바일에서 더 작게 */
    }
    
    .sidebar-section {
@@ -291,17 +297,18 @@
    }
    
    .sidebar-section h4 {
-     font-size: 0.8rem;
+     font-size: 0.7rem;
    }
    
    .sidebar-stats .stat-value {
-     min-height: 35px;
-     font-size: 0.8rem;
+     min-height: 30px;
+     font-size: 0.7rem;
    }
    
    .sidebar-controls .control-btn {
-     min-height: 35px;
-     font-size: 0.8rem;
+     min-height: 30px;
+     font-size: 0.7rem;
+     padding: 4px 8px;
    }
  }
  

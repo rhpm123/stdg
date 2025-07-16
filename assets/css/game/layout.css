@@ -94,6 +94,49 @@
   overflow: hidden;
 }
 
+/* 모바일에서 메인 콘텐츠 영역 조정 (사이드바 공간 확보) */
+@media (max-width: 768px) {
+  .main-content {
+    margin-right: 160px; /* 모바일 사이드바 크기만큼 여백 확보 */
+    width: calc(100% - 160px); /* 사이드바 크기만큼 축소 */
+  }
+  
+  .main-layout-wrapper {
+    display: block; /* 기본 블록 레이아웃 */
+  }
+  
+  .main-layout-content {
+    width: calc(100% - 160px);
+    margin-right: 160px;
+  }
+  
+  .images-container {
+    padding: 0 4px; /* 이미지 컨테이너 패딩 최소화 */
+    gap: 8px; /* 이미지 간 간격 최소화 */
+  }
+  
+  .image-section {
+    max-width: calc(50% - 4px); /* 이미지 영역 최대화 */
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    margin-right: 140px; /* 소형 모바일 사이드바 크기 */
+    width: calc(100% - 140px);
+  }
+  
+  .main-layout-content {
+    width: calc(100% - 140px);
+    margin-right: 140px;
+  }
+  
+  .images-container {
+    padding: 0 2px; /* 더 작은 패딩 */
+    gap: 4px; /* 더 작은 간격 */
+  }
+}
+
 /* ============================================
    이미지 컨테이너 레이아웃
    ============================================ */
