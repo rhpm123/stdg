@@ -97,8 +97,8 @@
 /* 모바일에서 메인 콘텐츠 영역 조정 (사이드바 공간 확보) */
 @media (max-width: 768px) {
   .main-content {
-    margin-right: var(--game-right-sidebar-width); /* 사이드바 크기만큼 여백 확보 */
-    width: calc(100% - var(--game-right-sidebar-width)); /* 사이드바 크기만큼 축소 */
+    margin-right: var(--game-right-sidebar-mobile-width); /* 사이드바 크기만큼 여백 확보 */
+    width: calc(100% - var(--game-right-sidebar-mobile-width)); /* 사이드바 크기만큼 축소 */
     height: calc(100vh - var(--game-header-height)) !important;
     height: calc(100dvh - var(--game-header-height)) !important;
     max-height: calc(100vh - var(--game-header-height)) !important;
@@ -108,7 +108,7 @@
   
   .main-layout-wrapper {
     display: grid !important; /* 그리드 레이아웃으로 변경 */
-    grid-template-columns: 1fr var(--game-right-sidebar-width) !important;
+    grid-template-columns: 1fr var(--game-right-sidebar-mobile-width) !important;
     grid-template-areas: "content sidebar" !important;
   }
   
@@ -130,8 +130,8 @@
 
 @media (max-width: 480px) {
   .main-content {
-    margin-right: var(--game-right-sidebar-width); /* 소형 모바일에서도 변수 사용 */
-    width: calc(100% - var(--game-right-sidebar-width));
+    margin-right: var(--game-right-sidebar-small-width); /* 소형 모바일에서도 변수 사용 */
+    width: calc(100% - var(--game-right-sidebar-small-width));
     height: calc(100vh - var(--game-header-height)) !important;
     height: calc(100dvh - var(--game-header-height)) !important;
     max-height: calc(100vh - var(--game-header-height)) !important;
@@ -141,7 +141,7 @@
   
   .main-layout-wrapper {
     display: grid !important;
-    grid-template-columns: 1fr var(--game-right-sidebar-width) !important;
+    grid-template-columns: 1fr var(--game-right-sidebar-small-width) !important;
     grid-template-areas: "content sidebar" !important;
   }
   
@@ -154,6 +154,40 @@
   .images-container {
     padding: 0 2px; /* 더 작은 패딩 */
     gap: 4px; /* 더 작은 간격 */
+  }
+}
+
+/* 초소형 모바일 환경 (375px 이하) */
+@media (max-width: 375px) {
+  .main-content {
+    margin-right: var(--game-right-sidebar-mini-width); /* 초소형 모바일 변수 사용 */
+    width: calc(100% - var(--game-right-sidebar-mini-width));
+    height: calc(100vh - var(--game-header-height)) !important;
+    height: calc(100dvh - var(--game-header-height)) !important;
+    max-height: calc(100vh - var(--game-header-height)) !important;
+    max-height: calc(100dvh - var(--game-header-height)) !important;
+    padding-bottom: 0 !important;
+  }
+  
+  .main-layout-wrapper {
+    display: grid !important;
+    grid-template-columns: 1fr var(--game-right-sidebar-mini-width) !important;
+    grid-template-areas: "content sidebar" !important;
+  }
+  
+  .main-layout-content {
+    grid-area: content;
+    width: 100%;
+    margin-right: 0;
+  }
+  
+  .images-container {
+    padding: 0 1px; /* 최소 패딩 */
+    gap: 2px; /* 최소 간격 */
+  }
+  
+  .image-section {
+    max-width: calc(50% - 1px); /* 이미지 영역 최대화 */
   }
 }
 

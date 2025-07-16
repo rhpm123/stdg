@@ -16,43 +16,43 @@
    backdrop-filter: blur(10px);
    -webkit-backdrop-filter: blur(10px);
    border-left: 1px solid rgba(255, 255, 255, 0.1);
-   padding: var(--game-spacing-md);
+   padding: var(--game-sidebar-padding);
    display: flex;
    flex-direction: column;
-   gap: var(--game-spacing-lg);
+   gap: var(--game-sidebar-section-gap);
  }
  
  /* 사이드바 섹션들 */
  .sidebar-section {
    display: flex;
    flex-direction: column;
-   gap: var(--game-spacing-sm);
-   padding: var(--game-spacing-md);
+   gap: var(--game-sidebar-item-spacing);
+   padding: var(--game-sidebar-padding);
    background: rgba(255, 255, 255, 0.1);
    border-radius: var(--game-border-radius);
    border: 1px solid rgba(255, 255, 255, 0.1);
  }
  
  .sidebar-section h4 {
-   margin: 0 0 var(--game-spacing-sm) 0;
-   font-size: 0.9rem;
+   margin: 0 0 var(--game-sidebar-item-spacing) 0;
+   font-size: 0.8rem;
    font-weight: 600;
    color: rgba(255, 255, 255, 0.9);
    text-align: center;
    text-transform: uppercase;
-   letter-spacing: 0.5px;
+   letter-spacing: 0.3px;
  }
  
  /* 사이드바 통계 섹션 */
  .sidebar-stats {
    flex-direction: column;
-   gap: var(--game-spacing-sm);
+   gap: var(--game-sidebar-item-spacing);
  }
  
  .sidebar-stats .game-stats {
    display: flex;
    flex-direction: column;
-   gap: var(--game-spacing-xs);
+   gap: var(--game-sidebar-item-spacing);
    align-items: stretch;
  }
  
@@ -61,16 +61,17 @@
    backdrop-filter: blur(5px);
    -webkit-backdrop-filter: blur(5px);
    border-radius: var(--game-border-radius-small);
-   padding: var(--game-spacing-sm);
+   padding: var(--game-sidebar-item-spacing);
    transition: all var(--game-transition-fast);
    border: 1px solid rgba(255, 255, 255, 0.1);
    text-align: center;
-   min-height: 45px;
+   min-height: 40px;
    display: flex;
    align-items: center;
    justify-content: center;
    flex-direction: column;
-   gap: 2px;
+   gap: 1px;
+   font-size: 0.85rem;
  }
  
  /* 사이드바용 통계 아이템 중요도별 스타일 */
@@ -254,61 +255,105 @@
  }
  
  /* ============================================
-    모바일 네비게이션 반응형
-    ============================================ */
- @media (max-width: 768px) {
-   .right-sidebar {
-     position: fixed;
-     top: 0;
-     right: 0; /* 모바일에서도 사이드바 표시 */
-     height: 100vh;
-     width: 160px; /* 모바일에서 사이드바 크기 최소화 */
-     z-index: 1000;
-     transition: right var(--game-transition-normal);
-     display: flex !important; /* 강제 표시 */
-   }
-   
-   .right-sidebar.active {
-     right: 0;
-   }
-   
-   .sidebar-section {
-     padding: var(--game-spacing-xs); /* 패딩 최소화 */
-   }
-   
-   .sidebar-stats .stat-value {
-     min-height: 35px; /* 높이 최소화 */
-     font-size: 0.8rem; /* 폰트 크기 축소 */
-   }
-   
-   .sidebar-section h4 {
-     font-size: 0.75rem; /* 제목 폰트 크기 축소 */
-     margin-bottom: 4px; /* 마진 최소화 */
-   }
- }
- 
- @media (max-width: 480px) {
-   .right-sidebar {
-     width: 140px; /* 소형 모바일에서 더 작게 */
-   }
-   
-   .sidebar-section {
-     padding: var(--game-spacing-xs);
-   }
-   
-   .sidebar-section h4 {
-     font-size: 0.7rem;
-   }
-   
-   .sidebar-stats .stat-value {
-     min-height: 30px;
-     font-size: 0.7rem;
-   }
-   
-   .sidebar-controls .control-btn {
-     min-height: 30px;
-     font-size: 0.7rem;
-     padding: 4px 8px;
-   }
- }
+   모바일 네비게이션 반응형
+   ============================================ */
+@media (max-width: 768px) {
+  .right-sidebar {
+    position: fixed;
+    top: var(--game-header-height);
+    right: 0; /* 모바일에서도 사이드바 표시 */
+    height: calc(100vh - var(--game-header-height));
+    width: var(--game-right-sidebar-mobile-width) !important;
+    z-index: 1000;
+    transition: right var(--game-transition-normal);
+    display: flex !important; /* 강제 표시 */
+    padding: var(--game-sidebar-padding);
+    gap: var(--game-sidebar-section-gap);
+  }
+  
+  .right-sidebar.active {
+    right: 0;
+  }
+  
+  .sidebar-section {
+    padding: var(--game-sidebar-padding);
+    gap: var(--game-sidebar-item-spacing);
+  }
+  
+  .sidebar-stats .stat-value {
+    min-height: 38px; /* 터치 영역 최소화하되 44px 보장 */
+    font-size: 0.75rem;
+    padding: calc(var(--game-sidebar-item-spacing) + 2px);
+  }
+  
+  .sidebar-section h4 {
+    font-size: 0.7rem;
+    margin-bottom: var(--game-sidebar-item-spacing);
+  }
+  
+  .sidebar-controls .control-btn {
+    min-height: 44px; /* 터치 영역 44px 보장 */
+    font-size: 0.75rem;
+    padding: var(--game-sidebar-item-spacing) calc(var(--game-sidebar-item-spacing) + 2px);
+  }
+}
+
+@media (max-width: 480px) {
+  .right-sidebar {
+    width: var(--game-right-sidebar-small-width) !important;
+    padding: var(--game-sidebar-padding);
+    gap: var(--game-sidebar-section-gap);
+  }
+  
+  .sidebar-section {
+    padding: var(--game-sidebar-padding);
+    gap: var(--game-sidebar-item-spacing);
+  }
+  
+  .sidebar-section h4 {
+    font-size: 0.65rem;
+  }
+  
+  .sidebar-stats .stat-value {
+    min-height: 36px;
+    font-size: 0.7rem;
+    padding: calc(var(--game-sidebar-item-spacing) + 1px);
+  }
+  
+  .sidebar-controls .control-btn {
+    min-height: 44px; /* 터치 영역 44px 보장 */
+    font-size: 0.7rem;
+    padding: var(--game-sidebar-item-spacing) calc(var(--game-sidebar-item-spacing) + 1px);
+  }
+}
+
+/* 초소형 모바일 환경 (375px 이하) */
+@media (max-width: 375px) {
+  .right-sidebar {
+    width: var(--game-right-sidebar-mini-width) !important;
+    padding: calc(var(--game-sidebar-padding) * 0.8);
+    gap: calc(var(--game-sidebar-section-gap) * 0.8);
+  }
+  
+  .sidebar-section {
+    padding: calc(var(--game-sidebar-padding) * 0.8);
+    gap: calc(var(--game-sidebar-item-spacing) * 0.8);
+  }
+  
+  .sidebar-section h4 {
+    font-size: 0.6rem;
+  }
+  
+  .sidebar-stats .stat-value {
+    min-height: 34px;
+    font-size: 0.65rem;
+    padding: calc(var(--game-sidebar-item-spacing) * 0.8);
+  }
+  
+  .sidebar-controls .control-btn {
+    min-height: 44px; /* 터치 영역 44px 보장 */
+    font-size: 0.65rem;
+    padding: calc(var(--game-sidebar-item-spacing) * 0.8) calc(var(--game-sidebar-item-spacing) + 1px);
+  }
+}
  

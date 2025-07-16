@@ -224,7 +224,7 @@
   /* 메인 레이아웃 그리드 설정 */
   .main-layout-wrapper {
     display: grid !important;
-    grid-template-columns: 1fr var(--game-right-sidebar-width) !important;
+    grid-template-columns: 1fr var(--game-right-sidebar-mobile-width) !important;
     grid-template-areas: "content sidebar" !important;
     height: calc(100vh - var(--game-header-height)) !important;
     height: calc(100dvh - var(--game-header-height)) !important;
@@ -242,12 +242,14 @@
     position: fixed !important;
     top: var(--game-header-height) !important;
     right: 0 !important;
-    width: var(--game-right-sidebar-width) !important;
-    min-width: var(--game-right-sidebar-min-width) !important;
-    max-width: var(--game-right-sidebar-max-width) !important;
+    width: var(--game-right-sidebar-mobile-width) !important;
+    min-width: var(--game-right-sidebar-mobile-width) !important;
+    max-width: var(--game-right-sidebar-mobile-width) !important;
     height: calc(100vh - var(--game-header-height)) !important;
     height: calc(100dvh - var(--game-header-height)) !important;
     z-index: 1000 !important;
+    padding: var(--game-sidebar-padding) !important;
+    gap: var(--game-sidebar-section-gap) !important;
   }
   
   /* 바텀바 완전 숨김 */
@@ -272,7 +274,7 @@
 @media (max-width: 480px) {
   .main-layout-wrapper {
     display: grid !important;
-    grid-template-columns: 1fr var(--game-right-sidebar-width) !important;
+    grid-template-columns: 1fr var(--game-right-sidebar-small-width) !important;
     grid-template-areas: "content sidebar" !important;
   }
   
@@ -285,9 +287,50 @@
     position: fixed !important;
     top: var(--game-header-height) !important;
     right: 0 !important;
+    width: var(--game-right-sidebar-small-width) !important;
+    min-width: var(--game-right-sidebar-small-width) !important;
+    max-width: var(--game-right-sidebar-small-width) !important;
     height: calc(100vh - var(--game-header-height)) !important;
     height: calc(100dvh - var(--game-header-height)) !important;
     z-index: 1000 !important;
+    padding: var(--game-sidebar-padding) !important;
+    gap: var(--game-sidebar-section-gap) !important;
+  }
+  
+  /* 바텀바 완전 숨김 */
+  .bottom-bar {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+
+/* 초소형 모바일 환경에서 사이드바 표시 (375px 이하) */
+@media (max-width: 375px) {
+  .main-layout-wrapper {
+    display: grid !important;
+    grid-template-columns: 1fr var(--game-right-sidebar-mini-width) !important;
+    grid-template-areas: "content sidebar" !important;
+  }
+  
+  .right-sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+    pointer-events: auto !important;
+    position: fixed !important;
+    top: var(--game-header-height) !important;
+    right: 0 !important;
+    width: var(--game-right-sidebar-mini-width) !important;
+    min-width: var(--game-right-sidebar-mini-width) !important;
+    max-width: var(--game-right-sidebar-mini-width) !important;
+    height: calc(100vh - var(--game-header-height)) !important;
+    height: calc(100dvh - var(--game-header-height)) !important;
+    z-index: 1000 !important;
+    padding: calc(var(--game-sidebar-padding) * 0.8) !important;
+    gap: calc(var(--game-sidebar-section-gap) * 0.8) !important;
   }
   
   /* 바텀바 완전 숨김 */
