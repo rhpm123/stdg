@@ -373,7 +373,7 @@ const startGame = async (gameId) => {
     // 추가적인 게임 초기화 로직은 향후 구현 예정
   } catch (error) {
     console.error('게임 시작 중 오류 발생:', error);
-    alert('게임을 시작할 수 없습니다. 다시 시도해주세요.');
+    console.error('⚠️ 게임 시작 불가: 다시 시도해주세요.');
     navigateTo('game-select');
   }
 };

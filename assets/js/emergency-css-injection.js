@@ -285,13 +285,9 @@ class EmergencyCSSInjection {
     console.log('✅ 시각적 cutoff 문제 해결됨');
     console.log('==========================================');
     
-    // 시각적 알림 (가능한 경우)
-    if (typeof alert !== 'undefined') {
-      setTimeout(() => {
-        alert('🎉 높이 동기화 완료!\n\nbottom-bar-stats 크기 문제가 해결되었습니다.');
-      }, 500);
+    // 콘솔에만 결과 표시 (사용자 방해 방지)
+    console.log('🎉 높이 동기화 완료! bottom-bar-stats 크기 문제가 해결되었습니다.');
     }
-  }
 
   /**
    * 다른 높이로 재설정
