@@ -167,7 +167,7 @@
      * @param {number} maxRetries - 최대 재시도 횟수
      * @returns {Promise<boolean>} - 모든 모듈 로드 완료 여부
      */
-    waitForModules(requiredModules, maxRetries = 150) {
+        waitForModules(requiredModules, maxRetries = 30) {
       return new Promise((resolve) => {
         let retries = 0;
         
@@ -206,7 +206,10 @@
             return;
           }
           
-          console.log(`⏳ 모듈 대기 중... (${retries}/${maxRetries}) 누락: [${missing.join(', ')}]`);
+          // 로그 출력 빈도 조정 (5번마다 한 번)
+          if (retries % 5 === 0 || retries === 1) {
+            console.log(`⏳ 모듈 대기 중... (${retries}/${maxRetries}) 누락: [${missing.join(', ')}]`);
+          }
           setTimeout(checkModules, 100);
           };
           
@@ -231,7 +234,6 @@
   console.log('  - registerModule(name, module, dependencies): 모듈 등록');
   console.log('  - gameModuleLoader.isReady(name): 모듈 로드 상태 확인');
   console.log('  - waitForModules([modules]): 모듈 로드 대기');
-  console.log('  - gameModuleLoader.getStatus(): 전체 상태 확인');
   console.log('  - gameModuleLoader.getStatus(): 전체 상태 확인');
   
   // 유틸리티 모듈들 자동 등록

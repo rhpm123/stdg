@@ -664,7 +664,7 @@
       const requiredModules = ['gameState', 'healthBarSystem', 'gameLogic'];
       
       for (const moduleName of requiredModules) {
-        const maxRetries = 10;
+                const maxRetries = 15; // 3초 타임아웃 (200ms * 15)
         let retryCount = 0;
         
         while (retryCount < maxRetries) {
@@ -680,7 +680,7 @@
             throw new Error(`${moduleName} 모듈 로드 타임아웃`);
           }
           
-          await new Promise(resolve => setTimeout(resolve, 500));
+                    await new Promise(resolve => setTimeout(resolve, 200)); // 200ms 간격으로 더 빠른 응답성
         }
       }
       
