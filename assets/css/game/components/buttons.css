@@ -154,3 +154,307 @@
    transform: translateY(0);
  }
  
+
+/* ===== 터치 영역 및 접근성 최적화 ===== */
+
+/* 모든 버튼 터치 영역 최소 44px 보장 */
+.control-btn,
+.btn-primary,
+.btn-secondary,
+.btn-success,
+.btn-danger,
+.btn-warning,
+.btn-info,
+.btn-light,
+.btn-dark,
+.btn-link,
+.btn-outline-primary,
+.btn-outline-secondary,
+#gameControls button {
+  /* 최소 터치 영역 44px 보장 */
+  min-height: 44px;
+  min-width: 44px;
+  
+  /* 터치 영역 최적화 */
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+  
+  /* 접근성 개선 - 포커스 인디케이터 */
+  position: relative;
+  z-index: 1;
+}
+
+/* 버튼 포커스 스타일 개선 */
+.control-btn:focus,
+.btn-primary:focus,
+.btn-secondary:focus,
+.btn-success:focus,
+.btn-danger:focus,
+.btn-warning:focus,
+.btn-info:focus,
+.btn-light:focus,
+.btn-dark:focus,
+.btn-link:focus,
+.btn-outline-primary:focus,
+.btn-outline-secondary:focus,
+#gameControls button:focus {
+  /* 명확한 포커스 인디케이터 */
+  outline: 2px solid rgba(0, 123, 255, 0.8);
+  outline-offset: 2px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.3);
+  
+  /* 포커스 시 배경 색상 개선 */
+  background-color: rgba(0, 123, 255, 0.1);
+  
+  /* 전환 애니메이션 */
+  transition: all 0.2s ease;
+}
+
+/* 키보드 네비게이션 제스처 개선 */
+.control-btn:focus:not(:focus-visible),
+.btn-primary:focus:not(:focus-visible),
+.btn-secondary:focus:not(:focus-visible),
+.btn-success:focus:not(:focus-visible),
+.btn-danger:focus:not(:focus-visible),
+.btn-warning:focus:not(:focus-visible),
+.btn-info:focus:not(:focus-visible),
+.btn-light:focus:not(:focus-visible),
+.btn-dark:focus:not(:focus-visible),
+.btn-link:focus:not(:focus-visible),
+.btn-outline-primary:focus:not(:focus-visible),
+.btn-outline-secondary:focus:not(:focus-visible),
+#gameControls button:focus:not(:focus-visible) {
+  /* 마우스 클릭 시 포커스 스타일 숨기기 */
+  outline: none;
+  box-shadow: none;
+  background-color: transparent;
+}
+
+/* 버튼 활성 상태 */
+.control-btn:active,
+.btn-primary:active,
+.btn-secondary:active,
+.btn-success:active,
+.btn-danger:active,
+.btn-warning:active,
+.btn-info:active,
+.btn-light:active,
+.btn-dark:active,
+.btn-link:active,
+.btn-outline-primary:active,
+.btn-outline-secondary:active,
+#gameControls button:active {
+  /* 활성 상태 피드백 */
+  transform: translateY(1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* 버튼 비활성 상태 */
+.control-btn:disabled,
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-success:disabled,
+.btn-danger:disabled,
+.btn-warning:disabled,
+.btn-info:disabled,
+.btn-light:disabled,
+.btn-dark:disabled,
+.btn-link:disabled,
+.btn-outline-primary:disabled,
+.btn-outline-secondary:disabled,
+#gameControls button:disabled {
+  /* 비활성 상태 스타일 */
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+  
+  /* 비활성 상태 접근성 */
+  background-color: rgba(108, 117, 125, 0.5);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 고대비 모드 지원 */
+@media (prefers-contrast: high) {
+  .control-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-success,
+  .btn-danger,
+  .btn-warning,
+  .btn-info,
+  .btn-light,
+  .btn-dark,
+  .btn-link,
+  .btn-outline-primary,
+  .btn-outline-secondary,
+  #gameControls button {
+    /* 고대비 모드 스타일 */
+    background-color: ButtonFace;
+    color: ButtonText;
+    border: 2px solid ButtonText;
+    
+    /* 고대비 모드 포커스 */
+    outline: 2px solid HighlightText;
+    outline-offset: 2px;
+  }
+  
+  .control-btn:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .btn-success:hover,
+  .btn-danger:hover,
+  .btn-warning:hover,
+  .btn-info:hover,
+  .btn-light:hover,
+  .btn-dark:hover,
+  .btn-link:hover,
+  .btn-outline-primary:hover,
+  .btn-outline-secondary:hover,
+  #gameControls button:hover {
+    /* 고대비 모드 호버 */
+    background-color: Highlight;
+    color: HighlightText;
+    border-color: HighlightText;
+  }
+  
+  .control-btn:focus,
+  .btn-primary:focus,
+  .btn-secondary:focus,
+  .btn-success:focus,
+  .btn-danger:focus,
+  .btn-warning:focus,
+  .btn-info:focus,
+  .btn-light:focus,
+  .btn-dark:focus,
+  .btn-link:focus,
+  .btn-outline-primary:focus,
+  .btn-outline-secondary:focus,
+  #gameControls button:focus {
+    /* 고대비 모드 포커스 */
+    outline: 3px solid HighlightText;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px Highlight;
+  }
+}
+
+/* 애니메이션 감소 선호 사용자 지원 */
+@media (prefers-reduced-motion: reduce) {
+  .control-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-success,
+  .btn-danger,
+  .btn-warning,
+  .btn-info,
+  .btn-light,
+  .btn-dark,
+  .btn-link,
+  .btn-outline-primary,
+  .btn-outline-secondary,
+  #gameControls button {
+    /* 애니메이션 제거 */
+    transition: none;
+    animation: none;
+  }
+  
+  .control-btn:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .btn-success:hover,
+  .btn-danger:hover,
+  .btn-warning:hover,
+  .btn-info:hover,
+  .btn-light:hover,
+  .btn-dark:hover,
+  .btn-link:hover,
+  .btn-outline-primary:hover,
+  .btn-outline-secondary:hover,
+  #gameControls button:hover {
+    /* 호버 애니메이션 제거 */
+    transform: none;
+  }
+  
+  .control-btn:active,
+  .btn-primary:active,
+  .btn-secondary:active,
+  .btn-success:active,
+  .btn-danger:active,
+  .btn-warning:active,
+  .btn-info:active,
+  .btn-light:active,
+  .btn-dark:active,
+  .btn-link:active,
+  .btn-outline-primary:active,
+  .btn-outline-secondary:active,
+  #gameControls button:active {
+    /* 활성 애니메이션 제거 */
+    transform: none;
+  }
+}
+
+/* 스크린 리더 지원 */
+.control-btn[aria-pressed="true"],
+.btn-primary[aria-pressed="true"],
+.btn-secondary[aria-pressed="true"],
+.btn-success[aria-pressed="true"],
+.btn-danger[aria-pressed="true"],
+.btn-warning[aria-pressed="true"],
+.btn-info[aria-pressed="true"],
+.btn-light[aria-pressed="true"],
+.btn-dark[aria-pressed="true"],
+.btn-link[aria-pressed="true"],
+.btn-outline-primary[aria-pressed="true"],
+.btn-outline-secondary[aria-pressed="true"],
+#gameControls button[aria-pressed="true"] {
+  /* 누름 상태 시각적 피드백 */
+  background-color: rgba(0, 123, 255, 0.8);
+  color: white;
+  border-color: rgba(0, 123, 255, 1);
+}
+
+/* 브래이저 전용 최적화 */
+/* Chrome, Safari, Edge */
+@supports (-webkit-touch-callout: none) {
+  .control-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-success,
+  .btn-danger,
+  .btn-warning,
+  .btn-info,
+  .btn-light,
+  .btn-dark,
+  .btn-link,
+  .btn-outline-primary,
+  .btn-outline-secondary,
+  #gameControls button {
+    /* Webkit 브라우저 최적화 */
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    -webkit-touch-callout: none;
+  }
+}
+
+/* Firefox */
+@supports (-moz-appearance: none) {
+  .control-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-success,
+  .btn-danger,
+  .btn-warning,
+  .btn-info,
+  .btn-light,
+  .btn-dark,
+  .btn-link,
+  .btn-outline-primary,
+  .btn-outline-secondary,
+  #gameControls button {
+    /* Firefox 브라우저 최적화 */
+    -moz-appearance: none;
+    -moz-user-select: none;
+  }
+}

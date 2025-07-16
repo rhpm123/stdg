@@ -100,19 +100,19 @@
             </div>
             <div class="sidebar-stat-item">
               <span class="sidebar-stat-label">생명</span>
-              <span class="sidebar-stat-value" id="sidebarLives">❤️❤️❤️❤️❤️</span>
+              <span class="sidebar-stat-value" id="sidebarLives" aria-label="현재 생명 5개" role="img">❤️❤️❤️❤️❤️</span>
             </div>
           </div>
         </div>
         
         <!-- 사이드바 진행바 섹션 -->
-        <div class="sidebar-section sidebar-progress">
-          <h4>체력</h4>
+        <div class="sidebar-section sidebar-progress" role="region" aria-labelledby="health-title">
+          <h4 id="health-title">체력</h4>
           <!-- 체력바 (시간 제한 시각화) -->
           <div class="sidebar-health-bar-section" id="sidebarHealthBarSection">
-            <div class="health-bar">
+            <div class="health-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="체력 100%">
               <div class="health-bar-fill" id="sidebarHealthBarFill"></div>
-              <div class="health-bar-text" id="sidebarHealthBarText">100%</div>
+              <div class="health-bar-text" id="sidebarHealthBarText" aria-live="polite">100%</div>
             </div>
           </div>
         </div>
@@ -171,7 +171,12 @@
   <!-- Supabase 클라이언트 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   
-  <!-- 모듈 로딩 시스템 (의존성 관리) -->
+  <!-- 모듈 로드 순서: 의존성에 따라 순서대로 로드 -->
+  <!-- 유틸리티 모듈들 (의존성 순서: CommonUtils → DOMUtils → EventUtils) -->
+  <script src="assets/js/utils/common-utils.js"></script>
+  <script src="assets/js/utils/dom-utils.js"></script>
+  <script src="assets/js/utils/event-utils.js"></script>
+  <!-- 모듈 로더 (utils 모듈들 로드 후 실행) -->
   <script src="assets/js/module-loader.js"></script>
   
   <!-- 통합 디바운스 관리자 -->

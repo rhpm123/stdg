@@ -785,4 +785,283 @@
   .heart-icon {
     filter: contrast(1.5);
   }
+
+
+/* ===== 모바일 접근성 최적화 ===== */
+
+/* 모바일 전용 터치 영역 및 접근성 개선 */
+@media (max-width: 768px) {
+  /* 게임 이미지 접근성 개선 */
+  .game-image {
+    /* 터치 영역 최적화 */
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    
+    /* 접근성 개선 */
+    cursor: pointer;
+    
+    /* 포커스 인디케이터 */
+    position: relative;
+    z-index: 1;
+  }
+  
+  .game-image:focus {
+    /* 명확한 포커스 인디케이터 */
+    outline: 3px solid rgba(0, 123, 255, 0.8);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px rgba(0, 123, 255, 0.3);
+  }
+  
+  /* 차이점 마크 접근성 개선 */
+  .difference-mark {
+    /* 터치 영역 최소 44px 보장 */
+    min-width: 44px !important;
+    min-height: 44px !important;
+    
+    /* 접근성 개선 */
+    cursor: pointer;
+    
+    /* 포커스 인디케이터 */
+    position: relative;
+    z-index: 10;
+  }
+  
+  .difference-mark:focus {
+    /* 명확한 포커스 인디케이터 */
+    outline: 3px solid rgba(255, 193, 7, 0.9);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px rgba(255, 193, 7, 0.3);
+  }
+  
+  /* 사이드바 접근성 개선 */
+  .game-sidebar {
+    /* 포커스 인디케이터 */
+    position: relative;
+    z-index: 5;
+  }
+  
+  .game-sidebar:focus-within {
+    /* 사이드바 내부 포커스 시 시각적 피드백 */
+    outline: 2px solid rgba(0, 123, 255, 0.5);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+  }
+  
+  /* 사이드바 아이템 접근성 */
+  .sidebar-stat,
+  .sidebar-section {
+    /* 터치 영역 최적화 */
+    min-height: 44px;
+    
+    /* 접근성 개선 */
+    cursor: pointer;
+    
+    /* 포커스 인디케이터 */
+    position: relative;
+    z-index: 2;
+  }
+  
+  .sidebar-stat:focus,
+  .sidebar-section:focus {
+    /* 명확한 포커스 인디케이터 */
+    outline: 2px solid rgba(0, 255, 136, 0.8);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.3);
+  }
+  
+  /* 더블 탭 방지 */
+  .game-image,
+  .difference-mark,
+  .sidebar-stat,
+  .sidebar-section {
+    /* 더블 탭 방지 */
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+}
+
+/* 소형 모바일에서 추가 접근성 개선 */
+@media (max-width: 480px) {
+  /* 터치 영역 추가 확대 */
+  .difference-mark {
+    /* 소형 모바일에서 터치 영역 추가 확대 */
+    min-width: 48px !important;
+    min-height: 48px !important;
+    
+    /* 시각적 피드백 강화 */
+    border-width: 4px;
+    box-shadow: 0 0 8px rgba(255, 193, 7, 0.5);
+  }
+  
+  /* 사이드바 아이템 추가 최적화 */
+  .sidebar-stat,
+  .sidebar-section {
+    /* 소형 모바일에서 터치 영역 추가 확대 */
+    min-height: 48px;
+    padding: 8px 4px;
+    
+    /* 시각적 피드백 강화 */
+    border-radius: 6px;
+  }
+  
+  /* 포커스 인디케이터 강화 */
+  .game-image:focus,
+  .difference-mark:focus,
+  .sidebar-stat:focus,
+  .sidebar-section:focus {
+    /* 소형 모바일에서 포커스 인디케이터 강화 */
+    outline-width: 4px;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 6px rgba(0, 123, 255, 0.3);
+  }
+}
+
+/* 고대비 모드 - 모바일 전용 */
+@media (max-width: 768px) and (prefers-contrast: high) {
+  .game-image {
+    /* 고대비 모드 게임 이미지 */
+    border: 2px solid currentColor;
+    filter: contrast(1.5);
+  }
+  
+  .game-image:focus {
+    /* 고대비 모드 포커스 */
+    outline: 3px solid HighlightText;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px Highlight;
+  }
+  
+  .difference-mark {
+    /* 고대비 모드 차이점 마크 */
+    background-color: ButtonHighlight;
+    border: 3px solid ButtonText;
+    color: ButtonText;
+  }
+  
+  .difference-mark:focus {
+    /* 고대비 모드 차이점 마크 포커스 */
+    outline: 3px solid HighlightText;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px Highlight;
+  }
+  
+  .game-sidebar {
+    /* 고대비 모드 사이드바 */
+    background-color: Canvas;
+    border: 2px solid ButtonText;
+    color: CanvasText;
+  }
+  
+  .sidebar-stat,
+  .sidebar-section {
+    /* 고대비 모드 사이드바 아이템 */
+    background-color: ButtonFace;
+    border: 1px solid ButtonText;
+    color: ButtonText;
+  }
+  
+  .sidebar-stat:focus,
+  .sidebar-section:focus {
+    /* 고대비 모드 사이드바 아이템 포커스 */
+    outline: 2px solid HighlightText;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px Highlight;
+  }
+}
+
+/* 애니메이션 감소 선호 - 모바일 전용 */
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .game-image,
+  .difference-mark,
+  .sidebar-stat,
+  .sidebar-section {
+    /* 애니메이션 제거 */
+    transition: none;
+    animation: none;
+  }
+  
+  .game-image:focus,
+  .difference-mark:focus,
+  .sidebar-stat:focus,
+  .sidebar-section:focus {
+    /* 포커스 애니메이션 제거 */
+    transition: none;
+  }
+}
+
+/* 스크린 리더 지원 - 모바일 전용 */
+@media (max-width: 768px) {
+  /* 스크린 리더를 위한 aria-label 추가 스타일 */
+  .game-image[aria-label],
+  .difference-mark[aria-label],
+  .sidebar-stat[aria-label],
+  .sidebar-section[aria-label] {
+    /* 스크린 리더 지원 */
+    position: relative;
+  }
+  
+  /* 스크린 리더 전용 텍스트 숨기기 */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  
+  /* 스크린 리더 전용 사이드바 설명 */
+  .game-sidebar[aria-label] {
+    /* 사이드바 스크린 리더 지원 */
+    position: relative;
+  }
+  
+  /* 스크린 리더 전용 사이드바 아이템 설명 */
+  .sidebar-stat[aria-describedby],
+  .sidebar-section[aria-describedby] {
+    /* 사이드바 아이템 스크린 리더 지원 */
+    position: relative;
+  }
+}
+
+/* 사용자 경험 개선 - 모바일 전용 */
+@media (max-width: 768px) {
+  /* 사용자 피드백 강화 */
+  .game-image:active,
+  .difference-mark:active,
+  .sidebar-stat:active,
+  .sidebar-section:active {
+    /* 활성 상태 피드백 */
+    transform: scale(0.98);
+    opacity: 0.9;
+    transition: transform 0.1s ease, opacity 0.1s ease;
+  }
+  
+  /* 사용자 알림 개선 */
+  .game-image:focus,
+  .difference-mark:focus,
+  .sidebar-stat:focus,
+  .sidebar-section:focus {
+    /* 포커스 시 사용자 알림 */
+    z-index: 1000;
+  }
+  
+  /* 사용자 상태 피드백 */
+  .game-image[aria-pressed="true"],
+  .difference-mark[aria-pressed="true"],
+  .sidebar-stat[aria-pressed="true"],
+  .sidebar-section[aria-pressed="true"] {
+    /* 누름 상태 피드백 */
+    background-color: rgba(0, 123, 255, 0.2);
+    border-color: rgba(0, 123, 255, 0.8);
+  }
 }
