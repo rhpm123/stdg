@@ -145,15 +145,14 @@
        const previousState = this.isLandscape;
        this.updateOrientationState();
        
-       console.log('🔄 Orientation 변경 감지:', {
-         source: source,
-         from: previousState ? 'landscape' : 'portrait',
-         to: this.isLandscape ? 'landscape' : 'portrait',
-         changed: previousState !== this.isLandscape
-       });
-       
        // 상태가 실제로 변경된 경우에만 처리
        if (previousState !== this.isLandscape) {
+         console.log('🔄 Orientation 변경 감지:', {
+           source: source,
+           from: previousState ? 'landscape' : 'portrait',
+           to: this.isLandscape ? 'landscape' : 'portrait'
+         });
+         
          // 게임 상태 업데이트
          if (typeof gameState !== 'undefined' && gameState.orientation) {
            gameState.orientation.isLandscape = this.isLandscape;

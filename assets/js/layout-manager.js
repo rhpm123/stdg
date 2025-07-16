@@ -101,23 +101,24 @@ class LayoutManager {
   }
 
   /**
-   * 디바이스 타입 감지
+   * 디바이스 타입 감지 (CSS 브레이크포인트와 일치)
    */
   detectDeviceType() {
     const width = window.innerWidth;
     const height = window.innerHeight;
     
+    // CSS 브레이크포인트와 일치: 768px 이상은 사이드바 모드
     if (width >= 1024) {
       this.deviceType = 'desktop';
     } else if (width >= 768) {
-      this.deviceType = 'tablet';
+      this.deviceType = 'tablet'; // 768px 이상은 사이드바 사용
     } else if (width >= 480) {
-      this.deviceType = 'mobile';
+      this.deviceType = 'mobile'; // 768px 미만은 바텀바 사용
     } else {
-      this.deviceType = 'mini';
+      this.deviceType = 'mini'; // 480px 미만은 바텀바 사용
     }
     
-    console.log(`📱 디바이스 감지: ${this.deviceType} (${width}×${height}px)`);
+    console.log(`📱 디바이스 감지: ${this.deviceType} (${width}×${height}px) - ${width >= 768 ? '사이드바 모드' : '바텀바 모드'}`);
   }
 
   /**
@@ -184,8 +185,6 @@ class LayoutManager {
     const beforeDevice = this.deviceType;
     const beforeWidth = this.sidebarWidth[this.deviceType];
     
-    console.log('📱 화면 크기 변경 감지, 레이아웃 재계산 중...');
-    
     this.detectDeviceType();
     this.setupCSS();
     
@@ -199,29 +198,32 @@ class LayoutManager {
     const endTime = performance.now();
     const afterWidth = this.sidebarWidth[this.deviceType];
     
-    // ✅ 반응형 시스템 성능 및 변경사항 로깅
-    console.log('🔄 반응형 사이드바 너비 재계산 완료:', {
-      deviceChange: `${beforeDevice} → ${this.deviceType}`,
-      widthChange: `${beforeWidth}px → ${afterWidth}px`,
-      changed: beforeDevice !== this.deviceType,
-      performanceMs: (endTime - startTime).toFixed(2),
-      currentMode: this.currentMode,
-      viewportSize: `${window.innerWidth}×${window.innerHeight}px`
-    });
+    // 실제 디바이스 타입 변경이 있을 때만 로그 출력
+    if (beforeDevice !== this.deviceType) {
+      console.log('📱 화면 크기 변경 감지, 레이아웃 재계산 중...');
+      console.log('🔄 반응형 사이드바 너비 재계산 완료:', {
+        deviceChange: `${beforeDevice} → ${this.deviceType}`,
+        widthChange: `${beforeWidth}px → ${afterWidth}px`,
+        changed: true,
+        performanceMs: (endTime - startTime).toFixed(2),
+        currentMode: this.currentMode,
+        viewportSize: `${window.innerWidth}×${window.innerHeight}px`
+      });
+    }
   }
 
   /**
-   * 초기 레이아웃 모드 결정
+   * 초기 레이아웃 모드 결정 (768px 브레이크포인트 기준)
    */
   determineInitialMode() {
-    // 데스크톱에서는 사이드바, 모바일에서는 바텀바를 기본으로 설정
-    if (this.deviceType === 'desktop') {
+    // 768px 이상(desktop, tablet)에서는 사이드바, 미만(mobile, mini)에서는 바텀바
+    if (this.deviceType === 'desktop' || this.deviceType === 'tablet') {
       this.switchToSidebar();
     } else {
       this.switchToBottomBar();
     }
     
-    console.log(`🎯 초기 레이아웃 모드: ${this.currentMode}`);
+    console.log(`🎯 초기 레이아웃 모드: ${this.currentMode} (${this.deviceType})`);
   }
 
   /**
