@@ -1,0 +1,167 @@
+/* ============================================
+   태블릿 전용 반응형 스타일 (768px ~ 1024px)
+   ============================================ */
+
+/* 태블릿 기본 최적화 */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .game-image-container {
+    /* 태블릿에서 이미지 중앙 정렬과 적절한 크기 */
+    max-width: 80%;
+    margin: 0 auto;
+  }
+  
+  .difference-mark {
+    /* 태블릿에서 마우스와 터치 둘 다 고려 */
+    min-width: 36px !important;
+    min-height: 36px !important;
+  }
+  
+  .bottom-bar {
+    /* 태블릿에서 더 넓은 공간 활용 */
+    padding: 12px 24px;
+  }
+  
+  /* 태블릿에서 대형 버튼 최적화 */
+  .btn-primary-large {
+    font-size: 18px;
+    padding: 16px 32px;
+    min-height: 56px;
+    min-width: 140px;
+  }
+  
+  /* 태블릿에서 힌트 버튼 최적화 */
+  .hint-btn-compact {
+    font-size: 14px;
+    padding: 10px 16px;
+    min-height: 40px;
+    min-width: 80px;
+    margin-left: 12px;
+  }
+}
+
+/* 태블릿 사이드바 최적화 (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    /* 사이드바 너비 조정 (하트 세로 배치 최적화) */
+    --game-right-sidebar-width: 200px;
+    --game-right-sidebar-min-width: 220px;
+  }
+  
+  .main-layout-wrapper {
+    grid-template-columns: 1fr 240px !important;
+  }
+  
+  .right-sidebar {
+    width: 240px;
+    padding: var(--game-spacing-sm);
+  }
+  
+  .sidebar-section {
+    padding: var(--game-spacing-sm);
+    gap: var(--game-spacing-xs);
+  }
+  
+  .sidebar-section h4 {
+    font-size: 0.85rem;
+  }
+  
+  .sidebar-stat-value,
+  .sidebar-btn {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+}
+
+/* 태블릿 바텀바 최적화 (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* 바텀바를 약간 더 크게 표시 */
+  .bottom-bar {
+    min-height: 65px;
+    padding: 12px 20px;
+  }
+  
+  .bottom-bar .stat-value {
+    min-height: 45px;
+    font-size: 0.95rem;
+  }
+  
+  .bottom-bar .control-btn {
+    min-height: 42px;
+    padding: 10px 16px;
+  }
+}
+
+/* 태블릿 가로모드 최적화 */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+  .images-container {
+    flex-direction: row !important;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .image-section {
+    max-width: calc(50% - 8px) !important;
+    width: calc(50% - 8px);
+    height: auto;
+    flex: 1;
+  }
+  
+  .game-header-top {
+    padding: 8px 16px;
+  }
+  
+  .bottom-bar {
+    padding: 8px 16px;
+  }
+  
+  .modal-content {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+}
+
+/* 태블릿 세로모드 최적화 */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  .images-container {
+    flex-direction: column !important;
+    gap: 20px;
+    align-items: center;
+  }
+  
+  .image-section {
+    max-width: 90% !important;
+    width: 90%;
+    height: auto;
+    min-height: 300px;
+  }
+  
+  .game-header-top {
+    padding: 12px 20px;
+  }
+  
+  .bottom-bar {
+    padding: 12px 20px;
+  }
+}
+
+/* 대형 모바일 (iPhone Pro Max 등) 최적화 */
+@media (min-width: 414px) and (max-width: 768px) {
+  .game-image-container {
+    /* 대형 모바일에서 이미지 크기 최적화 */
+    max-width: 90%;
+    margin: 0 auto;
+  }
+  
+  .difference-mark {
+    /* 대형 화면에서 터치 영역 조금 작게 */
+    min-width: 40px !important;
+    min-height: 40px !important;
+  }
+  
+  .bottom-bar .stat-value {
+    /* 더 여유로운 공간 활용 */
+    min-width: 70px;
+    padding: 8px 12px;
+  }
+}

@@ -42,16 +42,41 @@ class HeartSystem {
   // UI 업데이트
   updateUI() {
     const heartDisplay = document.getElementById('heartDisplay') || document.getElementById('lives');
-    const heartText = '❤️'.repeat(this.currentHearts) + '🤍'.repeat(this.maxHearts - this.currentHearts);
     
+    // 하트를 세로로 배치하기 위해 div 구조로 변경
     if (heartDisplay) {
-      heartDisplay.innerHTML = heartText;
+      heartDisplay.innerHTML = '';
+      heartDisplay.className = 'heart-vertical-container';
+      
+      // 각 하트를 개별 div로 생성
+      for (let i = 0; i < this.maxHearts; i++) {
+        const heartDiv = document.createElement('div');
+        heartDiv.className = 'heart-item';
+        heartDiv.textContent = i < this.currentHearts ? '❤️' : '🤍';
+        heartDisplay.appendChild(heartDiv);
+      }
     }
+    
+    // 사이드바 동기화용 텍스트 (기존 형태 유지)
+    const heartText = '❤️'.repeat(this.currentHearts) + '🤍'.repeat(this.maxHearts - this.currentHearts);
     
     // ✅ 사이드바 생명 동기화 (새로 추가된 로직)
     if (window.layoutManager && typeof window.layoutManager.syncToSidebar === 'function') {
-      window.layoutManager.syncToSidebar('lives', heartText);
-      console.log('💖 사이드바 하트 동기화 완료');
+      // 사이드바도 세로 배치로 동기화
+      const sidebarLives = document.getElementById('sidebarLives');
+      if (sidebarLives) {
+        sidebarLives.innerHTML = '';
+        sidebarLives.className = 'heart-vertical-container';
+        
+        for (let i = 0; i < this.maxHearts; i++) {
+          const heartDiv = document.createElement('div');
+          heartDiv.className = 'heart-item';
+          heartDiv.textContent = i < this.currentHearts ? '❤️' : '🤍';
+          sidebarLives.appendChild(heartDiv);
+        }
+      }
+      
+      console.log('💖 사이드바 하트 동기화 완료 (세로 배치)');
     }
   }
 

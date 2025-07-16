@@ -15,10 +15,10 @@
   --game-bottom-bar-height: 55px;
   --game-bottom-bar-compact-height: 35px;
   
-  /* 사이드바 레이아웃 변수 (새로 추가) */
-  --game-right-sidebar-width: 280px;
-  --game-right-sidebar-min-width: 240px;
-  --game-right-sidebar-max-width: 320px;
+  /* 사이드바 레이아웃 변수 (새로 추가) - 하트 세로 배치로 너비 최적화 */
+  --game-right-sidebar-width: 220px;
+  --game-right-sidebar-min-width: 200px;
+  --game-right-sidebar-max-width: 260px;
   --game-main-content-with-sidebar: calc(100% - var(--game-right-sidebar-width));
   
   --game-spacing-xs: 4px;

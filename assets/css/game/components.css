@@ -104,6 +104,70 @@
 }
 
 /* ============================================
+   하트 시스템 세로 배치 스타일
+   ============================================ */
+
+.heart-vertical-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 25px;
+  height: 100%;
+}
+
+.heart-item {
+  font-size: 16px;
+  line-height: 1;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  display: block;
+  width: 100%;
+}
+
+/* 바텀바에서의 하트 스타일 */
+.bottom-bar .heart-vertical-container {
+  height: 100%;
+  justify-content: space-evenly;
+  gap: 1px;
+}
+
+.bottom-bar .heart-item {
+  font-size: 14px;
+}
+
+/* 사이드바에서의 하트 스타일 */
+.sidebar-stat-value.heart-vertical-container {
+  height: auto;
+  min-height: 80px;
+  padding: 5px 0;
+}
+
+.sidebar-stat-value .heart-item {
+  font-size: 18px;
+  margin: 1px 0;
+}
+
+/* 반응형 하트 크기 조정 */
+@media (max-width: 480px) {
+  .bottom-bar .heart-item {
+    font-size: 12px;
+  }
+  
+  .bottom-bar .heart-vertical-container {
+    gap: 0;
+  }
+}
+
+@media (max-width: 375px) {
+  .bottom-bar .heart-item {
+    font-size: 10px;
+  }
+}
+
+/* ============================================
    모바일 반응형 스타일
    ============================================ */
 @media (max-width: 600px) {
