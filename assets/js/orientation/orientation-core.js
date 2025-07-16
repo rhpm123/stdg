@@ -17,6 +17,7 @@
      this.initialized = false;
      this.fallbackMethods = [];
      this.supportInfo = null;
+     this.isProcessing = false; // 순환 참조 방지 플래그
      
      // 지원 성에 따른 초기화
      this.initialize();
@@ -142,6 +143,15 @@
     */
    handleOrientationChange(source = 'unknown') {
      try {
+       // 순환 참조 방지: 이미 처리 중인 경우 무시
+       if (this.isProcessing) {
+         console.log('⚠️ Orientation 처리 중 - 순환 참조 방지로 무시:', source);
+         return;
+       }
+       
+       // 처리 플래그 설정
+       this.isProcessing = true;
+       
        const previousState = this.isLandscape;
        this.updateOrientationState();
        
@@ -178,7 +188,10 @@
        }
        
      } catch (error) {
-       console.error('❌ Orientation 변경 처리 실패:', error);
+       console.error('❌ Orientation 변경 처리 중 오류:', error);
+     } finally {
+       // 처리 완료 후 플래그 해제
+       this.isProcessing = false;
      }
    }
    

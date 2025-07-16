@@ -28,6 +28,7 @@ class LayoutManager {
     this.isInitialized = false;
     this.deviceType = 'desktop';
     this.previousDeviceType = null; // 히스테리시스용 이전 디바이스 타입
+    this.isProcessing = false; // 순환 참조 방지 플래그
     
     // 히스테리시스 마진 설정 (±20px)
     this.hysteresisMargin = 20;
@@ -255,34 +256,51 @@ class LayoutManager {
    * 화면 크기 변경 처리
    */
   handleResize() {
-    const startTime = performance.now();
-    const beforeDevice = this.deviceType;
-    const beforeWidth = this.sidebarWidth[this.deviceType];
-    
-    this.detectDeviceType();
-    this.setupCSS();
-    
-    // 현재 모드에 따라 레이아웃 재조정
-    if (this.currentMode === 'sidebar') {
-      this.applySidebarMode();
-    } else {
-      this.applyBottomBarMode();
-    }
-    
-    const endTime = performance.now();
-    const afterWidth = this.sidebarWidth[this.deviceType];
-    
-    // 실제 디바이스 타입 변경이 있을 때만 로그 출력
-    if (beforeDevice !== this.deviceType) {
-      console.log('📱 화면 크기 변경 감지, 레이아웃 재계산 중...');
-      console.log('🔄 반응형 사이드바 너비 재계산 완료:', {
-        deviceChange: `${beforeDevice} → ${this.deviceType}`,
-        widthChange: `${beforeWidth}px → ${afterWidth}px`,
-        changed: true,
-        performanceMs: (endTime - startTime).toFixed(2),
-        currentMode: this.currentMode,
-        viewportSize: `${window.innerWidth}×${window.innerHeight}px`
-      });
+    try {
+      // 순환 참조 방지: 이미 처리 중인 경우 무시
+      if (this.isProcessing) {
+        console.log('⚠️ Layout 처리 중 - 순환 참조 방지로 무시');
+        return;
+      }
+      
+      // 처리 플래그 설정
+      this.isProcessing = true;
+      
+      const startTime = performance.now();
+      const beforeDevice = this.deviceType;
+      const beforeWidth = this.sidebarWidth[this.deviceType];
+      
+      this.detectDeviceType();
+      this.setupCSS();
+      
+      // 현재 모드에 따라 레이아웃 재조정
+      if (this.currentMode === 'sidebar') {
+        this.applySidebarMode();
+      } else {
+        this.applyBottomBarMode();
+      }
+      
+      const endTime = performance.now();
+      const afterWidth = this.sidebarWidth[this.deviceType];
+      
+      // 실제 디바이스 타입 변경이 있을 때만 로그 출력
+      if (beforeDevice !== this.deviceType) {
+        console.log('📱 화면 크기 변경 감지, 레이아웃 재계산 중...');
+        console.log('🔄 반응형 사이드바 너비 재계산 완료:', {
+          deviceChange: `${beforeDevice} → ${this.deviceType}`,
+          widthChange: `${beforeWidth}px → ${afterWidth}px`,
+          changed: true,
+          performanceMs: (endTime - startTime).toFixed(2),
+          currentMode: this.currentMode,
+          viewportSize: `${window.innerWidth}×${window.innerHeight}px`
+        });
+      }
+      
+    } catch (error) {
+      console.error('❌ Layout 처리 중 오류:', error);
+    } finally {
+      // 처리 완료 후 플래그 해제
+      this.isProcessing = false;
     }
   }
 
