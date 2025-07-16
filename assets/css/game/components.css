@@ -157,70 +157,201 @@
   font-size: var(--game-heart-size);
   margin: 0;
 }
+/* ===== 브레이크포인트별 하트 시스템 최적화 ===== */
 
-/* 반응형 하트 크기 조정 */
-@media (max-width: 768px) {
+/* 소형 모바일 (320px-374px) 하트 시스템 최적화 */
+@media (max-width: 374px) {
   .heart-item {
-    font-size: var(--game-heart-mobile-size);
+    font-size: var(--heart-size-small);
+    transition: all var(--animation-duration-fast) var(--animation-easing);
+    
+    /* 소형 모바일에서 터치 영역 보장 */
+    min-width: 22px;
+    min-height: 22px;
+    
+    /* GPU 가속 및 성능 최적화 */
+    transform: var(--gpu-acceleration);
+    will-change: var(--will-change-transform);
   }
   
   .bottom-bar .heart-item {
-    font-size: var(--game-heart-mobile-size);
+    font-size: var(--heart-size-small);
+    min-width: 22px;
+    min-height: 22px;
   }
   
   .sidebar-stat-value .heart-item {
-    font-size: var(--game-heart-mobile-size);
+    font-size: var(--heart-size-small);
+    min-width: 22px;
+    min-height: 22px;
   }
   
   .heart-vertical-container {
-    min-width: calc(var(--game-heart-container-width) * 0.9);
-    gap: calc(var(--game-heart-gap) * 0.8);
-  }
-}
-
-@media (max-width: 480px) {
-  .heart-item {
-    font-size: var(--game-heart-small-size);
-  }
-  
-  .bottom-bar .heart-item {
-    font-size: var(--game-heart-small-size);
-  }
-  
-  .sidebar-stat-value .heart-item {
-    font-size: var(--game-heart-small-size);
-  }
-  
-  .heart-vertical-container {
-    min-width: calc(var(--game-heart-container-width) * 0.8);
-    gap: calc(var(--game-heart-gap) * 0.6);
+    min-width: var(--heart-container-width-small);
+    gap: var(--heart-gap-small);
+    padding: 2px 0;
+    
+    /* 성능 최적화 */
+    transform: var(--gpu-acceleration);
+    will-change: var(--will-change-transform);
   }
   
   .bottom-bar .heart-vertical-container {
-    gap: calc(var(--game-heart-gap) * 0.3);
+    gap: var(--heart-gap-small);
+    padding: 2px 0;
+  }
+  
+  .sidebar-stat-value.heart-vertical-container {
+    min-height: var(--heart-container-height-small);
+    gap: var(--heart-gap-small);
+    padding: 2px 0;
   }
 }
 
-@media (max-width: 375px) {
+/* 중형 모바일 (375px-413px) 하트 시스템 최적화 */
+@media (min-width: 375px) and (max-width: 413px) {
   .heart-item {
-    font-size: var(--game-heart-mini-size);
+    font-size: var(--heart-size-medium);
+    transition: all var(--animation-duration-fast) var(--animation-easing);
+    
+    /* 중형 모바일에서 터치 영역 보장 */
+    min-width: 26px;
+    min-height: 26px;
+    
+    /* GPU 가속 및 성능 최적화 */
+    transform: var(--gpu-acceleration);
+    will-change: var(--will-change-transform);
   }
   
   .bottom-bar .heart-item {
-    font-size: var(--game-heart-mini-size);
+    font-size: var(--heart-size-medium);
+    min-width: 26px;
+    min-height: 26px;
   }
   
   .sidebar-stat-value .heart-item {
-    font-size: var(--game-heart-mini-size);
+    font-size: var(--heart-size-medium);
+    min-width: 26px;
+    min-height: 26px;
   }
   
   .heart-vertical-container {
-    min-width: calc(var(--game-heart-container-width) * 0.7);
-    gap: calc(var(--game-heart-gap) * 0.5);
+    min-width: var(--heart-container-width-medium);
+    gap: var(--heart-gap-medium);
+    padding: 3px 0;
+    
+    /* 성능 최적화 */
+    transform: var(--gpu-acceleration);
+    will-change: var(--will-change-transform);
   }
   
   .bottom-bar .heart-vertical-container {
-    gap: calc(var(--game-heart-gap) * 0.2);
+    gap: var(--heart-gap-medium);
+    padding: 3px 0;
+  }
+  
+  .sidebar-stat-value.heart-vertical-container {
+    min-height: var(--heart-container-height-medium);
+    gap: var(--heart-gap-medium);
+    padding: 3px 0;
+  }
+}
+
+/* 대형 모바일 (414px-767px) 하트 시스템 최적화 */
+@media (min-width: 414px) and (max-width: 767px) {
+  .heart-item {
+    font-size: var(--heart-size-large);
+    transition: all var(--animation-duration-fast) var(--animation-easing);
+    
+    /* 대형 모바일에서 터치 영역 보장 */
+    min-width: 30px;
+    min-height: 30px;
+    
+    /* GPU 가속 및 성능 최적화 */
+    transform: var(--gpu-acceleration);
+    will-change: var(--will-change-transform);
+  }
+  
+  .bottom-bar .heart-item {
+    font-size: var(--heart-size-large);
+    min-width: 30px;
+    min-height: 30px;
+  }
+  
+  .sidebar-stat-value .heart-item {
+    font-size: var(--heart-size-large);
+    min-width: 30px;
+    min-height: 30px;
+  }
+  
+  .heart-vertical-container {
+    min-width: var(--heart-container-width-large);
+    gap: var(--heart-gap-large);
+    padding: 4px 0;
+    
+    /* 성능 최적화 */
+    transform: var(--gpu-acceleration);
+    will-change: var(--will-change-transform);
+  }
+  
+  .bottom-bar .heart-vertical-container {
+    gap: var(--heart-gap-large);
+    padding: 4px 0;
+  }
+  
+  .sidebar-stat-value.heart-vertical-container {
+    min-height: var(--heart-container-height-large);
+    gap: var(--heart-gap-large);
+    padding: 4px 0;
+  }
+}
+
+/* 태블릿/데스크톱 (768px+) 하트 시스템 최적화 */
+@media (min-width: 768px) {
+  .heart-item {
+    font-size: var(--heart-size-desktop);
+    transition: all var(--animation-duration-fast) var(--animation-easing);
+    
+    /* 데스크톱에서 터치 영역 보장 */
+    min-width: 34px;
+    min-height: 34px;
+    
+    /* GPU 가속 및 성능 최적화 */
+    transform: var(--gpu-acceleration);
+    will-change: var(--will-change-transform);
+  }
+  
+  .bottom-bar .heart-item {
+    font-size: var(--heart-size-desktop);
+    min-width: 34px;
+    min-height: 34px;
+  }
+  
+  .sidebar-stat-value .heart-item {
+    font-size: var(--heart-size-desktop);
+    min-width: 34px;
+    min-height: 34px;
+  }
+  
+  .heart-vertical-container {
+    min-width: var(--heart-container-width-desktop);
+    gap: var(--heart-gap-desktop);
+    padding: 5px 0;
+    
+    /* 성능 최적화 */
+    transform: var(--gpu-acceleration);
+    will-change: var(--will-change-transform);
+  }
+  
+  .bottom-bar .heart-vertical-container {
+    gap: var(--heart-gap-desktop);
+    padding: 5px 0;
+  }
+  
+  .sidebar-stat-value.heart-vertical-container {
+    min-height: var(--heart-container-height-desktop);
+    gap: var(--heart-gap-desktop);
+    padding: 5px 0;
   }
 }
 
@@ -446,4 +577,167 @@
     animation: none;
     transform: scale(1.02);
   }
+}
+
+
+/* ===== 하트 시스템 애니메이션 브레이크포인트별 최적화 ===== */
+
+/* 소형 모바일 (320px-374px) 애니메이션 최적화 */
+@media (max-width: 374px) {
+  .heart-item {
+    animation-duration: calc(var(--animation-duration-slow) * 1.2);
+    animation-timing-function: ease-in-out;
+  }
+  
+  .heart-item:hover {
+    animation-duration: calc(var(--animation-duration-fast) * 0.8);
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 2px rgba(255, 0, 0, 0.6));
+  }
+  
+  .heart-item:active {
+    animation-duration: calc(var(--animation-duration-fast) * 0.6);
+    transform: scale(0.95);
+  }
+}
+
+/* 중형 모바일 (375px-413px) 애니메이션 최적화 */
+@media (min-width: 375px) and (max-width: 413px) {
+  .heart-item {
+    animation-duration: var(--animation-duration-slow);
+    animation-timing-function: ease-in-out;
+  }
+  
+  .heart-item:hover {
+    animation-duration: var(--animation-duration-fast);
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 3px rgba(255, 0, 0, 0.7));
+  }
+  
+  .heart-item:active {
+    animation-duration: calc(var(--animation-duration-fast) * 0.7);
+    transform: scale(0.96);
+  }
+}
+
+/* 대형 모바일 (414px-767px) 애니메이션 최적화 */
+@media (min-width: 414px) and (max-width: 767px) {
+  .heart-item {
+    animation-duration: calc(var(--animation-duration-slow) * 0.9);
+    animation-timing-function: ease-in-out;
+  }
+  
+  .heart-item:hover {
+    animation-duration: calc(var(--animation-duration-fast) * 0.9);
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 4px rgba(255, 0, 0, 0.8));
+  }
+  
+  .heart-item:active {
+    animation-duration: calc(var(--animation-duration-fast) * 0.8);
+    transform: scale(0.97);
+  }
+}
+
+/* 태블릿/데스크톱 (768px+) 애니메이션 최적화 */
+@media (min-width: 768px) {
+  .heart-item {
+    animation-duration: calc(var(--animation-duration-slow) * 0.8);
+    animation-timing-function: ease-in-out;
+  }
+  
+  .heart-item:hover {
+    animation-duration: calc(var(--animation-duration-fast) * 0.8);
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.9));
+  }
+  
+  .heart-item:active {
+    animation-duration: calc(var(--animation-duration-fast) * 0.9);
+    transform: scale(0.98);
+  }
+}
+
+/* 터치 디바이스 최적화 */
+@media (hover: none) and (pointer: coarse) {
+  .heart-item:hover {
+    animation: none;
+    transform: none;
+    filter: none;
+  }
+  
+  .heart-item:active {
+    animation: heartBeat var(--animation-duration-fast) ease-in-out;
+    transform: scale(0.95);
+  }
+}
+
+/* 하트 시스템 접근성 개선 */
+.heart-vertical-container:focus-within {
+  outline: 2px solid rgba(255, 182, 193, 0.5);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.heart-item:focus {
+  outline: 2px solid rgba(255, 182, 193, 0.7);
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+
+/* 고대비 모드 지원 */
+@media (prefers-contrast: high) {
+  .heart-item {
+    animation: none;
+    text-shadow: none;
+    filter: none;
+  }
+  
+  .heart-item:hover {
+    animation: none;
+    transform: none;
+    background-color: ButtonHighlight;
+    outline: 2px solid ButtonText;
+  }
+  
+  .heart-item:active {
+    animation: none;
+    transform: none;
+    background-color: ButtonShadow;
+  }
+}
+
+/* 성능 최적화 - 애니메이션 감소 선호 사용자 재정의 */
+@media (prefers-reduced-motion: reduce) {
+  .heart-item {
+    animation: none;
+  }
+  
+  .heart-item:hover {
+    animation: none;
+    transform: scale(1.02);
+    transition: transform 0.1s ease;
+    filter: none;
+  }
+  
+  .heart-item:active {
+    animation: none;
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+  }
+  
+  .heart-item.losing,
+  .heart-item.recovering {
+    animation: none;
+    transition: opacity 0.3s ease;
+  }
+}
+
+/* 새로운 강화 애니메이션 클래스 */
+.heart-item.losing-enhanced {
+  animation: heartLoss var(--animation-duration-normal) ease-out forwards;
+}
+
+.heart-item.recovering-enhanced {
+  animation: heartRecover var(--animation-duration-normal) ease-out forwards;
 }
