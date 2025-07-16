@@ -363,4 +363,9 @@ if (typeof window !== 'undefined') {
     delegateEvent,
     addEventListenerOnce
   };
-} 
+  
+  // 모듈 로더 시스템에 등록 (CommonUtils 에 의존)
+  if (typeof window.registerModule === 'function') {
+    window.registerModule('EventUtils', window.EventUtils, ['CommonUtils']);
+  }
+  } 

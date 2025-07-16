@@ -230,4 +230,9 @@ if (typeof window !== 'undefined') {
     safeJSONParse,
     safeJSONStringify
   };
-} 
+  
+  // 모듈 로더 시스템에 등록
+  if (typeof window.registerModule === 'function') {
+    window.registerModule('CommonUtils', window.CommonUtils, []);
+  }
+  } 
