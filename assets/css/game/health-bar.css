@@ -327,18 +327,18 @@
 }
 
 /* ============================================
-   체력바 상태별 애니메이션
+   체력바 상태별 애니메이션 (최적화)
    ============================================ */
 
-/* 위험 상태 애니메이션 */
+/* 위험 상태 애니메이션 - 더 미세한 움직임 */
 @keyframes healthBarCriticalPulse {
   0% {
-    opacity: 0.8;
-    transform: scaleY(0.95) scaleX(0.98);
+    opacity: 0.85;
+    transform: scaleY(0.98) scaleX(0.99);
   }
   100% {
     opacity: 1;
-    transform: scaleY(1.05) scaleX(1.02);
+    transform: scaleY(1.02) scaleX(1.01);
   }
 }
 
@@ -347,18 +347,16 @@
     box-shadow: 
       inset 0 2px 4px rgba(255, 255, 255, 0.4),
       inset 0 -2px 4px rgba(0, 0, 0, 0.3),
-      0 0 20px rgba(255, 23, 68, 0.8),
-      0 0 40px rgba(255, 23, 68, 0.6),
-      0 0 60px rgba(255, 23, 68, 0.4);
+      0 0 15px rgba(255, 23, 68, 0.7),
+      0 0 30px rgba(255, 23, 68, 0.5);
   }
   100% {
     box-shadow: 
       inset 0 2px 4px rgba(255, 255, 255, 0.4),
       inset 0 -2px 4px rgba(0, 0, 0, 0.3),
-      0 0 30px rgba(255, 23, 68, 1),
-      0 0 60px rgba(255, 23, 68, 0.8),
-      0 0 90px rgba(255, 23, 68, 0.6),
-      0 0 120px rgba(255, 23, 68, 0.4);
+      0 0 25px rgba(255, 23, 68, 0.9),
+      0 0 50px rgba(255, 23, 68, 0.7),
+      0 0 75px rgba(255, 23, 68, 0.5);
   }
 }
 
@@ -367,45 +365,15 @@
     transform: translateX(0);
   }
   25% {
-    transform: translateX(-1px);
+    transform: translateX(-0.5px);
   }
   75% {
-    transform: translateX(1px);
+    transform: translateX(0.5px);
   }
 }
 
-/* 경고 상태 애니메이션 */
+/* 경고 상태 애니메이션 - 더 부드러운 움직임 */
 @keyframes healthBarWarningPulse {
-  0%, 100% {
-    opacity: 0.85;
-    transform: scaleY(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scaleY(1.03);
-  }
-}
-
-@keyframes healthBarWarningGlow {
-  0% {
-    box-shadow: 
-      inset 0 2px 4px rgba(255, 255, 255, 0.4),
-      inset 0 -2px 4px rgba(0, 0, 0, 0.3),
-      0 0 15px rgba(255, 152, 0, 0.6),
-      0 0 30px rgba(255, 152, 0, 0.4);
-  }
-  100% {
-    box-shadow: 
-      inset 0 2px 4px rgba(255, 255, 255, 0.4),
-      inset 0 -2px 4px rgba(0, 0, 0, 0.3),
-      0 0 25px rgba(255, 152, 0, 0.8),
-      0 0 50px rgba(255, 152, 0, 0.6),
-      0 0 75px rgba(255, 152, 0, 0.4);
-  }
-}
-
-/* 낮음 상태 애니메이션 */
-@keyframes healthBarLowPulse {
   0%, 100% {
     opacity: 0.9;
     transform: scaleY(1);
@@ -416,25 +384,55 @@
   }
 }
 
-@keyframes healthBarLowGlow {
+@keyframes healthBarWarningGlow {
   0% {
     box-shadow: 
       inset 0 2px 4px rgba(255, 255, 255, 0.4),
       inset 0 -2px 4px rgba(0, 0, 0, 0.3),
-      0 0 12px rgba(255, 235, 59, 0.5),
-      0 0 25px rgba(255, 235, 59, 0.3);
+      0 0 12px rgba(255, 152, 0, 0.6),
+      0 0 24px rgba(255, 152, 0, 0.4);
   }
   100% {
     box-shadow: 
       inset 0 2px 4px rgba(255, 255, 255, 0.4),
       inset 0 -2px 4px rgba(0, 0, 0, 0.3),
-      0 0 20px rgba(255, 235, 59, 0.7),
-      0 0 40px rgba(255, 235, 59, 0.5),
-      0 0 60px rgba(255, 235, 59, 0.3);
+      0 0 20px rgba(255, 152, 0, 0.8),
+      0 0 40px rgba(255, 152, 0, 0.6),
+      0 0 60px rgba(255, 152, 0, 0.4);
   }
 }
 
-/* 좋음 상태 애니메이션 */
+/* 낮음 상태 애니메이션 - 더 부드러운 움직임 */
+@keyframes healthBarLowPulse {
+  0%, 100% {
+    opacity: 0.92;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.015);
+  }
+}
+
+@keyframes healthBarLowGlow {
+  0% {
+    box-shadow: 
+      inset 0 2px 4px rgba(255, 255, 255, 0.4),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+      0 0 10px rgba(255, 235, 59, 0.5),
+      0 0 20px rgba(255, 235, 59, 0.3);
+  }
+  100% {
+    box-shadow: 
+      inset 0 2px 4px rgba(255, 255, 255, 0.4),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+      0 0 16px rgba(255, 235, 59, 0.7),
+      0 0 32px rgba(255, 235, 59, 0.5),
+      0 0 48px rgba(255, 235, 59, 0.3);
+  }
+}
+
+/* 좋음 상태 애니메이션 - 더 부드러운 움직임 */
 @keyframes healthBarGoodPulse {
   0%, 100% {
     opacity: 0.95;
@@ -451,52 +449,64 @@
     box-shadow: 
       inset 0 2px 4px rgba(255, 255, 255, 0.4),
       inset 0 -2px 4px rgba(0, 0, 0, 0.3),
-      0 0 10px rgba(0, 255, 136, 0.4),
-      0 0 20px rgba(0, 255, 136, 0.2);
+      0 0 8px rgba(0, 255, 136, 0.4),
+      0 0 16px rgba(0, 255, 136, 0.2);
   }
   100% {
     box-shadow: 
       inset 0 2px 4px rgba(255, 255, 255, 0.4),
       inset 0 -2px 4px rgba(0, 0, 0, 0.3),
-      0 0 15px rgba(0, 255, 136, 0.6),
-      0 0 30px rgba(0, 255, 136, 0.4),
-      0 0 45px rgba(0, 255, 136, 0.2);
+      0 0 12px rgba(0, 255, 136, 0.6),
+      0 0 24px rgba(0, 255, 136, 0.4),
+      0 0 36px rgba(0, 255, 136, 0.2);
   }
 }
 
-/* 기본 애니메이션 */
+/* 기본 애니메이션 - 더 부드러운 움직임 */
 @keyframes healthBarPulse {
   0% {
-    opacity: 0.9;
-    transform: scaleY(0.98);
+    opacity: 0.92;
+    transform: scaleY(0.99);
   }
   100% {
     opacity: 1;
-    transform: scaleY(1.02);
+    transform: scaleY(1.01);
   }
 }
 
-@keyframes healthBarGlow {
+/* 세로형 체력바 전용 애니메이션 */
+@keyframes healthBarVerticalPulse {
+  0% {
+    opacity: 0.9;
+    transform: scaleX(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1.02);
+  }
+}
+
+@keyframes healthBarVerticalGlow {
   0% {
     box-shadow: 
-      inset 0 1px 2px rgba(255, 255, 255, 0.3),
-      0 0 10px rgba(255, 23, 68, 0.6);
+      inset 0 0 8px rgba(0, 0, 0, 0.3),
+      0 0 6px rgba(0, 255, 136, 0.3);
   }
   100% {
     box-shadow: 
-      inset 0 1px 2px rgba(255, 255, 255, 0.3),
-      0 0 20px rgba(255, 23, 68, 0.8),
-      0 0 30px rgba(255, 23, 68, 0.4);
+      inset 0 0 8px rgba(0, 0, 0, 0.3),
+      0 0 12px rgba(0, 255, 136, 0.5),
+      0 0 24px rgba(0, 255, 136, 0.3);
   }
 }
 
-@keyframes healthBarWarning {
-  0%, 100% {
-    transform: scaleY(1);
-  }
-  50% {
-    transform: scaleY(1.05);
-  }
+/* 세로형 체력바에 애니메이션 적용 */
+.sidebar-health-bar-section .health-bar {
+  animation: healthBarVerticalGlow 2s ease-in-out infinite alternate;
+}
+
+.sidebar-health-bar-section .health-bar-fill {
+  animation: healthBarVerticalPulse 2s ease-in-out infinite alternate;
 }
 
 /* 체력바 감소 애니메이션 */
@@ -516,19 +526,19 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 10px;
+  gap: var(--game-sidebar-item-spacing);
+  padding: var(--game-sidebar-padding);
 }
 
 .sidebar-health-bar-section .health-bar {
-  width: 20px; /* 세로형 체력바 너비 */
-  height: 100px; /* 세로형 체력바 높이 */
+  width: var(--game-health-bar-width); /* 세로형 체력바 너비 20px → 16px */
+  height: var(--game-health-bar-height); /* 세로형 체력바 높이 100px → 90px */
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
-  border-radius: 10px;
+  border-radius: 8px; /* 너비 축소에 맞춰 둥글기 조정 */
   overflow: hidden;
   position: relative;
   border: 2px solid rgba(255, 255, 255, 0.2);
-  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.3);
 }
 
 .sidebar-health-bar-section .health-bar-fill {
@@ -544,7 +554,7 @@
     #e74c3c 90%,
     #c0392b 100%
   );
-  border-radius: 8px;
+  border-radius: 6px; /* 너비 축소에 맞춰 둥글기 조정 */
   transition: height 0.3s ease;
   transform-origin: bottom;
 }
@@ -555,7 +565,7 @@
   left: 50%;
   transform: translate(-50%, -50%) rotate(-90deg);
   color: white;
-  font-size: 0.65rem;
+  font-size: var(--game-health-bar-text-size); /* 0.65rem → 0.6rem */
   font-weight: bold;
   text-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
   white-space: nowrap;
@@ -564,26 +574,55 @@
 /* 모바일에서 세로형 체력바 최적화 */
 @media (max-width: 768px) {
   .sidebar-health-bar-section {
-    padding: 6px;
+    padding: var(--game-sidebar-padding);
+    gap: var(--game-sidebar-item-spacing);
   }
   
   .sidebar-health-bar-section .health-bar {
-    width: 16px;
-    height: 80px;
+    width: var(--game-health-bar-mobile-width); /* 16px → 12px */
+    height: var(--game-health-bar-mobile-height); /* 80px → 70px */
+    border-radius: 6px; /* 너비 축소에 맞춰 둥글기 조정 */
+  }
+  
+  .sidebar-health-bar-section .health-bar-fill {
+    border-radius: 4px; /* 너비 축소에 맞춰 둥글기 조정 */
   }
   
   .sidebar-health-bar-section .health-bar-text {
-    font-size: 0.55rem;
+    font-size: var(--game-health-bar-text-mobile-size); /* 0.55rem → 0.5rem */
   }
 }
 
 @media (max-width: 480px) {
   .sidebar-health-bar-section .health-bar {
-    width: 14px;
-    height: 70px;
+    width: var(--game-health-bar-small-width); /* 14px → 10px */
+    height: var(--game-health-bar-small-height); /* 70px → 60px */
+    border-radius: 5px; /* 너비 축소에 맞춰 둥글기 조정 */
+  }
+  
+  .sidebar-health-bar-section .health-bar-fill {
+    border-radius: 3px; /* 너비 축소에 맞춰 둥글기 조정 */
   }
   
   .sidebar-health-bar-section .health-bar-text {
-    font-size: 0.5rem;
+    font-size: var(--game-health-bar-text-small-size); /* 0.5rem → 0.45rem */
   }
+}
+
+/* 초소형 모바일 환경에서 체력바 최적화 (375px 이하) */
+@media (max-width: 375px) {
+  .sidebar-health-bar-section .health-bar {
+    width: calc(var(--game-health-bar-small-width) * 0.9); /* 10px → 9px */
+    height: calc(var(--game-health-bar-small-height) * 0.9); /* 60px → 54px */
+    border-radius: 4px;
+  }
+  
+  .sidebar-health-bar-section .health-bar-fill {
+    border-radius: 3px;
+  }
+  
+  .sidebar-health-bar-section .health-bar-text {
+    font-size: calc(var(--game-health-bar-text-small-size) * 0.9); /* 0.45rem → 0.4rem */
+  }
+} 
 } 

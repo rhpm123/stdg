@@ -31,6 +31,17 @@
   --game-sidebar-section-gap: 4px; /* 섹션 간격 8px → 4px */
   --game-sidebar-item-spacing: 2px; /* 아이템 간격 4px → 2px */
   
+  /* 체력바 세로 최적화 변수 */
+  --game-health-bar-width: 16px; /* 데스크톱 체력바 너비 20px → 16px */
+  --game-health-bar-height: 90px; /* 데스크톱 체력바 높이 100px → 90px */
+  --game-health-bar-mobile-width: 12px; /* 모바일 체력바 너비 16px → 12px */
+  --game-health-bar-mobile-height: 70px; /* 모바일 체력바 높이 80px → 70px */
+  --game-health-bar-small-width: 10px; /* 소형 모바일 체력바 너비 14px → 10px */
+  --game-health-bar-small-height: 60px; /* 소형 모바일 체력바 높이 70px → 60px */
+  --game-health-bar-text-size: 0.6rem; /* 체력바 텍스트 크기 0.65rem → 0.6rem */
+  --game-health-bar-text-mobile-size: 0.5rem; /* 모바일 체력바 텍스트 크기 0.55rem → 0.5rem */
+  --game-health-bar-text-small-size: 0.45rem; /* 소형 모바일 체력바 텍스트 크기 0.5rem → 0.45rem */
+  
   --game-spacing-xs: 4px;
   --game-spacing-sm: 8px;
   --game-spacing-md: 16px;
