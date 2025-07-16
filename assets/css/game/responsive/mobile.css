@@ -1,0 +1,300 @@
+/* ============================================
+   모바일 전용 반응형 스타일 (768px 이하)
+   ============================================ */
+
+/* 모바일 터치 이벤트 최적화 */
+@media (max-width: 768px) {
+  /* 기본 터치 영역 설정 */
+  .game-image-container {
+    /* 터치 이벤트 가속화 */
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    
+    /* 모바일에서 이미지 비율 조정 */
+    max-width: 100%;
+    padding: 0 10px;
+  }
+  
+  /* 이미지 터치 영역 최적화 */
+  .game-image {
+    /* 모바일에서 터치가 잘 되도록 비율 조정 */
+    max-width: 100%;
+    height: auto;
+    
+    /* 터치 이벤트 레이턴시 최소화 */
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+  
+  /* 차이점 마크 터치 영역 확대 */
+  .difference-mark {
+    /* 모바일에서 터치하기 쉽도록 크기 증가 */
+    min-width: 44px !important;
+    min-height: 44px !important;
+    
+    /* 터치 영역 시각적 피드백 강화 */
+    border-width: 3px;
+    transform: scale(1.1);
+    
+    /* 터치 이벤트 최적화 */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(255, 255, 255, 0.3);
+  }
+  
+  /* 버튼 터치 영역 최적화 */
+  .control-btn, .btn-primary, .btn-secondary {
+    /* 모바일 최소 터치 영역 44px 보장 */
+    min-height: 44px;
+    min-width: 44px;
+    padding: 12px 16px;
+    
+    /* 터치 피드백 강화 */
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    touch-action: manipulation;
+    
+    /* 터치시 비주얼 피드백 */
+    transition: all 0.15s ease-out;
+  }
+  
+  .control-btn:active, .btn-primary:active, .btn-secondary:active {
+    transform: scale(0.95);
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+  
+  /* 하단 바 터치 영역 최적화 */
+  .bottom-bar {
+    /* 모바일에서 안전한 터치 영역 보장 */
+    min-height: 60px;
+    
+    /* 모바일 최적화 그리드 비율 - CSS 변수 기반 */
+    grid-template-columns: var(--grid-stats-ratio) var(--grid-progress-ratio) var(--grid-controls-ratio) !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px); /* 아이폰 X 이상 노치 대응 */
+  }
+  
+  .bottom-bar .stat-value {
+    /* 모바일에서 터치 영역 보장 */
+    min-height: 40px;
+    min-width: 60px;
+    
+    /* 터치 시 비주얼 피드백 */
+    transition: all 0.2s ease;
+  }
+  
+  .bottom-bar .stat-value:active {
+    transform: scale(0.97);
+    opacity: 0.8;
+  }
+}
+
+/* 소형 화면 (480px 이하) 최적화 */
+@media (max-width: 480px) {
+  /* 소형 화면 그리드 비율 - 모바일과 통일 */
+  .bottom-bar {
+    grid-template-columns: var(--grid-stats-ratio) var(--grid-progress-ratio) var(--grid-controls-ratio) !important;
+  }
+  
+  .bottom-bar .stat-value {
+    /* 소형 화면에서 flex-grow 기반 유연한 크기 조정 */
+    min-width: 0; /* 유연성 최대화 */
+    font-size: 0.7rem; /* 공간 절약 */
+    padding: 6px 8px; /* 최소 패딩 */
+    
+    /* 텍스트 오버플로우 처리 */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    
+    /* flex-grow가 적용된 상태에서 균형 조정 */
+    flex-shrink: 1; /* 필요시 축소 허용 */
+  }
+  
+  /* 하트 이모티콘 간격 조정 (소형 화면용) */
+  .bottom-bar .stat-value:has(#lives) {
+    letter-spacing: 1px; /* 공간 절약을 위해 간격 줄임 */
+    font-size: 0.65rem; /* 하트 크기 축소 */
+  }
+  
+  /* 점수 칸 공간 활용 최적화 */
+  .bottom-bar .stat-value:has(#score) {
+    flex-grow: 1.8; /* 소형 화면에서 점수 공간 약간 줄임 */
+  }
+  
+  .bottom-bar .stat-value:has(#timer) {
+    flex-grow: 1.3; /* 시간 공간 약간 줄임 */
+  }
+}
+
+/* 초소형 화면 (아이폰 SE 등) 최적화 */
+@media (max-width: 375px) {
+  .game-title {
+    font-size: 1rem;
+  }
+  
+  .bottom-bar {
+    /* 소형 화면에서 공간 효율성 */
+    padding: 8px;
+    gap: 4px;
+    
+    /* 초소형 화면 그리드 비율 - 모바일과 통일 */
+    grid-template-columns: var(--grid-stats-ratio) var(--grid-progress-ratio) var(--grid-controls-ratio) !important;
+  }
+  
+  .bottom-bar .stat-value {
+    /* 초소형 화면에서 극한 공간 절약 */
+    min-width: 0; /* 완전 유연화 */
+    font-size: 0.65rem; /* 더 작은 폰트 */
+    padding: 4px 6px; /* 최소 패딩 유지 */
+    
+    /* 텍스트 오버플로우 처리 강화 */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex-shrink: 1;
+  }
+  
+  /* 초소형 화면에서 하트 간격 더 축소 */
+  .bottom-bar .stat-value:has(#lives) {
+    letter-spacing: 0.5px;
+    font-size: 0.6rem;
+  }
+  
+  .control-btn {
+    font-size: 0.8rem;
+    padding: 8px 12px;
+  }
+  
+  /* 모달 마진 강화 */
+  .modal-content {
+    width: 98%;
+    margin: 5px;
+  }
+  
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 15px;
+  }
+}
+
+/* 모바일 세로모드: 이미지 세로 배치 */
+@media (max-width: 768px) and (orientation: portrait) {
+  .images-container {
+    flex-direction: column !important;
+    gap: 15px;
+    align-items: center;
+  }
+  
+  .image-section {
+    max-width: 95% !important;
+    width: 95%;
+    height: auto;
+    min-height: 250px;
+  }
+}
+
+/* iOS Safari 전용 최적화 */
+@supports (-webkit-touch-callout: none) {
+  /* iOS에서 오류를 일으킬 수 있는 CSS 속성 조정 */
+  .game-image {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+  }
+  
+  /* iOS에서 더 나은 터치 반응성 */
+  .difference-mark,
+  .control-btn {
+    cursor: pointer;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+  }
+  
+  /* iOS에서 오딘오 자동재생 방지 */
+  input, button {
+    -webkit-touch-callout: none;
+  }
+}
+
+/* ============================================
+   모바일 사이드바 강제 표시 설정
+   ============================================ */
+
+/* 모바일 환경에서 사이드바 표시 (768px 이하) */
+@media (max-width: 768px) {
+  /* 메인 레이아웃 그리드 설정 */
+  .main-layout-wrapper {
+    display: grid !important;
+    grid-template-columns: 1fr var(--game-right-sidebar-width) !important;
+    grid-template-areas: "content sidebar" !important;
+    height: calc(100vh - var(--game-header-height)) !important;
+    height: calc(100dvh - var(--game-header-height)) !important;
+    max-height: calc(100vh - var(--game-header-height)) !important;
+    max-height: calc(100dvh - var(--game-header-height)) !important;
+  }
+  
+  /* 사이드바 강제 표시 */
+  .right-sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+    pointer-events: auto !important;
+    position: fixed !important;
+    top: var(--game-header-height) !important;
+    right: 0 !important;
+    width: var(--game-right-sidebar-width) !important;
+    min-width: var(--game-right-sidebar-min-width) !important;
+    max-width: var(--game-right-sidebar-max-width) !important;
+    height: calc(100vh - var(--game-header-height)) !important;
+    height: calc(100dvh - var(--game-header-height)) !important;
+    z-index: 1000 !important;
+  }
+  
+  /* 바텀바 완전 숨김 */
+  .bottom-bar {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  
+  /* 메인 콘텐츠 영역 조정 */
+  .main-content {
+    height: calc(100vh - var(--game-header-height)) !important;
+    height: calc(100dvh - var(--game-header-height)) !important;
+    max-height: calc(100vh - var(--game-header-height)) !important;
+    max-height: calc(100dvh - var(--game-header-height)) !important;
+    padding-bottom: 0 !important;
+  }
+}
+
+/* 소형 모바일 환경에서 사이드바 표시 (480px 이하) */
+@media (max-width: 480px) {
+  .main-layout-wrapper {
+    display: grid !important;
+    grid-template-columns: 1fr var(--game-right-sidebar-width) !important;
+    grid-template-areas: "content sidebar" !important;
+  }
+  
+  .right-sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+    pointer-events: auto !important;
+    position: fixed !important;
+    top: var(--game-header-height) !important;
+    right: 0 !important;
+    height: calc(100vh - var(--game-header-height)) !important;
+    height: calc(100dvh - var(--game-header-height)) !important;
+    z-index: 1000 !important;
+  }
+  
+  /* 바텀바 완전 숨김 */
+  .bottom-bar {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}

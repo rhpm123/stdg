@@ -97,17 +97,25 @@
 /* 모바일에서 메인 콘텐츠 영역 조정 (사이드바 공간 확보) */
 @media (max-width: 768px) {
   .main-content {
-    margin-right: 160px; /* 모바일 사이드바 크기만큼 여백 확보 */
-    width: calc(100% - 160px); /* 사이드바 크기만큼 축소 */
+    margin-right: var(--game-right-sidebar-width); /* 사이드바 크기만큼 여백 확보 */
+    width: calc(100% - var(--game-right-sidebar-width)); /* 사이드바 크기만큼 축소 */
+    height: calc(100vh - var(--game-header-height)) !important;
+    height: calc(100dvh - var(--game-header-height)) !important;
+    max-height: calc(100vh - var(--game-header-height)) !important;
+    max-height: calc(100dvh - var(--game-header-height)) !important;
+    padding-bottom: 0 !important;
   }
   
   .main-layout-wrapper {
-    display: block; /* 기본 블록 레이아웃 */
+    display: grid !important; /* 그리드 레이아웃으로 변경 */
+    grid-template-columns: 1fr var(--game-right-sidebar-width) !important;
+    grid-template-areas: "content sidebar" !important;
   }
   
   .main-layout-content {
-    width: calc(100% - 160px);
-    margin-right: 160px;
+    grid-area: content;
+    width: 100%; /* 그리드 영역 전체 사용 */
+    margin-right: 0; /* 그리드에서는 마진 불필요 */
   }
   
   .images-container {
@@ -122,13 +130,25 @@
 
 @media (max-width: 480px) {
   .main-content {
-    margin-right: 140px; /* 소형 모바일 사이드바 크기 */
-    width: calc(100% - 140px);
+    margin-right: var(--game-right-sidebar-width); /* 소형 모바일에서도 변수 사용 */
+    width: calc(100% - var(--game-right-sidebar-width));
+    height: calc(100vh - var(--game-header-height)) !important;
+    height: calc(100dvh - var(--game-header-height)) !important;
+    max-height: calc(100vh - var(--game-header-height)) !important;
+    max-height: calc(100dvh - var(--game-header-height)) !important;
+    padding-bottom: 0 !important;
+  }
+  
+  .main-layout-wrapper {
+    display: grid !important;
+    grid-template-columns: 1fr var(--game-right-sidebar-width) !important;
+    grid-template-areas: "content sidebar" !important;
   }
   
   .main-layout-content {
-    width: calc(100% - 140px);
-    margin-right: 140px;
+    grid-area: content;
+    width: 100%;
+    margin-right: 0;
   }
   
   .images-container {
