@@ -3,6 +3,11 @@
  * 서버와의 통신을 담당합니다.
  */
 
+// CommonUtils 사용을 위한 대기
+waitForModules(['CommonUtils']).then(() => {
+  console.log('✅ API 클라이언트에서 CommonUtils 사용 가능');
+});
+
 // API 기본 설정
 const API_BASE_URL = '';
 const API_TIMEOUT = 10000; // 10초
@@ -36,7 +41,11 @@ async function apiCall(url, options = {}) {
       throw new Error('요청 시간이 초과되었습니다.');
     }
     
-    console.error('API 호출 오류:', error);
+    if (window.CommonUtils) {
+      window.CommonUtils.handleError(error, 'API 호출 오류');
+    } else {
+      console.error('API 호출 오류:', error);
+    }
     throw error;
   }
 }

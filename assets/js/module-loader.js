@@ -232,5 +232,41 @@
   console.log('  - gameModuleLoader.isReady(name): 모듈 로드 상태 확인');
   console.log('  - waitForModules([modules]): 모듈 로드 대기');
   console.log('  - gameModuleLoader.getStatus(): 전체 상태 확인');
+  console.log('  - gameModuleLoader.getStatus(): 전체 상태 확인');
+  
+  // 유틸리티 모듈들 자동 등록
+  console.log('🔧 유틸리티 모듈 자동 등록 시작...');
+  
+  // CommonUtils 등록
+  if (window.CommonUtils) {
+    registerModule('CommonUtils', window.CommonUtils, []);
+  }
+  
+  // DOMUtils 등록 (CommonUtils 의존)
+  if (window.DOMUtils) {
+    registerModule('DOMUtils', window.DOMUtils, ['CommonUtils']);
+  }
+  
+  // EventUtils 등록 (CommonUtils 의존)
+  if (window.EventUtils) {
+    registerModule('EventUtils', window.EventUtils, ['CommonUtils']);
+  }
+  
+  console.log('✅ 유틸리티 모듈 자동 등록 완료');
+  
+  // 유틸리티 모듈들이 로드되었는지 확인
+  Promise.resolve().then(() => {
+    const utilityModules = ['CommonUtils', 'DOMUtils', 'EventUtils'];
+    const loadedModules = utilityModules.filter(name => gameModuleLoader.isReady(name));
+    
+    if (loadedModules.length > 0) {
+      console.log(`📦 로드된 유틸리티 모듈: [${loadedModules.join(', ')}]`);
+    }
+    
+    const missingModules = utilityModules.filter(name => !gameModuleLoader.isReady(name));
+    if (missingModules.length > 0) {
+      console.warn(`⚠️ 누락된 유틸리티 모듈: [${missingModules.join(', ')}]`);
+    }
+  });
   
 })(window); 

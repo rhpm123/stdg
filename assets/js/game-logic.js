@@ -2,6 +2,11 @@
  * 틀린그림찾기 게임 - 메인 게임 로직
  * 게임의 핵심 동작을 담당합니다.
  */
+ 
+ // 유틸리티 모듈 사용을 위한 대기
+ waitForModules(['CommonUtils', 'DOMUtils']).then(() => {
+  console.log('✅ 게임 로직에서 유틸리티 모듈 사용 가능');
+ });
 
 // 전역 변수
 let debugMode = false;
@@ -89,9 +94,9 @@ function canStartGame() {
  */
 function updateGameButtonStates() {
   const gameControl = canStartGame();
-  const startBtn = document.getElementById('startBtn');
-  const resetBtn = document.getElementById('resetBtn');
-  const newGameBtn = document.getElementById('newGameBtn');
+  const startBtn = window.DOMUtils ? window.DOMUtils.safeGetElementById('startBtn', '시작 버튼') : document.getElementById('startBtn');
+  const resetBtn = window.DOMUtils ? window.DOMUtils.safeGetElementById('resetBtn', '리셋 버튼') : document.getElementById('resetBtn');
+  const newGameBtn = window.DOMUtils ? window.DOMUtils.safeGetElementById('newGameBtn', '새 게임 버튼') : document.getElementById('newGameBtn');
   
   if (!startBtn) return; // 버튼이 없으면 종료
   
