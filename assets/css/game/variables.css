@@ -42,6 +42,16 @@
   --game-health-bar-text-mobile-size: 0.5rem; /* 모바일 체력바 텍스트 크기 0.55rem → 0.5rem */
   --game-health-bar-text-small-size: 0.45rem; /* 소형 모바일 체력바 텍스트 크기 0.5rem → 0.45rem */
   
+  /* 하트 시스템 세로 최적화 변수 */
+  --game-heart-size: 0.8em; /* 기본 하트 크기 축소 */
+  --game-heart-mobile-size: 0.7em; /* 모바일 하트 크기 더 축소 */
+  --game-heart-small-size: 0.6em; /* 소형 모바일 하트 크기 더 축소 */
+  --game-heart-mini-size: 0.5em; /* 초소형 모바일 하트 크기 더 축소 */
+  --game-heart-gap: 2px; /* 하트 간격 최소화 */
+  --game-heart-container-padding: 4px; /* 컨테이너 패딩 6px → 4px */
+  --game-heart-container-width: 20px; /* 컨테이너 너비 25px → 20px */
+  --game-heart-container-height: 70px; /* 컨테이너 높이 80px → 70px */
+  
   --game-spacing-xs: 4px;
   --game-spacing-sm: 8px;
   --game-spacing-md: 16px;
