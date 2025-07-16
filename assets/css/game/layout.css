@@ -50,40 +50,19 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-}
-
-/* 오른쪽 사이드바 기본 구조 */
-.right-sidebar {
-  grid-area: sidebar;
-  position: relative;
-  width: var(--game-right-sidebar-width);
-  min-width: var(--game-right-sidebar-min-width);
-  max-width: var(--game-right-sidebar-max-width);
-  background: var(--game-gradient-primary);
-  color: white;
-  box-shadow: var(--game-shadow-lg);
-  overflow-y: auto;
-  overflow-x: hidden;
-  z-index: 100;
+  }
   
-  /* 기본적으로 숨김 (반응형에서 제어) */
-  display: none;
-}
-
-/* 사이드바가 활성화된 경우 */
-.right-sidebar.active {
-  display: flex;
-  flex-direction: column;
-}
-
-/* ============================================
+  /* 오른쪽 사이드바 기본 구조 (중복 제거 - navigation.css 참조) */
+  /* .right-sidebar 스타일은 navigation.css에서 전걱 처리됨 */
+  
+  /* ============================================
    메인 콘텐츠 영역 레이아웃 (사이드바 호환)
    ============================================ */
-.main-content {
+  .main-content {
   flex: 1;
   display: flex;
   background-color: var(--game-background-light);
-    padding: 2px 2px 0 2px; /* 최적화된 패딩으로 공간 활용 극대화 */
+  padding: 2px 2px 0 2px; /* 최적화된 패딩으로 공간 활용 극대화 */
   gap: var(--game-spacing-sm);
   align-items: stretch;
   justify-content: center;
@@ -92,30 +71,31 @@
   max-height: calc(100vh - var(--game-header-height) - var(--game-bottom-bar-height));
   max-height: calc(100dvh - var(--game-header-height) - var(--game-bottom-bar-height));
   overflow: hidden;
-}
-
-/* 모바일에서 메인 콘텐츠 영역 조정 (사이드바 공간 확보) */
-@media (max-width: 768px) {
+  }
+  
+  /* 모바일에서 메인 콘텐츠 영역 조정 (중복 제거) */
+  @media (max-width: 768px) {
   .main-content {
-    margin-right: var(--game-right-sidebar-mobile-width); /* 사이드바 크기만큼 여백 확보 */
-    width: calc(100% - var(--game-right-sidebar-mobile-width)); /* 사이드바 크기만큼 축소 */
-    height: calc(100vh - var(--game-header-height)) !important;
-    height: calc(100dvh - var(--game-header-height)) !important;
-    max-height: calc(100vh - var(--game-header-height)) !important;
-    max-height: calc(100dvh - var(--game-header-height)) !important;
-    padding-bottom: 0 !important;
+    /* 사이드바 크기는 navigation.css에서 처리됨 */
+    margin-right: var(--sidebar-width-large);
+    width: calc(100% - var(--sidebar-width-large));
+    height: calc(100vh - var(--game-header-height));
+    height: calc(100dvh - var(--game-header-height));
+    max-height: calc(100vh - var(--game-header-height));
+    max-height: calc(100dvh - var(--game-header-height));
+    padding-bottom: 0;
   }
   
   .main-layout-wrapper {
-    display: grid !important; /* 그리드 레이아웃으로 변경 */
-    grid-template-columns: 1fr var(--game-right-sidebar-mobile-width) !important;
-    grid-template-areas: "content sidebar" !important;
+    display: grid;
+    grid-template-columns: 1fr var(--sidebar-width-large);
+    grid-template-areas: "content sidebar";
   }
   
   .main-layout-content {
     grid-area: content;
-    width: 100%; /* 그리드 영역 전체 사용 */
-    margin-right: 0; /* 그리드에서는 마진 불필요 */
+    width: 100%;
+    margin-right: 0;
   }
   
   .images-container {

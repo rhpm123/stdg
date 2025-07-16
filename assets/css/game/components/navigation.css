@@ -3,38 +3,90 @@
     ============================================
     
     @author Shrimp Task Manager
-    @version 1.0.0
-    @description 모든 네비게이션 컴포넌트 스타일
+    @version 1.1.0
+    @description 통합된 네비게이션 컴포넌트 스타일 (중복 제거)
     ============================================ */
  
- /* ============================================
-    사이드바 네비게이션 컴포넌트
-    ============================================ */
+ /* ===== 사이드바 기본 스타일 ===== */
  .right-sidebar {
+   /* 기본 레이아웃 */
    background: linear-gradient(135deg, rgba(102, 126, 234, 0.95), rgba(118, 75, 162, 0.95));
    color: white;
    backdrop-filter: blur(10px);
    -webkit-backdrop-filter: blur(10px);
    border-left: 1px solid rgba(255, 255, 255, 0.1);
-   padding: var(--game-sidebar-padding);
+   
+   /* 브레이크포인트별 크기 (중복 제거된 통합 버전) */
+   width: var(--sidebar-width-desktop);
+   padding: var(--sidebar-padding-desktop);
+   
+   /* 레이아웃 */
    display: flex;
    flex-direction: column;
-   gap: var(--game-sidebar-section-gap);
+   gap: var(--sidebar-section-gap);
+   
+   /* 스크롤 처리 */
+   overflow-y: auto;
+   overflow-x: hidden;
+   
+   /* 성능 최적화 */
+   transform: var(--gpu-acceleration);
+   will-change: var(--will-change-transform);
  }
  
- /* 사이드바 섹션들 */
+ /* 브레이크포인트별 사이드바 크기 (중복 제거) */
+ @media (max-width: 768px) {
+   .right-sidebar {
+     width: var(--sidebar-width-large);
+     padding: var(--sidebar-padding-large);
+   }
+ }
+ 
+ @media (max-width: 414px) {
+   .right-sidebar {
+     width: var(--sidebar-width-medium);
+     padding: var(--sidebar-padding-medium);
+   }
+ }
+ 
+ @media (max-width: 375px) {
+   .right-sidebar {
+     width: var(--sidebar-width-small);
+     padding: var(--sidebar-padding-small);
+   }
+ }
+ 
+ /* 사이드바 스크롤바 스타일 (통합) */
+ .right-sidebar::-webkit-scrollbar {
+   width: 4px;
+ }
+ 
+ .right-sidebar::-webkit-scrollbar-track {
+   background: rgba(255, 255, 255, 0.1);
+ }
+ 
+ .right-sidebar::-webkit-scrollbar-thumb {
+   background: rgba(255, 255, 255, 0.3);
+   border-radius: 2px;
+ }
+ 
+ .right-sidebar::-webkit-scrollbar-thumb:hover {
+   background: rgba(255, 255, 255, 0.5);
+ }
+ 
+ /* ===== 사이드바 섹션 스타일 ===== */
  .sidebar-section {
    display: flex;
    flex-direction: column;
-   gap: var(--game-sidebar-item-spacing);
-   padding: var(--game-sidebar-padding);
+   gap: var(--sidebar-item-spacing);
+   padding: var(--sidebar-padding-desktop);
    background: rgba(255, 255, 255, 0.1);
    border-radius: var(--game-border-radius);
    border: 1px solid rgba(255, 255, 255, 0.1);
  }
  
  .sidebar-section h4 {
-   margin: 0 0 var(--game-sidebar-item-spacing) 0;
+   margin: 0 0 var(--sidebar-item-spacing) 0;
    font-size: 0.8rem;
    font-weight: 600;
    color: rgba(255, 255, 255, 0.9);
@@ -43,16 +95,16 @@
    letter-spacing: 0.3px;
  }
  
- /* 사이드바 통계 섹션 */
+ /* ===== 사이드바 통계 섹션 ===== */
  .sidebar-stats {
    flex-direction: column;
-   gap: var(--game-sidebar-item-spacing);
+   gap: var(--sidebar-item-spacing);
  }
  
  .sidebar-stats .game-stats {
    display: flex;
    flex-direction: column;
-   gap: var(--game-sidebar-item-spacing);
+   gap: var(--sidebar-item-spacing);
    align-items: stretch;
  }
  
@@ -61,11 +113,11 @@
    backdrop-filter: blur(5px);
    -webkit-backdrop-filter: blur(5px);
    border-radius: var(--game-border-radius-small);
-   padding: var(--game-sidebar-item-spacing);
-   transition: all var(--game-transition-fast);
+   padding: var(--sidebar-item-spacing);
+   transition: all var(--animation-duration-fast);
    border: 1px solid rgba(255, 255, 255, 0.1);
    text-align: center;
-   min-height: 40px;
+   min-height: var(--touch-target-min-size);
    display: flex;
    align-items: center;
    justify-content: center;
@@ -73,31 +125,6 @@
    gap: 1px;
    font-size: 0.85rem;
  }
- 
- /* 사이드바용 통계 아이템 중요도별 스타일 */
- .sidebar-stats .stat-value:has(#score) {
-   background: linear-gradient(135deg, rgba(255, 193, 7, 0.25), rgba(255, 152, 0, 0.25));
-   border-color: rgba(255, 193, 7, 0.5);
-   box-shadow: 0 4px 12px rgba(255, 193, 7, 0.2);
-   font-weight: 700;
-   font-size: 1.1rem;
-   color: #FFD54F;
-   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
- }
- 
- .sidebar-stats .stat-value:has(#timer) {
-   background: linear-gradient(135deg, rgba(33, 150, 243, 0.25), rgba(3, 169, 244, 0.25));
-   border-color: rgba(33, 150, 243, 0.5);
-   box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
-   font-weight: 600;
-   font-size: 1rem;
-   color: #64B5F6;
-   font-family: 'Courier New', monospace;
- }
- 
- .sidebar-stats .stat-value:has(#found) {
-   background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(139, 195, 74, 0.2));
-   border-color: rgba(76, 175, 80, 0.4);
    color: #81C784;
    font-weight: 600;
    font-size: 0.9rem;
