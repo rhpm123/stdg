@@ -174,8 +174,10 @@ class LayoutManager {
     
     // 디바이스 타입 변경이 있을 때만 로그 출력
     if (this.previousDeviceType !== this.deviceType) {
-      console.log(`📱 디바이스 감지: ${this.deviceType} (${width}×${height}px) - ${width >= 768 ? '사이드바 모드' : '바텀바 모드'}`);
-      console.log(`🔄 디바이스 타입 변경: ${this.previousDeviceType} → ${this.deviceType} (히스테리시스 마진: ±${this.hysteresisMargin}px)`);
+      if (typeof logger !== 'undefined') {
+        logger.debug(`📱 디바이스 감지: ${this.deviceType} (${width}×${height}px) - ${width >= 768 ? '사이드바 모드' : '바텀바 모드'}`);
+        logger.debug(`🔄 디바이스 타입 변경: ${this.previousDeviceType} → ${this.deviceType} (히스테리시스 마진: ±${this.hysteresisMargin}px)`);
+      }
     }
   }
 
@@ -200,13 +202,15 @@ class LayoutManager {
     root.style.setProperty('--main-content-height', mainContentHeight);
     
     // ✅ 반응형 사이드바 너비 시스템 로깅
-    console.log('📐 반응형 사이드바 너비 설정:', {
-      deviceType: this.deviceType,
-      sidebarWidth: `${sidebarWidth}px`,
-      bottomBarHeight: `${bottomBarHeight}px`,
-      viewportSize: `${window.innerWidth}×${window.innerHeight}px`,
-      cssVariable: getComputedStyle(root).getPropertyValue('--game-right-sidebar-width').trim()
-    });
+    if (typeof logger !== 'undefined') {
+      logger.debug('📐 반응형 사이드바 너비 설정:', {
+        deviceType: this.deviceType,
+        sidebarWidth: `${sidebarWidth}px`,
+        bottomBarHeight: `${bottomBarHeight}px`,
+        viewportSize: `${window.innerWidth}×${window.innerHeight}px`,
+        cssVariable: getComputedStyle(root).getPropertyValue('--game-right-sidebar-width').trim()
+      });
+    }
   }
 
   /**
@@ -259,7 +263,9 @@ class LayoutManager {
     try {
       // 순환 참조 방지: 이미 처리 중인 경우 무시
       if (this.isProcessing) {
-        console.log('⚠️ Layout 처리 중 - 순환 참조 방지로 무시');
+        if (typeof logger !== 'undefined') {
+          logger.debug('⚠️ Layout 처리 중 - 순환 참조 방지로 무시');
+        }
         return;
       }
       
@@ -285,15 +291,17 @@ class LayoutManager {
       
       // 실제 디바이스 타입 변경이 있을 때만 로그 출력
       if (beforeDevice !== this.deviceType) {
-        console.log('📱 화면 크기 변경 감지, 레이아웃 재계산 중...');
-        console.log('🔄 반응형 사이드바 너비 재계산 완료:', {
-          deviceChange: `${beforeDevice} → ${this.deviceType}`,
-          widthChange: `${beforeWidth}px → ${afterWidth}px`,
-          changed: true,
-          performanceMs: (endTime - startTime).toFixed(2),
-          currentMode: this.currentMode,
-          viewportSize: `${window.innerWidth}×${window.innerHeight}px`
-        });
+        if (typeof logger !== 'undefined') {
+          logger.debug('�� 화면 크기 변경 감지, 레이아웃 재계산 중...');
+          logger.debug('🔄 반응형 사이드바 너비 재계산 완료:', {
+            deviceChange: `${beforeDevice} → ${this.deviceType}`,
+            widthChange: `${beforeWidth}px → ${afterWidth}px`,
+            changed: true,
+            performanceMs: (endTime - startTime).toFixed(2),
+            currentMode: this.currentMode,
+            viewportSize: `${window.innerWidth}×${window.innerHeight}px`
+          });
+        }
       }
       
     } catch (error) {

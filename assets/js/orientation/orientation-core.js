@@ -145,7 +145,9 @@
      try {
        // 순환 참조 방지: 이미 처리 중인 경우 무시
        if (this.isProcessing) {
-         console.log('⚠️ Orientation 처리 중 - 순환 참조 방지로 무시:', source);
+         if (typeof logger !== 'undefined') {
+           logger.debug('⚠️ Orientation 처리 중 - 순환 참조 방지로 무시:', source);
+         }
          return;
        }
        
@@ -157,11 +159,13 @@
        
        // 상태가 실제로 변경된 경우에만 처리
        if (previousState !== this.isLandscape) {
-         console.log('🔄 Orientation 변경 감지:', {
-           source: source,
-           from: previousState ? 'landscape' : 'portrait',
-           to: this.isLandscape ? 'landscape' : 'portrait'
-         });
+         if (typeof logger !== 'undefined') {
+           logger.debug('🔄 Orientation 변경 감지:', {
+             source: source,
+             from: previousState ? 'landscape' : 'portrait',
+             to: this.isLandscape ? 'landscape' : 'portrait'
+           });
+         }
          
          // 게임 상태 업데이트
          if (typeof gameState !== 'undefined' && gameState.orientation) {
@@ -175,7 +179,9 @@
          if (window.layoutManager && typeof window.layoutManager.handleResize === 'function') {
            setTimeout(() => {
              window.layoutManager.handleResize();
-             console.log('🔗 Orientation 변경 시 사이드바 너비 재계산 완료');
+             if (typeof logger !== 'undefined') {
+               logger.debug('🔗 Orientation 변경 시 사이드바 너비 재계산 완료');
+             }
            }, 100); // 화면 회전 완료 후 실행
          }
          
