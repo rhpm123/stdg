@@ -324,3 +324,213 @@
     max-width: 450px;
   }
 } 
+
+/* ===== 브레이크포인트별 레이아웃 최적화 ===== */
+
+/* 소형 모바일 (320px-374px) 레이아웃 최적화 */
+@media (max-width: 374px) {
+  .main-layout-wrapper {
+    /* 소형 모바일에서 사이드바 너비에 맞춘 레이아웃 */
+    grid-template-columns: 1fr var(--sidebar-width-small);
+    gap: 2px;
+    
+    /* 성능 최적화 */
+    transform: var(--gpu-acceleration);
+    will-change: var(--will-change-transform);
+  }
+  
+  .main-layout-content {
+    /* 소형 모바일에서 콘텐츠 영역 최적화 */
+    padding: 4px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    
+    /* 스크롤 최적화 */
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .images-container {
+    /* 소형 모바일에서 이미지 컴팩트 레이아웃 */
+    gap: 8px;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .image-section {
+    /* 소형 모바일에서 이미지 섹션 최적화 */
+    min-width: 280px;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}
+
+/* 중형 모바일 (375px-413px) 레이아웃 최적화 */
+@media (min-width: 375px) and (max-width: 413px) {
+  .main-layout-wrapper {
+    /* 중형 모바일에서 사이드바 너비에 맞춘 레이아웃 */
+    grid-template-columns: 1fr var(--sidebar-width-medium);
+    gap: 4px;
+    
+    /* 성능 최적화 */
+    transform: var(--gpu-acceleration);
+    will-change: var(--will-change-transform);
+  }
+  
+  .main-layout-content {
+    /* 중형 모바일에서 콘텐츠 영역 최적화 */
+    padding: 6px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    
+    /* 스크롤 최적화 */
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .images-container {
+    /* 중형 모바일에서 이미지 컴팩트 레이아웃 */
+    gap: 10px;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .image-section {
+    /* 중형 모바일에서 이미지 섹션 최적화 */
+    min-width: 320px;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+}
+
+/* 대형 모바일 (414px-767px) 레이아웃 최적화 */
+@media (min-width: 414px) and (max-width: 767px) {
+  .main-layout-wrapper {
+    /* 대형 모바일에서 사이드바 너비에 맞춘 레이아웃 */
+    grid-template-columns: 1fr var(--sidebar-width-large);
+    gap: 6px;
+    
+    /* 성능 최적화 */
+    transform: var(--gpu-acceleration);
+    will-change: var(--will-change-transform);
+  }
+  
+  .main-layout-content {
+    /* 대형 모바일에서 콘텐츠 영역 최적화 */
+    padding: 8px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    
+    /* 스크롤 최적화 */
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .images-container {
+    /* 대형 모바일에서 이미지 컴팩트 레이아웃 */
+    gap: 12px;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .image-section {
+    /* 대형 모바일에서 이미지 섹션 최적화 */
+    min-width: 350px;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
+/* 태블릿/데스크톱 (768px+) 레이아웃 최적화 */
+@media (min-width: 768px) {
+  .main-layout-wrapper {
+    /* 데스크톱에서 사이드바 너비에 맞춘 레이아웃 */
+    display: grid;
+    grid-template-columns: 1fr var(--sidebar-width-desktop);
+    gap: 10px;
+    
+    /* 성능 최적화 */
+    transform: var(--gpu-acceleration);
+    will-change: var(--will-change-transform);
+  }
+  
+  .main-layout-content {
+    /* 데스크톱에서 콘텐츠 영역 최적화 */
+    padding: 12px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    
+    /* 스크롤 최적화 */
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .images-container {
+    /* 데스크톱에서 이미지 레이아웃 */
+    gap: 20px;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  
+  .image-section {
+    /* 데스크톱에서 이미지 섹션 최적화 */
+    min-width: 400px;
+    max-width: 500px;
+    flex: 1;
+  }
+}
+
+/* 스크롤 최적화 - 모든 모바일 디바이스 */
+@media (max-width: 767px) {
+  .main-layout-content {
+    /* 모바일에서 스크롤 최적화 */
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  
+  .images-container {
+    /* 모바일에서 이미지 컴팩트 레이아웃 */
+    padding: 0 4px;
+    margin: 0 auto;
+    max-width: 100%;
+  }
+  
+  .image-section {
+    /* 모바일에서 이미지 섹션 최적화 */
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 10px;
+    
+    /* 터치 영역 최적화 */
+    touch-action: manipulation;
+  }
+}
+
+/* 애니메이션 최적화 - 성능 기본설정 사용자 */
+@media (prefers-reduced-motion: no-preference) {
+  .main-layout-wrapper,
+  .main-layout-content,
+  .images-container {
+    transition: all var(--animation-duration-fast) var(--animation-easing);
+  }
+}
+
+/* 접근성 개선 - 포커스 매니지먼트 */
+.main-layout-content:focus-within {
+  outline: 2px solid rgba(0, 123, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* 고대비 모드 지원 */
+@media (prefers-contrast: high) {
+  .main-layout-wrapper {
+    border: 1px solid currentColor;
+  }
+  
+  .main-layout-content {
+    background: Canvas;
+    color: CanvasText;
+  }
+  
+  .images-container {
+    border: 1px solid currentColor;
+  }
+}
