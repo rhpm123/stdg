@@ -3,166 +3,150 @@
    ============================================
    
    @author Shrimp Task Manager
-   @version 0.1.0
-   @description 게임 전용 CSS 변수 정의
+   @version 0.2.0
+   @description 게임 전용 CSS 변수 정의 (최적화됨)
    ============================================ */
 
-/* ===== 게임 전용 CSS 변수 ===== */
+/* ===== 브레이크포인트 정의 ===== */
 :root {
-  /* 게임 레이아웃 */
-  --game-sidebar-width: 320px;
+  /* 브레이크포인트 */
+  --breakpoint-small: 320px;   /* 소형 모바일 */
+  --breakpoint-medium: 375px;  /* 중형 모바일 */
+  --breakpoint-large: 414px;   /* 대형 모바일 */
+  --breakpoint-tablet: 768px;  /* 태블릿/데스크톱 */
+
+  /* ===== 레이아웃 기본 변수 ===== */
+  /* 헤더 & 바텀바 */
   --game-header-height: 45px;
   --game-bottom-bar-height: 55px;
   --game-bottom-bar-compact-height: 35px;
   
-  /* 사이드바 레이아웃 변수 (새로 추가) - 하트 세로 배치로 너비 최적화 */
-  --game-right-sidebar-width: 180px; /* 220px → 180px로 축소 */
-  --game-right-sidebar-min-width: 100px; /* 200px → 100px로 축소 */
-  --game-right-sidebar-max-width: 200px; /* 260px → 200px로 축소 */
-  --game-main-content-with-sidebar: calc(100% - var(--game-right-sidebar-width));
-  
-  /* 모바일 환경별 사이드바 너비 변수 */
-  --game-right-sidebar-mobile-width: 120px; /* 모바일 환경 (768px 이하) */
-  --game-right-sidebar-small-width: 100px; /* 소형 모바일 (480px 이하) */
-  --game-right-sidebar-mini-width: 80px; /* 초소형 모바일 (375px 이하) */
-  
-  /* 사이드바 패딩 및 간격 최적화 변수 */
-  --game-sidebar-padding: 6px; /* 기본 패딩 10px → 6px */
-  --game-sidebar-section-gap: 4px; /* 섹션 간격 8px → 4px */
-  --game-sidebar-item-spacing: 2px; /* 아이템 간격 4px → 2px */
-  
-  /* 체력바 세로 최적화 변수 */
-  --game-health-bar-width: 16px; /* 데스크톱 체력바 너비 20px → 16px */
-  --game-health-bar-height: 90px; /* 데스크톱 체력바 높이 100px → 90px */
-  --game-health-bar-mobile-width: 12px; /* 모바일 체력바 너비 16px → 12px */
-  --game-health-bar-mobile-height: 70px; /* 모바일 체력바 높이 80px → 70px */
-  --game-health-bar-small-width: 10px; /* 소형 모바일 체력바 너비 14px → 10px */
-  --game-health-bar-small-height: 60px; /* 소형 모바일 체력바 높이 70px → 60px */
-  /* 하트 시스템 세로 최적화 변수 */
-  --game-heart-size: 0.8em; /* 기본 하트 크기 축소 */
-  --game-heart-mobile-size: 0.7em; /* 모바일 하트 크기 더 축소 */
-  --game-heart-small-size: 0.6em; /* 소형 모바일 하트 크기 더 축소 */
-  --game-heart-mini-size: 0.5em; /* 초소형 모바일 하트 크기 더 축소 */
-  --game-heart-gap: 2px; /* 하트 간격 최소화 */
-  
-  /* ===== 세밀한 브레이크포인트 시스템 ===== */
-  /* 브레이크포인트 정의 */
-  --breakpoint-small: 320px;   /* 소형 모바일 */
-  --breakpoint-medium: 375px;  /* 중형 모바일 */
-  --breakpoint-large: 414px;   /* 대형 모바일 */
-  --breakpoint-tablet: 768px;  /* 태블릿 */
-  
-  /* 소형 모바일 (320px-374px) 최적화 변수 */
+  /* ===== 사이드바 시스템 (브레이크포인트별) ===== */
+  /* 소형 모바일 (320px) */
   --sidebar-width-small: 90px;
   --sidebar-padding-small: 4px;
-  --sidebar-section-gap-small: 2px;
-  --sidebar-item-spacing-small: 1px;
   
+  /* 중형 모바일 (375px) */
+  --sidebar-width-medium: 110px;
+  --sidebar-padding-medium: 5px;
+  
+  /* 대형 모바일 (414px) */
+  --sidebar-width-large: 120px;
+  --sidebar-padding-large: 6px;
+  
+  /* 태블릿/데스크톱 (768px+) */
+  --sidebar-width-desktop: 180px;
+  --sidebar-padding-desktop: 8px;
+  
+  /* 사이드바 공통 변수 */
+  --sidebar-section-gap: 4px;
+  --sidebar-item-spacing: 2px;
+  --game-main-content-with-sidebar: calc(100% - var(--sidebar-width-desktop));
+  
+  /* ===== 헬스바 시스템 (브레이크포인트별) ===== */
+  /* 소형 모바일 */
   --health-bar-width-small: 8px;
   --health-bar-height-small: 50px;
   --health-bar-text-size-small: 0.4rem;
   
+  /* 중형 모바일 */
+  --health-bar-width-medium: 10px;
+  --health-bar-height-medium: 60px;
+  --health-bar-text-size-medium: 0.45rem;
+  
+  /* 대형 모바일 */
+  --health-bar-width-large: 12px;
+  --health-bar-height-large: 70px;
+  --health-bar-text-size-large: 0.5rem;
+  
+  /* 태블릿/데스크톱 */
+  --health-bar-width-desktop: 16px;
+  --health-bar-height-desktop: 90px;
+  --health-bar-text-size-desktop: 0.6rem;
+  
+  /* ===== 하트 시스템 (브레이크포인트별) ===== */
+  /* 소형 모바일 */
   --heart-size-small: 0.5em;
   --heart-container-width-small: 18px;
   --heart-container-height-small: 60px;
   --heart-gap-small: 1px;
   
-  /* 중형 모바일 (375px-413px) 최적화 변수 */
-  --sidebar-width-medium: 110px;
-  --sidebar-padding-medium: 5px;
-  --sidebar-section-gap-medium: 3px;
-  --sidebar-item-spacing-medium: 2px;
-  
-  --health-bar-width-medium: 10px;
-  --health-bar-height-medium: 60px;
-  --health-bar-text-size-medium: 0.45rem;
-  
+  /* 중형 모바일 */
   --heart-size-medium: 0.6em;
   --heart-container-width-medium: 20px;
   --heart-container-height-medium: 70px;
   --heart-gap-medium: 2px;
   
-  /* 대형 모바일 (414px-767px) 최적화 변수 */
-  --sidebar-width-large: 120px;
-  --sidebar-padding-large: 6px;
-  --sidebar-section-gap-large: 4px;
-  --sidebar-item-spacing-large: 2px;
-  
-  --health-bar-width-large: 12px;
-  --health-bar-height-large: 70px;
-  --health-bar-text-size-large: 0.5rem;
-  
+  /* 대형 모바일 */
   --heart-size-large: 0.7em;
   --heart-container-width-large: 22px;
   --heart-container-height-large: 80px;
   --heart-gap-large: 2px;
   
-  /* 태블릿/데스크톱 (768px+) 최적화 변수 */
-  --sidebar-width-desktop: 180px;
-  --sidebar-padding-desktop: 8px;
-  --sidebar-section-gap-desktop: 6px;
-  --sidebar-item-spacing-desktop: 3px;
-  
-  --health-bar-width-desktop: 16px;
-  --health-bar-height-desktop: 90px;
-  --health-bar-text-size-desktop: 0.6rem;
-  
+  /* 태블릿/데스크톱 */
   --heart-size-desktop: 0.8em;
   --heart-container-width-desktop: 25px;
   --heart-container-height-desktop: 90px;
   --heart-gap-desktop: 3px;
   
-  /* 터치 영역 최적화 변수 */
+  /* 하트 시스템 공통 변수 */
+  --game-heart-size: 0.8em; /* 기본값 - 데스크톱과 동일 */
+  --game-heart-gap: 2px;
+  --game-heart-container-padding: 4px;
+  --game-heart-container-width: 20px;
+  --game-heart-container-height: 70px;
+  
+  /* ===== 터치 및 접근성 ===== */
   --touch-target-min-size: 44px;
-  --touch-target-small-size: 48px;
   --touch-padding-small: 8px;
   --touch-padding-medium: 10px;
   --touch-padding-large: 12px;
   
-  /* 애니메이션 최적화 변수 */
+  /* ===== 애니메이션 시스템 ===== */
+  /* 기본 애니메이션 */
   --animation-duration-fast: 0.2s;
   --animation-duration-normal: 0.3s;
   --animation-duration-slow: 0.5s;
   --animation-easing: cubic-bezier(0.4, 0, 0.2, 1);
   
-  /* 성능 최적화 변수 */
+  /* 성능 최적화 */
   --gpu-acceleration: translateZ(0);
   --will-change-transform: transform;
   --will-change-opacity: opacity;
-  --game-health-bar-text-mobile-size: 0.5rem; /* 모바일 체력바 텍스트 크기 0.55rem → 0.5rem */
-  --game-health-bar-text-small-size: 0.45rem; /* 소형 모바일 체력바 텍스트 크기 0.5rem → 0.45rem */
   
-  /* 하트 시스템 세로 최적화 변수 */
-  --game-heart-size: 0.8em; /* 기본 하트 크기 축소 */
-  --game-heart-mobile-size: 0.7em; /* 모바일 하트 크기 더 축소 */
-  --game-heart-small-size: 0.6em; /* 소형 모바일 하트 크기 더 축소 */
-  --game-heart-mini-size: 0.5em; /* 초소형 모바일 하트 크기 더 축소 */
-  --game-heart-gap: 2px; /* 하트 간격 최소화 */
-  --game-heart-container-padding: 4px; /* 컨테이너 패딩 6px → 4px */
-  --game-heart-container-width: 20px; /* 컨테이너 너비 25px → 20px */
-  --game-heart-container-height: 70px; /* 컨테이너 높이 80px → 70px */
+  /* 게임 특화 애니메이션 */
+  --game-transition-fast: 0.2s ease;
+  --game-transition-normal: 0.3s ease;
+  --game-transition-slow: 0.5s ease;
+  --game-animation-pulse: 1.5s ease-in-out infinite alternate;
+  --game-heart-pulse-duration: 0.6s;
+  --game-particle-duration: 1.0s;
+  --game-particle-easing: ease-out;
   
+  /* ===== 스페이싱 시스템 ===== */
   --game-spacing-xs: 4px;
   --game-spacing-sm: 8px;
   --game-spacing-md: 16px;
   --game-spacing-lg: 24px;
+  
+  /* ===== 테두리 반지름 ===== */
   --game-border-radius: 12px;
   --game-border-radius-small: 6px;
   --game-border-radius-large: 20px;
   
-  /* 게임 하단바 그리드 비율 - 모든 환경 통일 */
+  /* ===== 게임 레이아웃 동적 변수 ===== */
+  --dynamic-bottom-bar-height: 55px;
+  --dynamic-header-height: 45px;
+  --dynamic-viewport-height: 100vh;
+  --dynamic-main-content-height: calc(var(--dynamic-viewport-height) - var(--dynamic-header-height) - var(--dynamic-bottom-bar-height));
+  
+  /* 하단바 그리드 비율 */
   --grid-stats-ratio: 50%;
   --grid-progress-ratio: 30%;
   --grid-controls-ratio: 20%;
   
-  /* 동적 레이아웃 변수 (활성화) */
-  --dynamic-bottom-bar-height: 55px;
-  --dynamic-header-height: 45px;
-  --dynamic-available-height: 200px;
-  --dynamic-viewport-height: 100vh;
-  --dynamic-main-content-height: calc(var(--dynamic-viewport-height) - var(--dynamic-header-height) - var(--dynamic-bottom-bar-height));
-  
-  /* 게임 색상 팔레트 */
+  /* ===== 색상 팔레트 ===== */
+  /* 게임 색상 그라디언트 */
   --game-primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   --game-success-gradient: linear-gradient(90deg, #27ae60, #2ecc71);
   --game-error-gradient: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
@@ -174,7 +158,6 @@
   --game-error-color: #e74c3c;
   --game-warning-color: #ffc107;
   --game-info-color: #3498db;
-  --game-dev-color: #17a2b8;
   
   /* 투명도 색상 */
   --game-white-10: rgba(255, 255, 255, 0.1);
@@ -196,36 +179,11 @@
   --game-answer-cyan: rgba(0, 255, 255, 0.6);
   --game-answer-orange: rgba(255, 128, 0, 0.6);
   
-  /* 게임 박스 그림자 */
-  --game-shadow-small: 0 2px 5px rgba(0, 0, 0, 0.2);
-  --game-shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.3);
-  --game-shadow-large: 0 8px 25px rgba(0, 0, 0, 0.15);
-  --game-shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.3);
-  
-  /* 게임 애니메이션 */
-  --game-transition-fast: 0.2s ease;
-  --game-transition-normal: 0.3s ease;
-  --game-transition-slow: 0.5s ease;
-  --game-animation-pulse: 1.5s ease-in-out infinite alternate;
-  --game-animation-blink: 1.5s ease-in-out;
-  
-  /* 파티클 애니메이션 타이밍 */
-  --game-particle-duration: 1.0s;
-  --game-particle-easing: ease-out;
-  
-  /* 하트 애니메이션 타이밍 */
-  --game-heart-pulse-duration: 0.6s;
-  --game-heart-piece-duration-base: 1.2s;
-  --game-heart-piece-easing: ease-in;
-  
-  /* 체크 애니메이션 */
-  --game-check-pulse-duration: 1s;
-  --game-check-pulse-easing: ease-in-out;
-  
-  /* 글로우 및 깜빡임 */
-  --game-glow-duration: 2s;
-  --game-blink-duration: 1s;
-  --game-hint-blink-duration: 2s;
+  /* 체력바 색상 */
+  --game-health-good: #00ff88;
+  --game-health-warning: #ff9800;
+  --game-health-low: #ffeb3b;
+  --game-health-critical: #ff1744;
   
   /* 파티클 색상 */
   --game-particle-1: #e74c3c;
@@ -237,11 +195,12 @@
   --game-particle-7: #27ae60;
   --game-particle-8: #00b894;
   
-  /* 체력바 색상 */
-  --game-health-good: #00ff88;
-  --game-health-warning: #ff9800;
-  --game-health-low: #ffeb3b;
-  --game-health-critical: #ff1744;
+  /* ===== 그림자 시스템 ===== */
+  --game-shadow-small: 0 2px 5px rgba(0, 0, 0, 0.2);
+  --game-shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.3);
+  --game-shadow-large: 0 8px 25px rgba(0, 0, 0, 0.15);
+  --game-shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
-/* 이 파일은 게임의 모든 CSS 변수를 정의합니다 */ 
+/* 이 파일은 게임의 모든 CSS 변수를 체계적으로 정의합니다 */
+/* 브레이크포인트별 일관된 변수 시스템으로 모바일 최적화를 지원합니다 */
