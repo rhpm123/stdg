@@ -1,0 +1,175 @@
+/* ============================================
+   데스크톱 반응형 스타일 (Mobile-First 접근법)
+   ============================================ 
+   
+   브레이크포인트: 768px+ (태블릿/데스크톱)
+   ============================================ */
+
+/* ===== 태블릿/데스크톱 (768px+) ===== */
+@media (min-width: 768px) {
+  /* 하단바 레이아웃 최적화 */
+  .bottom-bar {
+    /* 기본 비율 유지 */
+    grid-template-columns: var(--grid-stats-ratio) var(--grid-progress-ratio) var(--grid-controls-ratio);
+    padding: var(--game-spacing-md) var(--game-spacing-lg);
+    
+    /* 데스크톱에서 고정 높이 */
+    height: var(--game-bottom-bar-height);
+    min-height: var(--game-bottom-bar-height);
+    max-height: var(--game-bottom-bar-height);
+    display: grid;
+    visibility: visible;
+    opacity: 1;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+  }
+  
+  /* PC에서 회전 안내 오버레이 숨김 */
+  .orientation-overlay {
+    display: none;
+    visibility: hidden;
+    opacity: 0;
+  }
+  
+  .game-image-container {
+    /* 데스크톱에서 이미지 최적화 */
+    max-width: 70%;
+    margin: 0 auto;
+  }
+  
+  .difference-mark {
+    /* 데스크톱에서 마우스 클릭 최적화 */
+    min-width: 32px;
+    min-height: 32px;
+  }
+  
+  /* 데스크톱에서 대형 버튼 최적화 */
+  .btn-primary-large {
+    font-size: 1.25rem;
+    padding: 18px 36px;
+    min-height: 60px;
+    min-width: 160px;
+  }
+  
+  /* 데스크튱에서 힌트 버튼 최적화 */
+  .hint-btn-compact {
+    font-size: 16px;
+    padding: 12px 20px;
+    min-height: 44px;
+    min-width: 100px;
+    margin-left: 16px;
+  }
+}
+
+/* 데스크튱 사이드바 최적화 */
+@media (min-width: 1024px) {
+  .main-layout-wrapper {
+    grid-template-columns: 1fr var(--game-right-sidebar-width) !important;
+  }
+  
+  .right-sidebar {
+    width: var(--game-right-sidebar-width);
+    min-width: var(--game-right-sidebar-min-width);
+    max-width: var(--game-right-sidebar-max-width);
+  }
+}
+
+/* PC 환경 전용 바텀바 클래스 - 모바일과 통일된 스타일 */
+.pc-bottom-bar {
+  /* 기본 위치 설정 */
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  
+  /* 모바일과 동일한 높이 */
+  height: 55px;
+  min-height: 55px;
+  width: 100%;
+  
+  /* 기본 박스 모델 */
+  box-sizing: border-box;
+  
+  /* 모바일과 동일한 그리드 레이아웃 */
+  display: grid;
+  grid-template-columns: var(--grid-stats-ratio) var(--grid-progress-ratio) var(--grid-controls-ratio);
+  
+  /* 모바일과 동일한 패딩 및 스타일 */
+  padding: 2px 32px 8px 32px;
+  gap: var(--game-spacing-sm);
+  align-items: center;
+  
+  /* 모바일과 동일한 배경 및 테마 */
+  background: var(--game-gradient-primary);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  color: white;
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* PC 전용 바텀바의 하위 요소들 - 모바일과 동일한 스타일 */
+.pc-bottom-bar .bottom-bar-stats,
+.pc-bottom-bar .bottom-bar-progress,
+.pc-bottom-bar .bottom-bar-controls {
+  display: flex;
+  align-items: center;
+  min-height: calc(55px * 0.8);
+}
+
+/* PC 전용 바텀바의 통계 섹션 */
+.pc-bottom-bar .bottom-bar-stats {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: var(--game-spacing-sm);
+  padding: 2px var(--game-spacing-md) 4px 0;
+}
+
+/* PC 전용 바텀바의 진행바 섹션 */
+.pc-bottom-bar .bottom-bar-progress {
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px var(--game-spacing-md) 4px var(--game-spacing-md);
+}
+
+/* PC 전용 바텀바의 컨트롤 섹션 */
+.pc-bottom-bar .bottom-bar-controls {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--game-spacing-sm);
+  padding: 2px 0 4px var(--game-spacing-md);
+}
+
+/* 데스크튱 전용 강제 표시 규칙 - 최고 우선순위 */
+@media (min-width: 1024px) {
+  /* 데스크튱에서 사이드바 모드 */
+  .main-layout-wrapper {
+    display: grid !important;
+    grid-template-columns: 1fr var(--game-right-sidebar-width) !important;
+    grid-template-areas: "content sidebar" !important;
+  }
+
+  .right-sidebar {
+    display: flex !important;
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+    pointer-events: auto !important;
+  }
+
+  /* 바텀바 숨김 */
+  .bottom-bar {
+    display: none !important;
+  }
+
+  /* 메인 컨텐츠 영역 조정 (사이드바용) */
+  .main-content {
+    height: calc(100vh - var(--game-header-height)) !important;
+    height: calc(100dvh - var(--game-header-height)) !important;
+    max-height: calc(100vh - var(--game-header-height)) !important;
+    max-height: calc(100dvh - var(--game-header-height)) !important;
+  }
+}
