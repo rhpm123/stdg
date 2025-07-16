@@ -128,7 +128,44 @@
       </div> <!-- right-sidebar 종료 -->
     </div> <!-- main-layout-wrapper 종료 -->
   
-    <!-- 바텀바 제거됨: 사이드바 시스템으로 완전 전환 -->
+    <!-- 바텀바 (모바일 환경에서 표시, 768px 미만) -->
+    <div class="bottom-bar">
+      <!-- 바텀바 게임 통계 섹션 -->
+      <div class="bottom-bar-stats">
+        <div class="stat-item">
+          <div class="stat-label">점수</div>
+          <div class="stat-value" id="score">0</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">시간</div>
+          <div class="stat-value" id="timer">00:00</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">진행</div>
+          <div class="stat-value" id="found">0/0</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">생명</div>
+          <div class="stat-value" id="lives">❤️❤️❤️❤️❤️</div>
+        </div>
+      </div>
+      
+      <!-- 바텀바 진행바 섹션 -->
+      <div class="bottom-bar-progress">
+        <div class="health-bar-section" id="healthBarSection">
+          <div class="health-bar">
+            <div class="health-bar-fill" id="healthBarFill"></div>
+            <div class="health-bar-text" id="healthBarText">100%</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 바텀바 컨트롤 섹션 -->
+      <div class="bottom-bar-controls">
+        <button class="control-btn btn-primary" id="startBtn">게임 시작</button>
+        <button class="control-btn hint-btn" id="hintBtn" disabled>💡 힌트</button>
+      </div>
+    </div> <!-- bottom-bar 종료 -->
           
             <!-- JavaScript 모듈들 -->
   <!-- Supabase 클라이언트 -->
@@ -136,6 +173,9 @@
   
   <!-- 모듈 로딩 시스템 (의존성 관리) -->
   <script src="assets/js/module-loader.js"></script>
+  
+  <!-- 통합 디바운스 관리자 -->
+  <script src="assets/js/utils/debounce-manager.js"></script>
   
   <!-- 게임 스크립트들 -->
   <script src="assets/js/layout-manager.js"></script>

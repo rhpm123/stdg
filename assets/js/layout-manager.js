@@ -27,6 +27,10 @@ class LayoutManager {
     this.currentMode = 'bottom-bar'; // 'bottom-bar' | 'sidebar'
     this.isInitialized = false;
     this.deviceType = 'desktop';
+    this.previousDeviceType = null; // 히스테리시스용 이전 디바이스 타입
+    
+    // 히스테리시스 마진 설정 (±20px)
+    this.hysteresisMargin = 20;
     
     // DOM 요소 참조
     this.bottomBar = null;
@@ -101,24 +105,77 @@ class LayoutManager {
   }
 
   /**
-   * 디바이스 타입 감지 (CSS 브레이크포인트와 일치)
+   * 디바이스 타입 감지 (히스테리시스 마진 적용)
    */
   detectDeviceType() {
     const width = window.innerWidth;
     const height = window.innerHeight;
+    const previousType = this.previousDeviceType || this.deviceType;
     
-    // CSS 브레이크포인트와 일치: 768px 이상은 사이드바 모드
-    if (width >= 1024) {
-      this.deviceType = 'desktop';
-    } else if (width >= 768) {
-      this.deviceType = 'tablet'; // 768px 이상은 사이드바 사용
-    } else if (width >= 480) {
-      this.deviceType = 'mobile'; // 768px 미만은 바텀바 사용
+    // 히스테리시스 마진을 적용한 디바이스 타입 감지
+    let newDeviceType = this.deviceType;
+    
+    // 각 경계값에 히스테리시스 마진 적용
+    const desktopThreshold = 1024;
+    const tabletThreshold = 768;
+    const mobileThreshold = 480;
+    
+    // 현재 디바이스 타입에 따라 임계값 조정
+    if (previousType === 'desktop') {
+      // desktop에서 다운그레이드 시 더 낮은 임계값 적용
+      if (width >= desktopThreshold - this.hysteresisMargin) {
+        newDeviceType = 'desktop';
+      } else if (width >= tabletThreshold - this.hysteresisMargin) {
+        newDeviceType = 'tablet';
+      } else if (width >= mobileThreshold - this.hysteresisMargin) {
+        newDeviceType = 'mobile';
+      } else {
+        newDeviceType = 'mini';
+      }
+    } else if (previousType === 'tablet') {
+      // tablet에서 업그레이드/다운그레이드 시 마진 적용
+      if (width >= desktopThreshold + this.hysteresisMargin) {
+        newDeviceType = 'desktop';
+      } else if (width >= tabletThreshold - this.hysteresisMargin) {
+        newDeviceType = 'tablet';
+      } else if (width >= mobileThreshold - this.hysteresisMargin) {
+        newDeviceType = 'mobile';
+      } else {
+        newDeviceType = 'mini';
+      }
+    } else if (previousType === 'mobile') {
+      // mobile에서 업그레이드/다운그레이드 시 마진 적용
+      if (width >= desktopThreshold + this.hysteresisMargin) {
+        newDeviceType = 'desktop';
+      } else if (width >= tabletThreshold + this.hysteresisMargin) {
+        newDeviceType = 'tablet';
+      } else if (width >= mobileThreshold - this.hysteresisMargin) {
+        newDeviceType = 'mobile';
+      } else {
+        newDeviceType = 'mini';
+      }
     } else {
-      this.deviceType = 'mini'; // 480px 미만은 바텀바 사용
+      // mini에서 업그레이드 시 더 높은 임계값 적용
+      if (width >= desktopThreshold + this.hysteresisMargin) {
+        newDeviceType = 'desktop';
+      } else if (width >= tabletThreshold + this.hysteresisMargin) {
+        newDeviceType = 'tablet';
+      } else if (width >= mobileThreshold + this.hysteresisMargin) {
+        newDeviceType = 'mobile';
+      } else {
+        newDeviceType = 'mini';
+      }
     }
     
-    console.log(`📱 디바이스 감지: ${this.deviceType} (${width}×${height}px) - ${width >= 768 ? '사이드바 모드' : '바텀바 모드'}`);
+    // 디바이스 타입 업데이트
+    this.previousDeviceType = this.deviceType;
+    this.deviceType = newDeviceType;
+    
+    // 디바이스 타입 변경이 있을 때만 로그 출력
+    if (this.previousDeviceType !== this.deviceType) {
+      console.log(`📱 디바이스 감지: ${this.deviceType} (${width}×${height}px) - ${width >= 768 ? '사이드바 모드' : '바텀바 모드'}`);
+      console.log(`🔄 디바이스 타입 변경: ${this.previousDeviceType} → ${this.deviceType} (히스테리시스 마진: ±${this.hysteresisMargin}px)`);
+    }
   }
 
   /**
@@ -155,26 +212,43 @@ class LayoutManager {
    * 이벤트 리스너 설정
    */
   setupEventListeners() {
-    // 화면 크기 변경 감지 (디바운스 적용)
-    let resizeTimeout;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(() => {
-        this.handleResize();
-      }, 150);
-    });
-    
-    // 화면 회전 감지
-    window.addEventListener('orientationchange', () => {
-      setTimeout(() => {
-        this.handleResize();
-      }, 200);
-    });
+    // 통합 디바운스 관리자 사용
+    if (typeof debounceManager !== 'undefined') {
+      // 화면 크기 변경 감지 (통합 디바운스 적용)
+      window.addEventListener('resize', () => {
+        debounceManager.handleLayoutResize(() => {
+          this.handleResize();
+        }, this);
+      });
+      
+      // 화면 회전 감지 (통합 디바운스 적용)
+      window.addEventListener('orientationchange', () => {
+        debounceManager.handleOrientationChange(() => {
+          this.handleResize();
+        }, this);
+      });
+    } else {
+      // 폴백: 기본 디바운스 처리
+      let resizeTimeout;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+          this.handleResize();
+        }, 150);
+      });
+      
+      // 화면 회전 감지
+      window.addEventListener('orientationchange', () => {
+        setTimeout(() => {
+          this.handleResize();
+        }, 200);
+      });
+    }
     
     // ✅ 사이드바 버튼 이벤트 핸들러 연결
     this.setupSidebarButtonHandlers();
     
-    console.log('👂 이벤트 리스너 설정 완료');
+    console.log('👂 이벤트 리스너 설정 완료 (통합 디바운스 관리자 사용)');
   }
 
   /**
