@@ -362,7 +362,9 @@ class LayoutManager {
       this.mainContent.style.marginBottom = '0';
     }
     
-    console.log('📐 사이드바 모드 레이아웃 적용 완료');
+    if (typeof logger !== 'undefined') {
+      logger.debug('📐 사이드바 모드 레이아웃 적용 완료');
+    }
   }
 
   /**
@@ -383,7 +385,9 @@ class LayoutManager {
       this.mainContent.style.marginBottom = `${this.bottomBarHeight[this.deviceType]}px`;
     }
     
-    console.log('📐 바텀바 모드 레이아웃 적용 완료');
+    if (typeof logger !== 'undefined') {
+      logger.debug('📐 바텀바 모드 레이아웃 적용 완료');
+    }
   }
 
   /**
