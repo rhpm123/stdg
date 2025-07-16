@@ -790,7 +790,6 @@ app.use(express.static(path.join(__dirname)));
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`서버가 http://localhost:${PORT} 에서 실행 중입니다.`);
   console.log(`모바일 접근: http://192.168.0.21:${PORT}`);
-  console.log(`테스트 메뉴는 http://localhost:${PORT}/test-menu 에서 접근 가능합니다.`);
   console.log(`틀린그림찾기는 http://localhost:${PORT}/game-play.html 에서 접근 가능합니다.`);
   console.log(`이미지 비교 페이지는 http://localhost:${PORT}/compare-images.html 에서 접근 가능합니다.`);
 }); 
