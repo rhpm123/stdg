@@ -3,9 +3,16 @@
  * 서버와의 통신을 담당합니다.
  */
 
-// CommonUtils 사용을 위한 대기
+// CommonUtils 사용을 위한 대기 (오류 처리 강화)
 waitForModules(['CommonUtils']).then(() => {
   console.log('✅ API 클라이언트에서 CommonUtils 사용 가능');
+}).catch((error) => {
+  console.error('❌ API 모듈 로드 실패:', error);
+  console.warn('⚠️ 기본 오류 처리로 진행 (fallback 모드)');
+  // 오류 로깅
+  if (typeof logError === 'function') {
+    logError('api-module-load-failure', '모듈 로드 실패: CommonUtils');
+  }
 });
 
 // API 기본 설정

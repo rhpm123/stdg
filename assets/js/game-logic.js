@@ -3,10 +3,92 @@
  * 게임의 핵심 동작을 담당합니다.
  */
  
- // 유틸리티 모듈 사용을 위한 대기
+ // 유틸리티 모듈 사용을 위한 대기 (오류 처리 강화)
  waitForModules(['CommonUtils', 'DOMUtils']).then(() => {
   console.log('✅ 게임 로직에서 유틸리티 모듈 사용 가능');
- });
+ }).catch((error) => {
+  console.error('❌ 모듈 로드 실패:', error);
+  
+  // 사용자에게 알림 및 오류 로깅
+  showUserErrorMessage('모듈 로드에 실패했지만 기본 기능으로 게임을 진행합니다.', true);
+  logError('module-load-failure', '모듈 로드 실패: CommonUtils, DOMUtils');
+  
+  // 기본 기능으로 게임 진행 보장
+  window.moduleLoadFailed = true;
+  });
+ 
+ // 사용자 오류 메시지 표시 함수
+ function showUserErrorMessage(message, isWarning = false) {
+  const alertDiv = document.createElement('div');
+  alertDiv.className = isWarning ? 'alert alert-warning' : 'alert alert-danger';
+  alertDiv.style.cssText = `
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    padding: 15px;
+    border-radius: 5px;
+    max-width: 300px;
+    background: ${isWarning ? '#fff3cd' : '#f8d7da'};
+    border: 1px solid ${isWarning ? '#ffeaa7' : '#f5c6cb'};
+    color: ${isWarning ? '#856404' : '#721c24'};
+    font-size: 14px;
+    line-height: 1.4;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  `;
+  alertDiv.innerHTML = `
+    <div style="font-weight: bold; margin-bottom: 5px;">
+      ${isWarning ? '⚠️ 경고' : '❌ 오류'}
+    </div>
+    <div>${message}</div>
+    <button onclick="this.parentElement.remove()" style="
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      background: none;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      color: inherit;
+    ">&times;</button>
+  `;
+  
+  document.body.appendChild(alertDiv);
+  
+  // 5초 후 자동 제거
+  setTimeout(() => {
+    if (alertDiv.parentElement) {
+      alertDiv.remove();
+    }
+  }, 5000);
+ }
+ 
+ // 오류 로깅 함수
+ function logError(errorType, message) {
+  const timestamp = new Date().toISOString();
+  const logEntry = {
+    timestamp,
+    type: errorType,
+    message,
+    userAgent: navigator.userAgent,
+    url: window.location.href
+  };
+  
+  console.error(`[${timestamp}] ${errorType}: ${message}`);
+  
+  // 로컬 스토리지에 오류 로그 저장
+  try {
+    const errorLogs = JSON.parse(localStorage.getItem('game-error-logs') || '[]');
+    errorLogs.push(logEntry);
+    // 최근 50개만 보관
+    if (errorLogs.length > 50) {
+      errorLogs.splice(0, errorLogs.length - 50);
+    }
+    localStorage.setItem('game-error-logs', JSON.stringify(errorLogs));
+  } catch (storageError) {
+    console.error('오류 로그 저장 실패:', storageError);
+  }
+ }
 
 // 전역 변수
 let debugMode = false;

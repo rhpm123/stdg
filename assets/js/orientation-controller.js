@@ -11,6 +11,9 @@
  * 브라우저별 Screen Orientation API 지원 여부를 감지합니다.
  */
 class OrientationDetection {
+  // 로그 출력 최적화를 위한 플래그
+  static _loggedSupportStatus = false;
+
   /**
    * Screen Orientation API 지원 여부 확인
    * @returns {boolean} 지원 여부
@@ -23,14 +26,18 @@ class OrientationDetection {
       // 브라우저별 상세 지원 정보 수집
       const supportInfo = OrientationDetection.getBrowserSupportInfo();
       
-      console.log('🔄 Orientation API 지원 상태:', {
-        screenOrientation: !!screen.orientation,
-        lockFunction: !!(screen.orientation && screen.orientation.lock),
-        isSupported: isSupported,
-        browser: supportInfo.browser,
-        supportLevel: supportInfo.supportLevel,
-        fallbackMethod: supportInfo.fallbackMethod
-      });
+      // 로그 출력 최적화 - 한 번만 출력
+      if (!OrientationDetection._loggedSupportStatus) {
+        console.log('🔄 Orientation API 지원 상태:', {
+          screenOrientation: !!screen.orientation,
+          lockFunction: !!(screen.orientation && screen.orientation.lock),
+          isSupported: isSupported,
+          browser: supportInfo.browser,
+          supportLevel: supportInfo.supportLevel,
+          fallbackMethod: supportInfo.fallbackMethod
+        });
+        OrientationDetection._loggedSupportStatus = true;
+      }
       
       return isSupported;
       
@@ -47,7 +54,7 @@ class OrientationDetection {
   static getBrowserSupportInfo() {
     const userAgent = navigator.userAgent;
     const vendor = navigator.vendor || '';
-    const isSupported = OrientationDetection.checkOrientationSupport();
+        const isSupported = !!(screen && screen.orientation && screen.orientation.lock);
     
     // 브라우저 및 플랫폼 감지
     const browserInfo = {
@@ -453,7 +460,7 @@ class OrientationCore {
    */
   initialize() {
     // 브라우저 지원 여부 확인
-    this.isSupported = OrientationDetection.checkOrientationSupport();
+        this.isSupported = !!(screen && screen.orientation && screen.orientation.lock);
     this.supportInfo = OrientationDetection.getBrowserSupportInfo();
     
     // 폴백 메커니즘 우선순위 설정

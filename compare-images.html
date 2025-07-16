@@ -361,11 +361,12 @@
       <span>병합 후 영역</span>
     </div>
   <!-- 모듈 로드 순서: 의존성에 따라 순서대로 로드 -->
-  <script src="assets/js/module-loader.js"></script>
   <!-- 유틸리티 모듈들 (의존성 순서: CommonUtils → DOMUtils → EventUtils) -->
   <script src="assets/js/utils/common-utils.js"></script>
   <script src="assets/js/utils/dom-utils.js"></script>
   <script src="assets/js/utils/event-utils.js"></script>
+  <!-- 모듈 로더 (utils 모듈들 로드 후 실행) -->
+  <script src="assets/js/module-loader.js"></script>
   <script src="assets/js/image-comparison-core.js"></script>
   <script src="assets/js/image-comparison-display.js"></script>
   <script src="assets/js/image-comparison-ui.js"></script>
