@@ -509,3 +509,280 @@
     padding: 12px !important;
   }
 }
+
+/* ===== 세밀한 브레이크포인트 시스템 ===== */
+
+/* 소형 모바일 (320px-374px) 최적화 */
+@media (max-width: 374px) {
+  :root {
+    --game-right-sidebar-width: var(--sidebar-width-small);
+    --game-sidebar-padding: var(--sidebar-padding-small);
+    --game-sidebar-section-gap: var(--sidebar-section-gap-small);
+    --game-sidebar-item-spacing: var(--sidebar-item-spacing-small);
+    
+    --game-health-bar-width: var(--health-bar-width-small);
+    --game-health-bar-height: var(--health-bar-height-small);
+    --game-health-bar-text-size: var(--health-bar-text-size-small);
+    
+    --game-heart-size: var(--heart-size-small);
+    --game-heart-gap: var(--heart-gap-small);
+  }
+  
+  /* 사이드바 터치 영역 최적화 */
+  .game-sidebar {
+    width: var(--sidebar-width-small);
+    padding: var(--sidebar-padding-small);
+    transform: var(--gpu-acceleration);
+    will-change: var(--will-change-transform);
+  }
+  
+  .sidebar-section {
+    margin-bottom: var(--sidebar-section-gap-small);
+  }
+  
+  .sidebar-item {
+    margin-bottom: var(--sidebar-item-spacing-small);
+  }
+  
+  /* 헬스바 최적화 */
+  .sidebar-health-bar {
+    width: var(--health-bar-width-small);
+    height: var(--health-bar-height-small);
+    transform: var(--gpu-acceleration);
+  }
+  
+  .health-bar-text {
+    font-size: var(--health-bar-text-size-small);
+  }
+  
+  /* 하트 시스템 최적화 */
+  .heart-vertical-container {
+    width: var(--heart-container-width-small);
+    height: var(--heart-container-height-small);
+  }
+  
+  .heart-icon {
+    font-size: var(--heart-size-small);
+    margin-bottom: var(--heart-gap-small);
+  }
+  
+  /* 터치 영역 최적화 */
+  .touch-target {
+    min-width: var(--touch-target-small-size);
+    min-height: var(--touch-target-small-size);
+    padding: var(--touch-padding-small);
+  }
+}
+
+/* 중형 모바일 (375px-413px) 최적화 */
+@media (min-width: 375px) and (max-width: 413px) {
+  :root {
+    --game-right-sidebar-width: var(--sidebar-width-medium);
+    --game-sidebar-padding: var(--sidebar-padding-medium);
+    --game-sidebar-section-gap: var(--sidebar-section-gap-medium);
+    --game-sidebar-item-spacing: var(--sidebar-item-spacing-medium);
+    
+    --game-health-bar-width: var(--health-bar-width-medium);
+    --game-health-bar-height: var(--health-bar-height-medium);
+    --game-health-bar-text-size: var(--health-bar-text-size-medium);
+    
+    --game-heart-size: var(--heart-size-medium);
+    --game-heart-gap: var(--heart-gap-medium);
+  }
+  
+  /* 사이드바 터치 영역 최적화 */
+  .game-sidebar {
+    width: var(--sidebar-width-medium);
+    padding: var(--sidebar-padding-medium);
+    transform: var(--gpu-acceleration);
+    will-change: var(--will-change-transform);
+  }
+  
+  .sidebar-section {
+    margin-bottom: var(--sidebar-section-gap-medium);
+  }
+  
+  .sidebar-item {
+    margin-bottom: var(--sidebar-item-spacing-medium);
+  }
+  
+  /* 헬스바 최적화 */
+  .sidebar-health-bar {
+    width: var(--health-bar-width-medium);
+    height: var(--health-bar-height-medium);
+    transform: var(--gpu-acceleration);
+  }
+  
+  .health-bar-text {
+    font-size: var(--health-bar-text-size-medium);
+  }
+  
+  /* 하트 시스템 최적화 */
+  .heart-vertical-container {
+    width: var(--heart-container-width-medium);
+    height: var(--heart-container-height-medium);
+  }
+  
+  .heart-icon {
+    font-size: var(--heart-size-medium);
+    margin-bottom: var(--heart-gap-medium);
+  }
+  
+  /* 터치 영역 최적화 */
+  .touch-target {
+    min-width: var(--touch-target-min-size);
+    min-height: var(--touch-target-min-size);
+    padding: var(--touch-padding-medium);
+  }
+}
+
+/* 대형 모바일 (414px-767px) 최적화 */
+@media (min-width: 414px) and (max-width: 767px) {
+  :root {
+    --game-right-sidebar-width: var(--sidebar-width-large);
+    --game-sidebar-padding: var(--sidebar-padding-large);
+    --game-sidebar-section-gap: var(--sidebar-section-gap-large);
+    --game-sidebar-item-spacing: var(--sidebar-item-spacing-large);
+    
+    --game-health-bar-width: var(--health-bar-width-large);
+    --game-health-bar-height: var(--health-bar-height-large);
+    --game-health-bar-text-size: var(--health-bar-text-size-large);
+    
+    --game-heart-size: var(--heart-size-large);
+    --game-heart-gap: var(--heart-gap-large);
+  }
+  
+  /* 사이드바 터치 영역 최적화 */
+  .game-sidebar {
+    width: var(--sidebar-width-large);
+    padding: var(--sidebar-padding-large);
+    transform: var(--gpu-acceleration);
+    will-change: var(--will-change-transform);
+  }
+  
+  .sidebar-section {
+    margin-bottom: var(--sidebar-section-gap-large);
+  }
+  
+  .sidebar-item {
+    margin-bottom: var(--sidebar-item-spacing-large);
+  }
+  
+  /* 헬스바 최적화 */
+  .sidebar-health-bar {
+    width: var(--health-bar-width-large);
+    height: var(--health-bar-height-large);
+    transform: var(--gpu-acceleration);
+  }
+  
+  .health-bar-text {
+    font-size: var(--health-bar-text-size-large);
+  }
+  
+  /* 하트 시스템 최적화 */
+  .heart-vertical-container {
+    width: var(--heart-container-width-large);
+    height: var(--heart-container-height-large);
+  }
+  
+  .heart-icon {
+    font-size: var(--heart-size-large);
+    margin-bottom: var(--heart-gap-large);
+  }
+  
+  /* 터치 영역 최적화 */
+  .touch-target {
+    min-width: var(--touch-target-min-size);
+    min-height: var(--touch-target-min-size);
+    padding: var(--touch-padding-large);
+  }
+}
+
+/* 태블릿/데스크톱 (768px+) 최적화 */
+@media (min-width: 768px) {
+  :root {
+    --game-right-sidebar-width: var(--sidebar-width-desktop);
+    --game-sidebar-padding: var(--sidebar-padding-desktop);
+    --game-sidebar-section-gap: var(--sidebar-section-gap-desktop);
+    --game-sidebar-item-spacing: var(--sidebar-item-spacing-desktop);
+    
+    --game-health-bar-width: var(--health-bar-width-desktop);
+    --game-health-bar-height: var(--health-bar-height-desktop);
+    --game-health-bar-text-size: var(--health-bar-text-size-desktop);
+    
+    --game-heart-size: var(--heart-size-desktop);
+    --game-heart-gap: var(--heart-gap-desktop);
+  }
+  
+  /* 사이드바 터치 영역 최적화 */
+  .game-sidebar {
+    width: var(--sidebar-width-desktop);
+    padding: var(--sidebar-padding-desktop);
+    transform: var(--gpu-acceleration);
+    will-change: var(--will-change-transform);
+  }
+  
+  .sidebar-section {
+    margin-bottom: var(--sidebar-section-gap-desktop);
+  }
+  
+  .sidebar-item {
+    margin-bottom: var(--sidebar-item-spacing-desktop);
+  }
+  
+  /* 헬스바 최적화 */
+  .sidebar-health-bar {
+    width: var(--health-bar-width-desktop);
+    height: var(--health-bar-height-desktop);
+    transform: var(--gpu-acceleration);
+  }
+  
+  .health-bar-text {
+    font-size: var(--health-bar-text-size-desktop);
+  }
+  
+  /* 하트 시스템 최적화 */
+  .heart-vertical-container {
+    width: var(--heart-container-width-desktop);
+    height: var(--heart-container-height-desktop);
+  }
+  
+  .heart-icon {
+    font-size: var(--heart-size-desktop);
+    margin-bottom: var(--heart-gap-desktop);
+  }
+  
+  /* 터치 영역 최적화 */
+  .touch-target {
+    min-width: var(--touch-target-min-size);
+    min-height: var(--touch-target-min-size);
+    padding: var(--touch-padding-large);
+  }
+}
+
+/* 성능 최적화 및 애니메이션 */
+@media (prefers-reduced-motion: no-preference) {
+  .game-sidebar,
+  .sidebar-health-bar,
+  .heart-vertical-container,
+  .heart-icon {
+    transition: all var(--animation-duration-fast) var(--animation-easing);
+  }
+}
+
+/* 고대비 모드 지원 */
+@media (prefers-contrast: high) {
+  .game-sidebar {
+    border: 2px solid currentColor;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  
+  .sidebar-health-bar {
+    border: 1px solid currentColor;
+  }
+  
+  .heart-icon {
+    filter: contrast(1.5);
+  }
+}

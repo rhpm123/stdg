@@ -38,7 +38,97 @@
   --game-health-bar-mobile-height: 70px; /* 모바일 체력바 높이 80px → 70px */
   --game-health-bar-small-width: 10px; /* 소형 모바일 체력바 너비 14px → 10px */
   --game-health-bar-small-height: 60px; /* 소형 모바일 체력바 높이 70px → 60px */
-  --game-health-bar-text-size: 0.6rem; /* 체력바 텍스트 크기 0.65rem → 0.6rem */
+  /* 하트 시스템 세로 최적화 변수 */
+  --game-heart-size: 0.8em; /* 기본 하트 크기 축소 */
+  --game-heart-mobile-size: 0.7em; /* 모바일 하트 크기 더 축소 */
+  --game-heart-small-size: 0.6em; /* 소형 모바일 하트 크기 더 축소 */
+  --game-heart-mini-size: 0.5em; /* 초소형 모바일 하트 크기 더 축소 */
+  --game-heart-gap: 2px; /* 하트 간격 최소화 */
+  
+  /* ===== 세밀한 브레이크포인트 시스템 ===== */
+  /* 브레이크포인트 정의 */
+  --breakpoint-small: 320px;   /* 소형 모바일 */
+  --breakpoint-medium: 375px;  /* 중형 모바일 */
+  --breakpoint-large: 414px;   /* 대형 모바일 */
+  --breakpoint-tablet: 768px;  /* 태블릿 */
+  
+  /* 소형 모바일 (320px-374px) 최적화 변수 */
+  --sidebar-width-small: 90px;
+  --sidebar-padding-small: 4px;
+  --sidebar-section-gap-small: 2px;
+  --sidebar-item-spacing-small: 1px;
+  
+  --health-bar-width-small: 8px;
+  --health-bar-height-small: 50px;
+  --health-bar-text-size-small: 0.4rem;
+  
+  --heart-size-small: 0.5em;
+  --heart-container-width-small: 18px;
+  --heart-container-height-small: 60px;
+  --heart-gap-small: 1px;
+  
+  /* 중형 모바일 (375px-413px) 최적화 변수 */
+  --sidebar-width-medium: 110px;
+  --sidebar-padding-medium: 5px;
+  --sidebar-section-gap-medium: 3px;
+  --sidebar-item-spacing-medium: 2px;
+  
+  --health-bar-width-medium: 10px;
+  --health-bar-height-medium: 60px;
+  --health-bar-text-size-medium: 0.45rem;
+  
+  --heart-size-medium: 0.6em;
+  --heart-container-width-medium: 20px;
+  --heart-container-height-medium: 70px;
+  --heart-gap-medium: 2px;
+  
+  /* 대형 모바일 (414px-767px) 최적화 변수 */
+  --sidebar-width-large: 120px;
+  --sidebar-padding-large: 6px;
+  --sidebar-section-gap-large: 4px;
+  --sidebar-item-spacing-large: 2px;
+  
+  --health-bar-width-large: 12px;
+  --health-bar-height-large: 70px;
+  --health-bar-text-size-large: 0.5rem;
+  
+  --heart-size-large: 0.7em;
+  --heart-container-width-large: 22px;
+  --heart-container-height-large: 80px;
+  --heart-gap-large: 2px;
+  
+  /* 태블릿/데스크톱 (768px+) 최적화 변수 */
+  --sidebar-width-desktop: 180px;
+  --sidebar-padding-desktop: 8px;
+  --sidebar-section-gap-desktop: 6px;
+  --sidebar-item-spacing-desktop: 3px;
+  
+  --health-bar-width-desktop: 16px;
+  --health-bar-height-desktop: 90px;
+  --health-bar-text-size-desktop: 0.6rem;
+  
+  --heart-size-desktop: 0.8em;
+  --heart-container-width-desktop: 25px;
+  --heart-container-height-desktop: 90px;
+  --heart-gap-desktop: 3px;
+  
+  /* 터치 영역 최적화 변수 */
+  --touch-target-min-size: 44px;
+  --touch-target-small-size: 48px;
+  --touch-padding-small: 8px;
+  --touch-padding-medium: 10px;
+  --touch-padding-large: 12px;
+  
+  /* 애니메이션 최적화 변수 */
+  --animation-duration-fast: 0.2s;
+  --animation-duration-normal: 0.3s;
+  --animation-duration-slow: 0.5s;
+  --animation-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* 성능 최적화 변수 */
+  --gpu-acceleration: translateZ(0);
+  --will-change-transform: transform;
+  --will-change-opacity: opacity;
   --game-health-bar-text-mobile-size: 0.5rem; /* 모바일 체력바 텍스트 크기 0.55rem → 0.5rem */
   --game-health-bar-text-small-size: 0.45rem; /* 소형 모바일 체력바 텍스트 크기 0.5rem → 0.45rem */
   
