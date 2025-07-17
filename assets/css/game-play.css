@@ -38,46 +38,47 @@
 /* 바텀바 숨김 규칙 - 모든 환경에서 바텀바 완전 차단 */
 /* 모바일 환경에서도 사이드바 우선 표시 */
 
-/* 모든 선택자로 바텀바 완전 차단 */
-div[class*="bottom-bar"],
-section[class*="bottom-bar"],
-.game-bottom-bar,
-#bottomBar,
-#gameBottomBar {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
+/* ============================================
+   사이드바/바텀바 전환 로직 (단순화)
+   ============================================ 
+   
+   전환 규칙:
+   - 모바일 (768px 이하): 사이드바 표시, 바텀바 숨김
+   - 데스크톱 (768px 이상): 바텀바 표시, 사이드바 숨김
+   ============================================ */
+
+/* ===== 모바일에서 바텀바 숨김 ===== */
+@media (max-width: 767px) {
+  .bottom-bar {
+    display: none;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  /* 사이드바 표시 도움 클래스 */
+  .right-sidebar {
+    display: flex;
+  }
 }
 
-/* JavaScript로 동적 생성된 바텀바도 차단 */
-body .bottom-bar,
-html .bottom-bar,
-main .bottom-bar {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
+/* ===== 데스크톱에서 사이드바 숨김 ===== */
+@media (min-width: 768px) {
+  .right-sidebar {
+    display: none;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  /* 바텀바 표시 도움 클래스 */
+  .bottom-bar {
+    display: grid;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
-
-/* 인라인 스타일로 표시된 바텀바도 차단 */
-.bottom-bar[style] {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
-/* 모바일 환경에서도 바텀바 완전 차단 */
-@media (max-width: 768px) {
-  .bottom-bar,
-  .bottom-bar-stats,
-  .bottom-bar-progress,
-  .bottom-bar-controls {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
     height: 0 !important;
     min-height: 0 !important;
     max-height: 0 !important;

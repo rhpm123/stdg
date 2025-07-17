@@ -303,90 +303,18 @@
     min-width: 300px;
     max-width: 450px;
   }
-} 
-
-/* ===== 브레이크포인트별 레이아웃 최적화 ===== */
-
-/* 소형 모바일 (320px-374px) 레이아웃 최적화 */
-@media (max-width: 374px) {
+  } 
+  
+  /* ===== 사이드바/바텀바 전환 레이아웃 단순화 ===== */
+  
+  /* 모바일: 사이드바 기반 레이아웃 */
+  @media (max-width: 767px) {
   .main-layout-wrapper {
-    /* 소형 모바일에서 사이드바 너비에 맞춘 레이아웃 */
-    grid-template-columns: 1fr var(--sidebar-width-small);
-    gap: 2px;
-    
-    /* 성능 최적화 */
-    transform: var(--gpu-acceleration);
-    will-change: var(--will-change-transform);
-  }
-  
-  .main-layout-content {
-    /* 소형 모바일에서 콘텐츠 영역 최적화 */
-    padding: 4px;
-    overflow-x: hidden;
-    overflow-y: auto;
-    
-    /* 스크롤 최적화 */
-    -webkit-overflow-scrolling: touch;
-  }
-  
-  .images-container {
-    /* 소형 모바일에서 이미지 컴팩트 레이아웃 */
-    gap: 8px;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .image-section {
-    /* 소형 모바일에서 이미지 섹션 최적화 */
-    min-width: 280px;
-    max-width: 320px;
-    margin: 0 auto;
-  }
-}
-
-/* 중형 모바일 (375px-413px) 레이아웃 최적화 */
-@media (min-width: 375px) and (max-width: 413px) {
-  .main-layout-wrapper {
-    /* 중형 모바일에서 사이드바 너비에 맞춘 레이아웃 */
-    grid-template-columns: 1fr var(--sidebar-width-medium);
-    gap: 4px;
-    
-    /* 성능 최적화 */
-    transform: var(--gpu-acceleration);
-    will-change: var(--will-change-transform);
-  }
-  
-  .main-layout-content {
-    /* 중형 모바일에서 콘텐츠 영역 최적화 */
-    padding: 6px;
-    overflow-x: hidden;
-    overflow-y: auto;
-    
-    /* 스크롤 최적화 */
-    -webkit-overflow-scrolling: touch;
-  }
-  
-  .images-container {
-    /* 중형 모바일에서 이미지 컴팩트 레이아웃 */
-    gap: 10px;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .image-section {
-    /* 중형 모바일에서 이미지 섹션 최적화 */
-    min-width: 320px;
-    max-width: 360px;
-    margin: 0 auto;
-  }
-}
-
-/* 대형 모바일 (414px-767px) 레이아웃 최적화 */
-@media (min-width: 414px) and (max-width: 767px) {
-  .main-layout-wrapper {
-    /* 대형 모바일에서 사이드바 너비에 맞춘 레이아웃 */
+    /* 사이드바와 콘텐츠 영역으로 분할 */
+    display: grid;
     grid-template-columns: 1fr var(--sidebar-width-large);
-    gap: 6px;
+    grid-template-areas: "content sidebar";
+    gap: 0;
     
     /* 성능 최적화 */
     transform: var(--gpu-acceleration);
@@ -394,10 +322,61 @@
   }
   
   .main-layout-content {
-    /* 대형 모바일에서 콘텐츠 영역 최적화 */
-    padding: 8px;
+    grid-area: content;
+    padding: var(--game-spacing-xs);
     overflow-x: hidden;
     overflow-y: auto;
+    
+    /* 스크롤 최적화 */
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .images-container {
+    /* 모바일에서 이미지 컴팩트 레이아웃 */
+    gap: var(--game-spacing-sm);
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .image-section {
+    /* 모바일에서 이미지 섹션 최적화 */
+    width: 100%;
+    max-width: 90%;
+    margin: 0 auto;
+  }
+  }
+  
+  /* 데스크톱: 바텀바 기반 레이아웃 */
+  @media (min-width: 768px) {
+  .main-layout-wrapper {
+    /* 데스크톱에서 기본 레이아웃 */
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .main-layout-content {
+    /* 데스크톱에서 콘텐츠 영역 */
+    flex: 1;
+    padding: var(--game-spacing-md);
+    overflow: hidden;
+  }
+  
+  .images-container {
+    /* 데스크톱에서 이미지 레이아웃 */
+    gap: var(--game-spacing-lg);
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+  }
+  
+  .image-section {
+    /* 데스크톱에서 이미지 섹션 */
+    flex: 1;
+    max-width: 600px;
+    min-width: 400px;
+  }
+  }
     
     /* 스크롤 최적화 */
     -webkit-overflow-scrolling: touch;
