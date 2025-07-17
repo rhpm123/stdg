@@ -19,35 +19,60 @@
    ============================================ */
 
 /* ============================================
-   기본 Body 스타일 (새로운 3단 레이아웃)
-   ============================================ */
-body {
-  margin: 0;
-  padding: 0;
-  font-family: 'Noto Sans KR', Arial, sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column; /* 세로 방향 레이아웃으로 변경 */
-  overflow-x: hidden;
-  color: #333;
-  user-select: none;
-}
-
-/* ============================================
-   상단 헤더 스타일
-   ============================================ */
-.game-header-top {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: var(--game-gradient-primary);
-  box-shadow: var(--game-shadow-lg);
-  padding: var(--game-spacing-sm) var(--game-spacing-lg);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: var(--game-header-height);
+   /* ============================================
+      기본 Body 스타일 (성능 최적화 적용)
+      ============================================ */
+   body {
+     margin: 0;
+     padding: 0;
+     font-family: 'Noto Sans KR', Arial, sans-serif;
+     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+     min-height: 100vh;
+     display: flex;
+     flex-direction: column;
+     overflow-x: hidden;
+     color: #333;
+     user-select: none;
+     
+     /* 성능 최적화 속성 */
+     transform: var(--gpu-acceleration); /* GPU 가속 */
+     will-change: auto; /* 동적 최적화 */
+     contain: layout style paint; /* 렌더링 최적화 */
+     font-display: swap; /* 폰트 로딩 최적화 */
+   }
+   
+   /* 전역 성능 최적화 */
+   *, *::before, *::after {
+     box-sizing: border-box;
+     
+     /* GPU 가속 기본 설정 */
+     transform-style: preserve-3d;
+     backface-visibility: hidden;
+     -webkit-backface-visibility: hidden;
+   }
+   
+   /* ============================================
+      상단 헤더 스타일 (성능 최적화)
+      ============================================ */
+   .game-header-top {
+     position: sticky;
+     top: 0;
+     z-index: 1000;
+     background: var(--game-gradient-primary);
+     box-shadow: var(--game-shadow-lg);
+     padding: var(--game-spacing-sm) var(--game-spacing-lg);
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     min-height: var(--game-header-height);
+     
+     /* 성능 최적화 속성 */
+     transform: var(--gpu-acceleration);
+     will-change: var(--will-change-transform);
+     contain: layout style;
+     
+     /* 두번째 composite layer 유도 */
+     isolation: isolate;
 }
 
 /* ============================================

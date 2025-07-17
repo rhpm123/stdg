@@ -1,0 +1,56 @@
+/* ============================================
+   틀린그림찾기 게임 - 최적화된 CSS 로더
+   ============================================
+   
+   @author Shrimp Task Manager
+   @version 1.0.0
+   @description 성능 최적화된 CSS import 순서
+   
+   최적화 원칙:
+   1. Variables First: CSS 변수 우선 로드
+   2. Base Styles: 기본 요소 스타일
+   3. Components: 재사용 가능한 컴포넌트
+   4. Layout: 레이아웃 시스템
+   5. Responsive: 반응형 스타일
+   6. Animations: 애니메이션 (지연 로드 가능)
+   ============================================ */
+
+/* ===== 1단계: CSS 변수 (최우선) ===== */
+@import url('./variables.css');
+
+/* ===== 2단계: 기본 스타일 (성능 최적화 적용) ===== */
+@import url('./base.css');
+
+/* ===== 3단계: 컴포넌트 시스템 ===== */
+@import url('./components.css');
+@import url('./health-bar.css');
+
+/* ===== 4단계: 레이아웃 시스템 ===== */
+@import url('./layout.css');
+
+/* ===== 5단계: 반응형 스타일 ===== */
+@import url('./responsive.css');
+
+/* ===== 6단계: 애니메이션 (GPU 가속 최적화) ===== */
+@import url('./animations.css');
+
+/* ===== 7단계: 방향 전환 특수 처리 ===== */
+@import url('./orientation.css');
+
+/* ============================================
+   성능 모니터링 및 최적화 정보
+   ============================================
+   
+   로딩 순서:
+   1. Variables (206줄) - CSS 변수 정의
+   2. Base (181줄) - 기본 스타일 + GPU 가속
+   3. Components (743줄) - 컴포넌트 라이브러리
+   4. Health-bar (864줄) - 헬스바 전용 스타일  
+   5. Layout (495줄) - 레이아웃 시스템
+   6. Responsive (46줄) - 반응형 모듈 로더
+   7. Animations (503줄) - GPU 최적화된 애니메이션
+   8. Orientation (273줄) - 화면 방향 처리
+   
+   총 CSS 라인수: ~3,311줄 (모듈화로 중복 제거)
+   성능 최적화: GPU 가속, will-change, contain 속성 적용
+   ============================================ */ 
