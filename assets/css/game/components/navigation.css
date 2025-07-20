@@ -290,7 +290,7 @@
     top: var(--game-header-height);
     right: 0; /* 모바일에서도 사이드바 표시 */
     height: calc(100vh - var(--game-header-height));
-    width: var(--game-right-sidebar-mobile-width) !important;
+    width: var(--sidebar-width-large) !important;
     z-index: 1000;
     transition: right var(--game-transition-normal);
     display: flex !important; /* 강제 표시 */
@@ -326,11 +326,7 @@
 }
 
 @media (max-width: 480px) {
-  .right-sidebar {
-    width: var(--game-right-sidebar-small-width) !important;
-    padding: var(--game-sidebar-padding);
-    gap: var(--game-sidebar-section-gap);
-  }
+  /* 중복 제거: 480px 사이드바 스타일은 이미 392라인에서 정의됨 */
   
   .sidebar-section {
     padding: var(--game-sidebar-padding);
@@ -356,11 +352,7 @@
 
 /* 초소형 모바일 환경 (375px 이하) */
 @media (max-width: 375px) {
-  .right-sidebar {
-    width: var(--game-right-sidebar-mini-width) !important;
-    padding: calc(var(--game-sidebar-padding) * 0.8);
-    gap: calc(var(--game-sidebar-section-gap) * 0.8);
-  }
+  /* 중복 제거: 375px 사이드바 스타일은 이미 454라인에서 정의됨 */
   
   .sidebar-section {
     padding: calc(var(--game-sidebar-padding) * 0.8);
@@ -636,24 +628,7 @@
  }
 }
 
-/* 스크롤바 스타일링 - 모든 브라우저 지원 */
-.right-sidebar::-webkit-scrollbar {
- width: 4px;
-}
-
-.right-sidebar::-webkit-scrollbar-track {
- background: rgba(255, 255, 255, 0.1);
- border-radius: 2px;
-}
-
-.right-sidebar::-webkit-scrollbar-thumb {
- background: rgba(255, 255, 255, 0.3);
- border-radius: 2px;
-}
-
-.right-sidebar::-webkit-scrollbar-thumb:hover {
- background: rgba(255, 255, 255, 0.5);
-}
+/* 중복 제거: 스크롤바 스타일은 이미 60라인에서 정의됨 */
 
 /* 접근성 개선 - 포커스 인디케이터 */
 .sidebar-section:focus-within {

@@ -41,8 +41,20 @@
   /* 사이드바 공통 변수 */
   --sidebar-section-gap: 4px;
   --sidebar-item-spacing: 2px;
-  --game-main-content-with-sidebar: calc(100% - var(--sidebar-width-desktop));
   
+  /* 브레이크포인트별 추가 사이드바 크기 */
+  --sidebar-section-gap-small: 3px;
+  --sidebar-section-gap-medium: 4px;
+  --sidebar-section-gap-large: 5px;
+  --sidebar-section-gap-desktop: 6px;
+  
+  /* 브레이크포인트별 사이드바 아이템 간격 */
+  --sidebar-item-spacing-small: 1px;
+  --sidebar-item-spacing-medium: 2px;
+  --sidebar-item-spacing-large: 2px;
+  --sidebar-item-spacing-desktop: 3px;
+  
+  --game-main-content-with-sidebar: calc(100% - var(--sidebar-width-desktop));
   /* ===== 헬스바 시스템 (브레이크포인트별) ===== */
   /* 소형 모바일 */
   --health-bar-width-small: 8px;
@@ -200,7 +212,13 @@
   --game-shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.3);
   --game-shadow-large: 0 8px 25px rgba(0, 0, 0, 0.15);
   --game-shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.3);
-}
+  
+  /* ===== 성능 최적화 ===== */
+  --gpu-acceleration: translate3d(0, 0, 0);
+  --will-change-transform: transform;
+  --will-change-opacity: opacity;
+  --will-change-auto: auto;
+  }
 
 /* 이 파일은 게임의 모든 CSS 변수를 체계적으로 정의합니다 */
 /* 브레이크포인트별 일관된 변수 시스템으로 모바일 최적화를 지원합니다 */
