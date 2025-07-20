@@ -631,16 +631,48 @@
 }
 
 /* 중복 제거: 스크롤바 스타일은 이미 60라인에서 정의됨 */
-
-/* 접근성 개선 - 포커스 인디케이터 */
-.sidebar-section:focus-within {
- outline: 2px solid rgba(255, 255, 255, 0.5);
- outline-offset: 2px;
+/* 접근성 강화 - 스크린 리더 전용 클래스 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
+/* 접근성 개선 - 포커스 인디케이터 */
+.right-sidebar:focus {
+  outline: 3px solid #4A90E2;
+  outline-offset: 2px;
+}
+
+.sidebar-section:focus-within {
+  outline: 2px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 2px;
+  border-radius: var(--game-border-radius-small);
+}
+
+.sidebar-btn:focus,
 .control-btn:focus {
- outline: 2px solid rgba(255, 255, 255, 0.7);
- outline-offset: 2px;
+  outline: 3px solid #4A90E2;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
+/* 키보드 네비게이션 지원 */
+.sidebar-btn[tabindex="0"]:focus,
+.right-sidebar[tabindex="0"]:focus {
+  outline: 3px solid #4A90E2;
+  outline-offset: 2px;
+}
+
+/* 스태터스 안내 (스크린 리더용) */
+[role="status"][aria-live="polite"] {
+  /* 내용 변경 시 자동 안내 */
 }
 
 /* 애니메이션 최적화 */
@@ -652,17 +684,39 @@
  }
 }
 
-/* 고대비 모드 지원 */
+/* 고대비 모드 지원 강화 */
 @media (prefers-contrast: high) {
- .right-sidebar {
-   background: Canvas;
-   color: CanvasText;
-   border-left: 2px solid currentColor;
- }
- 
- .sidebar-section {
-   background: Canvas;
-   border: 1px solid currentColor;
+  .right-sidebar {
+    background: Canvas;
+    color: CanvasText;
+    border-left: 3px solid ButtonText;
+    box-shadow: 0 0 0 1px ButtonText;
+  }
+  
+  .sidebar-section {
+    border: 2px solid ButtonText;
+    background: Field;
+    color: FieldText;
+  }
+  
+  .sidebar-btn {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 2px solid ButtonText;
+  }
+  
+  .sidebar-btn:focus {
+    outline: 3px solid Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  
+  .sidebar-btn:disabled {
+    background: GrayText;
+    color: Canvas;
+    border-color: GrayText;
+  }
+}
  }
  
  .control-btn {

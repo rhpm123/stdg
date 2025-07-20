@@ -72,26 +72,26 @@
       </div> <!-- main-layout-content 종료 -->
       
       <!-- 오른쪽 사이드바 (데스크톱 전용, 바텀바와 동일한 구조) -->
-      <div class="right-sidebar">
+      <aside class="right-sidebar" role="complementary" aria-label="게임 정보 및 제어 패널" tabindex="0">
         <!-- 사이드바 게임 통계 섹션 -->
-        <div class="sidebar-section sidebar-stats">
-          <h4>게임 정보</h4>
-          <div class="sidebar-stats-grid">
-            <div class="sidebar-stat-item">
-              <span class="sidebar-stat-label">점수</span>
-              <span class="sidebar-stat-value" id="sidebarScore">0</span>
+        <section class="sidebar-section sidebar-stats" role="region" aria-labelledby="sidebar-stats-heading">
+          <h4 id="sidebar-stats-heading">게임 정보</h4>
+          <div class="sidebar-stats-grid" role="group" aria-label="게임 통계 정보">
+            <div class="sidebar-stat-item" role="status" aria-live="polite">
+              <span class="sidebar-stat-label" id="sidebar-score-label">점수</span>
+              <span class="sidebar-stat-value" id="sidebarScore" aria-labelledby="sidebar-score-label">0</span>
             </div>
-            <div class="sidebar-stat-item">
-              <span class="sidebar-stat-label">시간</span>
-              <span class="sidebar-stat-value" id="sidebarTimer">00:00</span>
+            <div class="sidebar-stat-item" role="status" aria-live="polite">
+              <span class="sidebar-stat-label" id="sidebar-time-label">시간</span>
+              <span class="sidebar-stat-value" id="sidebarTimer" aria-labelledby="sidebar-time-label">00:00</span>
             </div>
-            <div class="sidebar-stat-item">
-              <span class="sidebar-stat-label">진행</span>
-              <span class="sidebar-stat-value" id="sidebarFound">0/0</span>
+            <div class="sidebar-stat-item" role="status" aria-live="polite">
+              <span class="sidebar-stat-label" id="sidebar-progress-label">진행</span>
+              <span class="sidebar-stat-value" id="sidebarFound" aria-labelledby="sidebar-progress-label">0/0</span>
+            <div class="sidebar-stat-item" role="status" aria-live="polite">
+              <span class="sidebar-stat-label" id="sidebar-life-label">생명</span>
+              <span class="sidebar-stat-value" id="sidebarLives" aria-labelledby="sidebar-life-label" aria-label="현재 생명 5개" role="img">❤️❤️❤️❤️❤️</span>
             </div>
-            <div class="sidebar-stat-item">
-              <span class="sidebar-stat-label">생명</span>
-              <span class="sidebar-stat-value" id="sidebarLives" aria-label="현재 생명 5개" role="img">❤️❤️❤️❤️❤️</span>
             </div>
           </div>
         </div>
@@ -109,11 +109,13 @@
         </div>
         
         <!-- 사이드바 컨트롤 섹션 -->
-        <div class="sidebar-section sidebar-controls">
-          <h4>게임 제어</h4>
-          <div class="sidebar-controls-grid">
-            <button class="sidebar-btn btn-primary" id="sidebarStartBtn">게임 시작</button>
-            <button class="sidebar-btn hint-btn" id="sidebarHintBtn" disabled>💡 힌트</button>
+        <section class="sidebar-section sidebar-controls" role="region" aria-labelledby="sidebar-controls-heading">
+          <h4 id="sidebar-controls-heading">게임 제어</h4>
+          <div class="sidebar-controls-grid" role="group" aria-label="게임 제어 버튼">
+            <button class="sidebar-btn btn-primary" id="sidebarStartBtn" type="button" aria-describedby="start-btn-desc">게임 시작</button>
+            <button class="sidebar-btn hint-btn" id="sidebarHintBtn" type="button" disabled aria-describedby="hint-btn-desc">💡 힙트</button>
+            <span id="start-btn-desc" class="sr-only">게임을 시작하거나 일시정지합니다</span>
+            <span id="hint-btn-desc" class="sr-only">틀린 부분에 대한 힙트를 보여줍니다</span>
           </div>
         </div>
       </div> <!-- right-sidebar 종료 -->
