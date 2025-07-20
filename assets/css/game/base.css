@@ -36,9 +36,14 @@
      
      /* 성능 최적화 속성 */
      transform: var(--gpu-acceleration); /* GPU 가속 */
-     will-change: auto; /* 동적 최적화 */
+     will-change: var(--will-change-auto); /* 동적 최적화 */
      contain: layout style paint; /* 렌더링 최적화 */
      font-display: swap; /* 폰트 로딩 최적화 */
+     
+     /* 애니메이션 성능 최적화 */
+     -webkit-font-smoothing: antialiased;
+     -moz-osx-font-smoothing: grayscale;
+     text-rendering: optimizeSpeed;
    }
    
    /* 전역 성능 최적화 */

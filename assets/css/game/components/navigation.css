@@ -29,9 +29,11 @@
    overflow-y: auto;
    overflow-x: hidden;
    
-   /* 성능 최적화 */
-   transform: var(--gpu-acceleration);
    will-change: var(--will-change-transform);
+   
+   /* 성능 최적화 */
+   contain: layout style paint;
+   transform: var(--gpu-acceleration);
  }
  
  /* 브레이크포인트별 사이드바 크기 (중복 제거) */
@@ -114,7 +116,7 @@
    -webkit-backdrop-filter: blur(5px);
    border-radius: var(--game-border-radius-small);
    padding: var(--sidebar-item-spacing);
-   transition: all var(--animation-duration-fast);
+   transition: transform var(--animation-duration-fast), opacity var(--animation-duration-fast), background-color var(--animation-duration-fast);
    border: 1px solid rgba(255, 255, 255, 0.1);
    text-align: center;
    min-height: var(--touch-target-min-size);
@@ -187,7 +189,7 @@
    color: white;
    font-weight: 500;
    font-size: 0.9rem;
-   transition: all var(--game-transition-fast);
+   transition: transform var(--game-transition-fast), opacity var(--game-transition-fast), background-color var(--game-transition-fast);
    cursor: pointer;
    border: 1px solid rgba(255, 255, 255, 0.1);
    min-height: 40px;
@@ -264,7 +266,7 @@
  .breadcrumb-item {
    color: rgba(255, 255, 255, 0.7);
    text-decoration: none;
-   transition: all var(--game-transition-fast);
+   transition: color var(--game-transition-fast), opacity var(--game-transition-fast);
  }
  
  .breadcrumb-item:hover {
@@ -646,7 +648,7 @@
  .right-sidebar,
  .sidebar-section,
  .control-btn {
-   transition: all var(--animation-duration-fast) var(--animation-easing);
+   transition: transform var(--animation-duration-fast) var(--animation-easing), opacity var(--animation-duration-fast) var(--animation-easing), background-color var(--animation-duration-fast) var(--animation-easing);
  }
 }
 
