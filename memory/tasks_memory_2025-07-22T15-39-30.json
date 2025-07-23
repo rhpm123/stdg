@@ -1,0 +1,50 @@
+{
+  "tasks": [
+    {
+      "id": "10eb43a9-f148-4f08-9b97-17a50101154d",
+      "name": "MCP-Figma 연결 상태 정밀 진단",
+      "description": "현재 mcp-figma 서버의 정확한 상태를 파악하고 연결 실패 원인을 규명한다. UI에서는 도구가 보이지만 실제 호출 시 실패하는 근본 원인을 찾는다.",
+      "notes": "터미널 명령어를 통한 직접적인 서버 통신 테스트가 핵심. 추측이 아닌 실제 데이터로 문제를 규명해야 함.",
+      "status": "已完成",
+      "dependencies": [],
+      "createdAt": "2025-07-22T15:15:37.823Z",
+      "updatedAt": "2025-07-22T15:23:49.847Z",
+      "relatedFiles": [
+        {
+          "path": "C:\\\\Users\\\\Com\\\\.cursor\\\\mcp.json",
+          "type": "TO_MODIFY",
+          "description": "MCP 서버 설정 파일",
+          "lineStart": 163,
+          "lineEnd": 170
+        }
+      ],
+      "implementationGuide": "1. 현재 실행 중인 모든 Node.js/mcp 관련 프로세스 상세 분석\\n2. mcp.json 설정 파일 구문 및 형식 검증\\n3. mcp-figma 서버와 직접 JSON-RPC 통신 테스트\\n4. 환경 변수(FIGMA_ACCESS_TOKEN) 전달 상태 확인\\n5. MCP 프로토콜 버전 호환성 검사\\n6. 다른 정상 작동하는 MCP와 비교 분석",
+      "verificationCriteria": "mcp-figma 서버 상태가 정확히 파악되고, 연결 실패의 구체적인 원인이 명확히 식별되어 문서화됨",
+      "analysisResult": "Figma MCP 연결 문제를 체계적으로 진단하고 해결한 후, 프로젝트의 프론트엔드 코드를 Figma 디자인으로 변환하여 전송하는 완전한 워크플로우를 구현",
+      "summary": "MCP-Figma 연결 실패의 근본 원인을 성공적으로 규명하고 문서화했습니다. 핵심 문제는 MCP SDK 버전 호환성 문제(구버전 @0.4.0 vs 최신 @1.11.0)로 확인되었으며, 정상 작동하는 Supabase MCP와의 비교 분석을 통해 명확히 진단했습니다. 상세한 진단 보고서를 생성하여 향후 해결 방향을 제시했습니다.",
+      "completedAt": "2025-07-22T15:23:49.846Z"
+    },
+    {
+      "id": "fb477392-f11d-4758-8124-7796eda0d766",
+      "name": "Figma API 토큰 유효성 직접 검증",
+      "description": "제공된 Figma Personal Access Token이 유효한지 직접 Figma API를 호출하여 확인한다. MCP 없이 순수 API 호출로 토큰 권한과 접근 범위를 검증한다.",
+      "notes": "MCP 문제와 별개로 토큰 자체의 유효성을 먼저 확인. API 제한이나 권한 문제를 사전에 파악.",
+      "status": "已完成",
+      "dependencies": [],
+      "createdAt": "2025-07-22T15:15:37.823Z",
+      "updatedAt": "2025-07-22T15:26:59.733Z",
+      "relatedFiles": [
+        {
+          "path": "C:\\\\MYCLAUDE_PROJECT\\\\myp",
+          "type": "CREATE",
+          "description": "임시 API 테스트 스크립트 생성 위치"
+        }
+      ],
+      "implementationGuide": "1. curl 또는 PowerShell을 사용해 Figma API 직접 호출\\n2. GET /v1/me 엔드포인트로 사용자 정보 조회\\n3. GET /v1/teams/{team_id}/projects 로 팀 프로젝트 목록 확인\\n4. 토큰 권한 범위(files:read, files:write 등) 확인\\n5. API 응답 데이터 구조 분석 및 기록",
+      "verificationCriteria": "Figma API 토큰이 유효하고 필요한 권한을 가지고 있음을 확인. 사용자 정보와 팀/프로젝트 목록이 정상적으로 조회됨",
+      "analysisResult": "Figma MCP 연결 문제를 체계적으로 진단하고 해결한 후, 프로젝트의 프론트엔드 코드를 Figma 디자인으로 변환하여 전송하는 완전한 워크플로우를 구현",
+      "summary": "Figma API 토큰 유효성을 성공적으로 검증했습니다. 다양한 인증 방식으로 API를 직접 호출한 결과, 제공된 토큰이 무효함을 명확히 확인했습니다. 모든 테스트에서 403 Forbidden 오류가 발생하며 \"Invalid token\" 응답을 받았습니다. 상세한 검증 보고서를 생성하고, 새 토큰 생성을 포함한 해결 방안을 제시했습니다.",
+      "completedAt": "2025-07-22T15:26:59.732Z"
+    }
+  ]
+}

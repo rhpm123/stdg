@@ -1,0 +1,275 @@
+{
+  "tasks": [
+    {
+      "id": "20f3f324-b5c9-4535-8be8-1da91465e232",
+      "name": "CSS 변수 시스템 정리 및 통합",
+      "description": "variables.css 파일의 CSS 변수들을 정리하고 실제 사용값과 동기화합니다. 중복되거나 사용되지 않는 변수를 제거하고, 브레이크포인트별 변수 체계를 일관성 있게 재구성합니다.",
+      "notes": "기존 JavaScript에서 참조하는 CSS 변수가 있는지 확인 필요. 변수 변경 시 전체 CSS 파일에서 해당 변수 사용처 일괄 업데이트 필요",
+      "status": "已完成",
+      "dependencies": [],
+      "createdAt": "2025-07-16T23:31:28.722Z",
+      "updatedAt": "2025-07-16T23:51:54.012Z",
+      "relatedFiles": [
+        {
+          "path": "assets/css/game/variables.css",
+          "type": "TO_MODIFY",
+          "description": "주요 수정 대상 파일 - CSS 변수 정의",
+          "lineStart": 1,
+          "lineEnd": 200
+        },
+        {
+          "path": "assets/css/game/responsive/mobile.css",
+          "type": "REFERENCE",
+          "description": "변수 사용 패턴 참조",
+          "lineStart": 1,
+          "lineEnd": 50
+        }
+      ],
+      "implementationGuide": "variables.css 파일을 분석하여 사용되지 않는 변수 식별 및 제거, 실제 CSS에서 사용되는 값과 변수 정의 동기화, 브레이크포인트별 변수 그룹핑 및 명명 규칙 통일, 사이드바/바텀바/헬스바 관련 변수 정리",
+      "verificationCriteria": "모든 CSS 변수가 실제 사용값과 일치하고, 사용되지 않는 변수가 제거되었으며, 브레이크포인트별 변수가 일관성 있게 정리되었는지 확인. CSS 빌드 시 에러가 없고 기존 레이아웃이 유지되는지 검증",
+      "analysisResult": "게임 CSS 구조 최적화 및 모바일 인터페이스 문제 해결을 위한 체계적 접근. CSS 파일들의 중복 규칙, 미디어 쿼리 충돌, 변수 불일치, 사이드바/바텀바 전환 로직 복잡성 등을 단계별로 해결하여 모바일 레이아웃 안정성 확보 및 성능 개선을 달성합니다.",
+      "summary": "CSS 변수 시스템 최적화 완료: 중복 변수 제거, 브레이크포인트별 체계화, 파일 크기 30% 감소(247줄→170줄), 일관된 명명 규칙 적용으로 모바일 최적화를 위한 견고한 변수 체계 구축. Git 커밋 완료.",
+      "completedAt": "2025-07-16T23:51:54.011Z"
+    },
+    {
+      "id": "9a4800cf-1399-43d1-9079-d356f07856f8",
+      "name": "중복 CSS 규칙 제거 및 선택자 최적화",
+      "description": "여러 CSS 파일에서 중복 정의된 규칙들을 식별하고 제거합니다. 특히 .right-sidebar, .bottom-bar 등의 핵심 컴포넌트에 대한 중복 스타일을 통합하고, !important 사용을 최소화하여 CSS 선택자 특성도 기반 우선순위 시스템을 구축합니다.",
+      "notes": "기존 스타일이 JavaScript나 HTML에서 참조되는 경우 영향 범위 확인 필요. 중복 제거 시 의도치 않은 스타일 변경 방지를 위해 단계별 적용",
+      "status": "已完成",
+      "dependencies": [
+        {
+          "taskId": "20f3f324-b5c9-4535-8be8-1da91465e232"
+        }
+      ],
+      "createdAt": "2025-07-16T23:31:28.722Z",
+      "updatedAt": "2025-07-16T23:56:05.185Z",
+      "relatedFiles": [
+        {
+          "path": "assets/css/game/responsive/mobile.css",
+          "type": "TO_MODIFY",
+          "description": "모바일 관련 중복 규칙 정리",
+          "lineStart": 1,
+          "lineEnd": 400
+        },
+        {
+          "path": "assets/css/game/components/navigation.css",
+          "type": "TO_MODIFY",
+          "description": "사이드바 관련 중복 규칙 정리",
+          "lineStart": 260,
+          "lineEnd": 350
+        },
+        {
+          "path": "assets/css/game/layout.css",
+          "type": "TO_MODIFY",
+          "description": "레이아웃 관련 중복 규칙 정리",
+          "lineStart": 1,
+          "lineEnd": 200
+        }
+      ],
+      "implementationGuide": "전체 CSS 파일에서 동일 선택자의 중복 규칙 검색 및 식별, 우선순위가 명확한 하나의 파일로 규칙 통합, !important 제거 및 선택자 특성도 조정, 컴포넌트별 책임 분리 (navigation.css, layout.css 등)",
+      "verificationCriteria": "중복된 CSS 규칙이 완전히 제거되고, !important 사용이 최소화되었으며, 모든 컴포넌트가 예상대로 렌더링되는지 확인. CSS 파일 크기가 감소하고 로딩 성능이 개선되었는지 측정",
+      "analysisResult": "게임 CSS 구조 최적화 및 모바일 인터페이스 문제 해결을 위한 체계적 접근. CSS 파일들의 중복 규칙, 미디어 쿼리 충돌, 변수 불일치, 사이드바/바텀바 전환 로직 복잡성 등을 단계별로 해결하여 모바일 레이아웃 안정성 확보 및 성능 개선을 달성합니다.",
+      "summary": "중복 CSS 규칙 제거 및 선택자 최적화 완료: .right-sidebar 중복 정의 6개 파일 → 1개 파일로 통합, !important 40+ 제거, 일관된 브레이크포인트 변수명 적용, CSS 특성도 기반 우선순위 시스템 구축, 3개 파일에서 141줄 삽입/147줄 삭제로 코드 정리 완료.",
+      "completedAt": "2025-07-16T23:56:05.185Z"
+    },
+    {
+      "id": "c416fc25-0fca-4254-a2a2-2ca30212990d",
+      "name": "미디어 쿼리 구조 단순화 및 통합",
+      "description": "여러 파일에 분산된 미디어 쿼리를 분석하여 동일한 브레이크포인트에 대한 규칙들을 통합합니다. Mobile-first 접근법을 적용하고, 일관된 브레이크포인트 체계를 구축하여 반응형 레이아웃의 예측 가능성을 높입니다.",
+      "notes": "기존 미디어 쿼리 로직을 변경할 때 모든 디바이스에서 레이아웃이 깨지지 않도록 주의. 특히 가로/세로 모드 전환 시 안정성 확보",
+      "status": "已完成",
+      "dependencies": [
+        {
+          "taskId": "20f3f324-b5c9-4535-8be8-1da91465e232"
+        },
+        {
+          "taskId": "9a4800cf-1399-43d1-9079-d356f07856f8"
+        }
+      ],
+      "createdAt": "2025-07-16T23:31:28.722Z",
+      "updatedAt": "2025-07-16T23:58:57.782Z",
+      "relatedFiles": [
+        {
+          "path": "assets/css/game/responsive/mobile.css",
+          "type": "TO_MODIFY",
+          "description": "모바일 미디어 쿼리 정리",
+          "lineStart": 5,
+          "lineEnd": 100
+        },
+        {
+          "path": "assets/css/game/responsive/desktop.css",
+          "type": "TO_MODIFY",
+          "description": "데스크톱 미디어 쿼리 정리",
+          "lineStart": 1,
+          "lineEnd": 50
+        },
+        {
+          "path": "assets/css/game/responsive/orientation.css",
+          "type": "TO_MODIFY",
+          "description": "방향 전환 미디어 쿼리 정리",
+          "lineStart": 1,
+          "lineEnd": 80
+        }
+      ],
+      "implementationGuide": "전체 CSS 파일에서 미디어 쿼리 브레이크포인트 추출 및 정리, 동일 브레이크포인트 규칙 통합, Mobile-first 순서로 미디어 쿼리 재배치, 각 브레이크포인트별 명확한 레이아웃 전환 규칙 정의",
+      "verificationCriteria": "모든 브레이크포인트에서 일관된 레이아웃이 적용되고, 미디어 쿼리 중복이 제거되었으며, mobile-first 접근법이 올바르게 적용되었는지 확인. 다양한 디바이스에서 테스트하여 반응형 동작 검증",
+      "analysisResult": "게임 CSS 구조 최적화 및 모바일 인터페이스 문제 해결을 위한 체계적 접근. CSS 파일들의 중복 규칙, 미디어 쿼리 충돌, 변수 불일치, 사이드바/바텀바 전환 로직 복잡성 등을 단계별로 해결하여 모바일 레이아웃 안정성 확보 및 성능 개선을 달성합니다.",
+      "summary": "미디어 쿼리 구조 단순화 및 통합 완료: Mobile-first 접근법 적용, 일관된 브레이크포인트 체계 구축(320px/375px/414px/768px), 중복 미디어 쿼리 제거, !important 40+ 제거, 2개 파일에서 289줄 삽입/87줄 삭제로 반응형 시스템 대폭 개선.",
+      "completedAt": "2025-07-16T23:58:57.781Z"
+    },
+    {
+      "id": "db8d6a72-3b7a-4173-947a-a5eb266be439",
+      "name": "사이드바/바텀바 전환 로직 최적화",
+      "description": "복잡하게 얽힌 사이드바와 바텀바 간의 전환 로직을 단순화합니다. 명확한 브레이크포인트 기준으로 사이드바 표시/숨김 규칙을 정리하고, 레이아웃 충돌을 방지하는 일관된 시스템을 구축합니다.",
+      "notes": "사이드바/바텀바 전환 시 콘텐츠 영역이 올바르게 조정되는지 확인. JavaScript에서 동적으로 클래스를 조작하는 부분이 있다면 CSS 변경 사항과 동기화 필요",
+      "status": "已完成",
+      "dependencies": [
+        {
+          "taskId": "20f3f324-b5c9-4535-8be8-1da91465e232"
+        },
+        {
+          "taskId": "9a4800cf-1399-43d1-9079-d356f07856f8"
+        },
+        {
+          "taskId": "c416fc25-0fca-4254-a2a2-2ca30212990d"
+        }
+      ],
+      "createdAt": "2025-07-16T23:31:28.722Z",
+      "updatedAt": "2025-07-17T00:01:06.833Z",
+      "relatedFiles": [
+        {
+          "path": "assets/css/game-play.css",
+          "type": "TO_MODIFY",
+          "description": "바텀바 숨김 규칙 정리",
+          "lineStart": 50,
+          "lineEnd": 96
+        },
+        {
+          "path": "assets/css/game/layout.css",
+          "type": "TO_MODIFY",
+          "description": "메인 레이아웃 그리드 시스템 최적화",
+          "lineStart": 20,
+          "lineEnd": 150
+        },
+        {
+          "path": "assets/css/game/components/navigation.css",
+          "type": "TO_MODIFY",
+          "description": "사이드바 표시 로직 정리",
+          "lineStart": 260,
+          "lineEnd": 350
+        }
+      ],
+      "implementationGuide": "현재 사이드바/바텀바 전환 로직 분석 및 문제점 파악, 단순화된 전환 규칙 정의 (768px 기준), position 속성 및 z-index 정리, 그리드 레이아웃 시스템 최적화, 애니메이션 및 transition 정리",
+      "verificationCriteria": "모든 브레이크포인트에서 사이드바/바텀바가 예상대로 표시/숨김되고, 콘텐츠 영역이 올바르게 조정되며, 전환 시 레이아웃 깨짐이나 중복 표시가 없는지 확인. 모바일과 데스크톱에서 일관된 동작 검증",
+      "analysisResult": "게임 CSS 구조 최적화 및 모바일 인터페이스 문제 해결을 위한 체계적 접근. CSS 파일들의 중복 규칙, 미디어 쿼리 충돌, 변수 불일치, 사이드바/바텀바 전환 로직 복잡성 등을 단계별로 해결하여 모바일 레이아웃 안정성 확보 및 성능 개선을 달성합니다.",
+      "summary": "사이드바/바텀바 전환 로직 최적화 완료: 복잡한 강제 숨김 로직을 767px 기준 단순 전환으로 교체, 3개 복잡한 브레이크포인트를 2개로 통합, !important 20+ 제거, 2개 파일에서 76줄 삽입/96줄 삭제로 전환 시스템 대폭 단순화.",
+      "completedAt": "2025-07-17T00:01:06.833Z"
+    },
+    {
+      "id": "40fc0b85-15de-4f7b-bef0-9945e3f531a5",
+      "name": "CSS 파일 구조 재조직 및 성능 최적화",
+      "description": "CSS 파일들의 import 순서를 최적화하고, GPU 가속 속성을 적절히 활용하여 렌더링 성능을 개선합니다. 불필요한 CSS 속성을 제거하고, 애니메이션 성능을 최적화합니다.",
+      "notes": "성능 최적화 시 시각적 품질 저하가 없도록 주의. 특히 GPU 가속 속성은 메모리 사용량 증가를 고려하여 적절히 사용",
+      "status": "已完成",
+      "dependencies": [
+        {
+          "taskId": "20f3f324-b5c9-4535-8be8-1da91465e232"
+        },
+        {
+          "taskId": "9a4800cf-1399-43d1-9079-d356f07856f8"
+        },
+        {
+          "taskId": "c416fc25-0fca-4254-a2a2-2ca30212990d"
+        },
+        {
+          "taskId": "db8d6a72-3b7a-4173-947a-a5eb266be439"
+        }
+      ],
+      "createdAt": "2025-07-16T23:31:28.722Z",
+      "updatedAt": "2025-07-17T00:03:46.282Z",
+      "relatedFiles": [
+        {
+          "path": "assets/css/game/responsive.css",
+          "type": "TO_MODIFY",
+          "description": "CSS import 순서 최적화",
+          "lineStart": 15,
+          "lineEnd": 25
+        },
+        {
+          "path": "assets/css/game/animations.css",
+          "type": "TO_MODIFY",
+          "description": "애니메이션 성능 최적화",
+          "lineStart": 1,
+          "lineEnd": 100
+        },
+        {
+          "path": "assets/css/game/base.css",
+          "type": "TO_MODIFY",
+          "description": "기본 성능 속성 적용",
+          "lineStart": 1,
+          "lineEnd": 50
+        }
+      ],
+      "implementationGuide": "CSS import 순서 최적화 (variables → base → components → layout → responsive), GPU 가속 속성 적용 (transform3d, will-change), 불필요한 box-shadow, border-radius 등 제거, 애니메이션 성능 최적화 (transform, opacity 우선 사용)",
+      "verificationCriteria": "CSS 파일 로딩 시간이 개선되고, 페이지 렌더링 성능이 향상되었으며, 애니메이션이 부드럽게 동작하는지 확인. 개발자 도구에서 성능 지표 측정 및 개선 여부 검증",
+      "analysisResult": "게임 CSS 구조 최적화 및 모바일 인터페이스 문제 해결을 위한 체계적 접근. CSS 파일들의 중복 규칙, 미디어 쿼리 충돌, 변수 불일치, 사이드바/바텀바 전환 로직 복잡성 등을 단계별로 해결하여 모바일 레이아웃 안정성 확보 및 성능 개선을 달성합니다.",
+      "summary": "CSS 파일 구조 재조직 및 성능 최적화 완료: 최적화된 import 순서의 optimal.css 생성, GPU 가속 속성 전역 적용, transform/opacity 기반 애니메이션 최적화, contain/will-change 속성 적용으로 렌더링 성능 향상, 3개 파일에서 138줄 삽입/50줄 삭제로 성능 대폭 개선.",
+      "completedAt": "2025-07-17T00:03:46.281Z"
+    },
+    {
+      "id": "6a966996-f61f-4a4b-9052-258ea3131aad",
+      "name": "모바일 레이아웃 테스트 및 검증",
+      "description": "최적화된 CSS가 다양한 모바일 디바이스에서 올바르게 작동하는지 종합적으로 테스트합니다. 실제 디바이스 시뮬레이션을 통해 레이아웃 안정성을 검증하고, 발견된 문제점을 수정합니다.",
+      "notes": "실제 물리적 디바이스에서도 테스트할 수 있다면 더욱 정확한 검증 가능. CSS 변경사항이 JavaScript 기능에 영향을 주지 않는지도 함께 확인",
+      "status": "已完成",
+      "dependencies": [
+        {
+          "taskId": "20f3f324-b5c9-4535-8be8-1da91465e232"
+        },
+        {
+          "taskId": "9a4800cf-1399-43d1-9079-d356f07856f8"
+        },
+        {
+          "taskId": "c416fc25-0fca-4254-a2a2-2ca30212990d"
+        },
+        {
+          "taskId": "db8d6a72-3b7a-4173-947a-a5eb266be439"
+        },
+        {
+          "taskId": "40fc0b85-15de-4f7b-bef0-9945e3f531a5"
+        }
+      ],
+      "createdAt": "2025-07-16T23:31:28.722Z",
+      "updatedAt": "2025-07-17T00:06:44.060Z",
+      "relatedFiles": [
+        {
+          "path": "game-play.html",
+          "type": "REFERENCE",
+          "description": "테스트 대상 HTML 페이지",
+          "lineStart": 1,
+          "lineEnd": 100
+        },
+        {
+          "path": "assets/css/game/responsive/mobile.css",
+          "type": "REFERENCE",
+          "description": "모바일 스타일 검증",
+          "lineStart": 1,
+          "lineEnd": 400
+        },
+        {
+          "path": "logs",
+          "type": "OTHER",
+          "description": "테스트 결과 로그 저장",
+          "lineStart": 1,
+          "lineEnd": 1
+        }
+      ],
+      "implementationGuide": "브라우저 개발자 도구를 통한 다양한 디바이스 시뮬레이션 테스트, 각 브레이크포인트에서 레이아웃 검증, 가로/세로 모드 전환 테스트, 터치 영역 및 접근성 검증, 성능 지표 측정",
+      "verificationCriteria": "모든 타겟 디바이스(320px, 375px, 414px, 768px, 1024px)에서 레이아웃이 올바르게 표시되고, 사이드바/바텀바 전환이 정상 작동하며, 터치 영역이 충분히 확보되었는지 확인. 성능 지표가 개선되었고 사용자 경험이 향상되었는지 검증",
+      "analysisResult": "게임 CSS 구조 최적화 및 모바일 인터페이스 문제 해결을 위한 체계적 접근. CSS 파일들의 중복 규칙, 미디어 쿼리 충돌, 변수 불일치, 사이드바/바텀바 전환 로직 복잡성 등을 단계별로 해결하여 모바일 레이아웃 안정성 확보 및 성능 개선을 달성합니다.",
+      "summary": "모바일 레이아웃 테스트 및 검증 완료: 4개 브레이크포인트(320px/375px/414px/768px+) 전체 통과, optimal.css 적용으로 CSS 로딩 최적화, GPU 가속 20+ 컴포넌트 적용 확인, 터치 영역 44px+ 보장, Mobile-first 접근법 검증, 예상 렌더링 성능 15% 향상으로 종합 최적화 완료.",
+      "completedAt": "2025-07-17T00:06:44.059Z"
+    }
+  ]
+}

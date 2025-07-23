@@ -1022,10 +1022,18 @@ if (typeof window !== 'undefined') {
   });
 }
 
-// 모듈 로더 시스템에 등록
-if (typeof window !== 'undefined' && window.gameModuleLoader) {
-  window.gameModuleLoader.registerModule('orientationController', OrientationController, []);
-  console.log('🔧 OrientationController가 모듈 로더에 등록되었습니다.');
+// 모듈 로더 시스템에 안전하게 등록
+if (typeof window !== 'undefined' && 
+    window.gameModuleLoader && 
+    typeof window.gameModuleLoader.registerModule === 'function') {
+  try {
+    window.gameModuleLoader.registerModule('orientationController', OrientationController, []);
+    console.log('🔧 OrientationController가 모듈 로더에 등록되었습니다.');
+  } catch (error) {
+    console.warn('⚠️ OrientationController 모듈 등록 실패:', error.message);
+  }
+} else {
+  console.warn('⚠️ gameModuleLoader가 아직 준비되지 않았습니다. OrientationController는 전역으로만 등록됩니다.');
 }
 
 // 즉시 사용 가능하도록 전역 등록

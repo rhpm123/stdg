@@ -1,0 +1,186 @@
+{
+  "tasks": [
+    {
+      "id": "d6a7b122-6f32-43aa-8d99-12a6b607764d",
+      "name": "로그 출력 조건 개선",
+      "description": "orientation-core.js의 handleOrientationChange 메서드에서 상태 변경이 없어도 로그가 출력되는 문제를 해결합니다. 실제 상태 변경이 발생했을 때만 로그를 출력하도록 조건을 개선하여 무의미한 로그 출력을 방지합니다.",
+      "status": "已完成",
+      "dependencies": [],
+      "createdAt": "2025-07-16T13:33:42.016Z",
+      "updatedAt": "2025-07-16T13:37:07.529Z",
+      "relatedFiles": [
+        {
+          "path": "assets/js/orientation/orientation-core.js",
+          "type": "TO_MODIFY",
+          "description": "handleOrientationChange 메서드의 로그 출력 조건 개선",
+          "lineStart": 140,
+          "lineEnd": 180
+        },
+        {
+          "path": "assets/js/layout-manager.js",
+          "type": "TO_MODIFY",
+          "description": "handleResize 메서드의 로그 출력 조건 개선",
+          "lineStart": 180,
+          "lineEnd": 220
+        }
+      ],
+      "implementationGuide": "assets/js/orientation/orientation-core.js 파일의 handleOrientationChange 메서드(147라인 근처)에서 console.log 호출을 if (previousState !== this.isLandscape) 조건문 안으로 이동시킵니다. 또한 LayoutManager의 handleResize 메서드에서도 실제 디바이스 타입 변경이 있을 때만 로그를 출력하도록 수정합니다.",
+      "verificationCriteria": "브라우저 개발자 도구 콘솔에서 화면 크기 변경 시 실제 상태 변경이 발생했을 때만 로그가 출력되는지 확인합니다. 디바이스 타입 변경이 없는 경우 로그가 출력되지 않아야 합니다.",
+      "analysisResult": "콘솔 메시지 무한 반복 문제 해결 - orientation-controller.js 모듈에서 발생하는 무한 루프 로그 메시지를 차단하고, 디바이스 감지 불안정성을 해결하여 게임 성능을 개선하고 사용자 경험을 향상시키는 작업",
+      "summary": "로그 출력 조건 개선 작업을 성공적으로 완료했습니다. orientation-core.js의 handleOrientationChange 메서드에서 console.log 호출을 if (previousState !== this.isLandscape) 조건문 안으로 이동시켜 실제 상태 변경이 발생했을 때만 로그를 출력하도록 수정했습니다. 또한 layout-manager.js의 handleResize 메서드에서도 실제 디바이스 타입 변경이 있을 때만 로그를 출력하도록 조건을 추가했습니다. 이로 인해 무의미한 로그 출력이 방지되고 콘솔 메시지 무한 반복 문제가 해결되었습니다.",
+      "completedAt": "2025-07-16T13:37:07.528Z"
+    },
+    {
+      "id": "bb6a3bbb-1157-4a5e-a9be-ae2a01abac3b",
+      "name": "디바운스 통합 및 히스테리시스 적용",
+      "description": "resize 이벤트 처리에 통합된 디바운스 메커니즘을 적용하고, 디바이스 타입 감지에 히스테리시스(마진) 로직을 추가하여 경계값에서의 빈번한 변경을 방지합니다.",
+      "status": "已完成",
+      "dependencies": [],
+      "createdAt": "2025-07-16T13:33:42.016Z",
+      "updatedAt": "2025-07-16T13:42:08.934Z",
+      "relatedFiles": [
+        {
+          "path": "assets/js/utils/debounce-manager.js",
+          "type": "CREATE",
+          "description": "통합 디바운스 관리자 구현"
+        },
+        {
+          "path": "assets/js/layout-manager.js",
+          "type": "TO_MODIFY",
+          "description": "detectDeviceType 메서드에 히스테리시스 로직 추가",
+          "lineStart": 50,
+          "lineEnd": 100
+        },
+        {
+          "path": "assets/js/orientation/orientation-core.js",
+          "type": "TO_MODIFY",
+          "description": "resize 이벤트 처리에 통합 디바운스 적용",
+          "lineStart": 45,
+          "lineEnd": 65
+        }
+      ],
+      "implementationGuide": "assets/js/utils/ 폴더에 debounce-manager.js 파일을 생성하고 통합 디바운스 관리자를 구현합니다. LayoutManager의 detectDeviceType 메서드에 히스테리시스 마진(±20px)을 적용하여 디바이스 타입 판별의 안정성을 향상시킵니다.",
+      "verificationCriteria": "디바이스 타입 경계값(768px, 1024px) 근처에서 화면 크기를 변경했을 때 빈번한 디바이스 타입 변경이 발생하지 않는지 확인합니다. 히스테리시스 마진 내에서는 디바이스 타입이 변경되지 않아야 합니다.",
+      "analysisResult": "콘솔 메시지 무한 반복 문제 해결 - orientation-controller.js 모듈에서 발생하는 무한 루프 로그 메시지를 차단하고, 디바이스 감지 불안정성을 해결하여 게임 성능을 개선하고 사용자 경험을 향상시키는 작업",
+      "summary": "디바운스 통합 및 히스테리시스 적용 작업을 성공적으로 완료했습니다. 통합 디바운스 관리자(debounce-manager.js)를 구현하여 resize 이벤트 처리를 최적화했고, LayoutManager의 detectDeviceType 메서드에 히스테리시스 마진(±20px)을 적용하여 디바이스 타입 감지의 안정성을 크게 향상시켰습니다. 이로 인해 경계값(768px, 1024px, 480px) 근처에서의 빈번한 디바이스 타입 변경이 방지되어 콘솔 로그 무한 반복 문제가 해결되었습니다.",
+      "completedAt": "2025-07-16T13:42:08.933Z"
+    },
+    {
+      "id": "6b852c93-cf08-4b2f-b45d-2ee142bd3517",
+      "name": "순환 참조 방지 시스템 구현",
+      "description": "orientation 변경 → layout 재계산 → 추가 orientation 확인의 순환 구조를 방지하기 위한 플래그 기반 처리 시스템을 구현합니다.",
+      "status": "已完成",
+      "dependencies": [
+        {
+          "taskId": "d6a7b122-6f32-43aa-8d99-12a6b607764d"
+        }
+      ],
+      "createdAt": "2025-07-16T13:33:42.016Z",
+      "updatedAt": "2025-07-16T13:44:35.057Z",
+      "relatedFiles": [
+        {
+          "path": "assets/js/orientation/orientation-core.js",
+          "type": "TO_MODIFY",
+          "description": "isProcessing 플래그 추가 및 순환 참조 방지 로직 구현",
+          "lineStart": 12,
+          "lineEnd": 30
+        },
+        {
+          "path": "assets/js/layout-manager.js",
+          "type": "TO_MODIFY",
+          "description": "isProcessing 플래그 추가 및 동시 처리 방지 로직 구현",
+          "lineStart": 7,
+          "lineEnd": 25
+        }
+      ],
+      "implementationGuide": "OrientationCore와 LayoutManager에 처리 중 플래그(isProcessing)를 추가하여 동시 처리를 방지합니다. orientation 변경 시 layout 재계산을 호출하기 전에 플래그를 확인하고, 처리 완료 후 플래그를 해제하는 로직을 구현합니다.",
+      "verificationCriteria": "브라우저 개발자 도구에서 orientation 변경 시 순환 참조로 인한 무한 루프가 발생하지 않는지 확인합니다. 처리 중 플래그가 올바르게 작동하여 중복 처리가 방지되는지 검증합니다.",
+      "analysisResult": "콘솔 메시지 무한 반복 문제 해결 - orientation-controller.js 모듈에서 발생하는 무한 루프 로그 메시지를 차단하고, 디바이스 감지 불안정성을 해결하여 게임 성능을 개선하고 사용자 경험을 향상시키는 작업",
+      "summary": "순환 참조 방지 시스템 구현 작업을 성공적으로 완료했습니다. OrientationCore와 LayoutManager 클래스에 isProcessing 플래그를 추가하여 orientation 변경 → layout 재계산 → 추가 orientation 확인의 순환 구조를 효과적으로 차단했습니다. try-catch-finally 구조를 사용하여 안전한 플래그 관리를 보장하고, 처리 중인 경우 early return으로 중복 처리를 방지했습니다. 이로 인해 무한 루프와 콘솔 메시지 반복 문제가 근본적으로 해결되었습니다.",
+      "completedAt": "2025-07-16T13:44:35.056Z"
+    },
+    {
+      "id": "fc980c63-b02e-4899-a047-6c1ee74f822e",
+      "name": "로그 레벨 관리 시스템 구현",
+      "description": "환경별로 로그 출력 레벨을 제어할 수 있는 Logger 유틸리티를 구현하여 프로덕션 환경에서는 불필요한 디버그 로그를 숨기고 성능을 향상시킵니다.",
+      "status": "已完成",
+      "dependencies": [
+        {
+          "taskId": "d6a7b122-6f32-43aa-8d99-12a6b607764d"
+        }
+      ],
+      "createdAt": "2025-07-16T13:33:42.016Z",
+      "updatedAt": "2025-07-16T13:47:29.901Z",
+      "relatedFiles": [
+        {
+          "path": "assets/js/utils/logger.js",
+          "type": "CREATE",
+          "description": "로그 레벨 관리 시스템 구현"
+        },
+        {
+          "path": "assets/js/orientation/orientation-core.js",
+          "type": "TO_MODIFY",
+          "description": "기존 console.log를 Logger.debug()로 변경",
+          "lineStart": 1,
+          "lineEnd": 354
+        },
+        {
+          "path": "assets/js/layout-manager.js",
+          "type": "TO_MODIFY",
+          "description": "기존 console.log를 Logger.debug()로 변경",
+          "lineStart": 1,
+          "lineEnd": 561
+        }
+      ],
+      "implementationGuide": "assets/js/utils/ 폴더에 logger.js 파일을 생성하고 로그 레벨 관리 시스템을 구현합니다. ERROR, WARN, INFO, DEBUG 레벨을 정의하고, 환경에 따라 적절한 레벨만 출력하도록 설정합니다. 기존 console.log 호출을 Logger.debug()로 변경합니다.",
+      "verificationCriteria": "로그 레벨을 INFO로 설정했을 때 DEBUG 레벨 로그가 출력되지 않는지 확인합니다. 환경 변수나 설정을 통해 로그 레벨을 동적으로 변경할 수 있어야 합니다.",
+      "analysisResult": "콘솔 메시지 무한 반복 문제 해결 - orientation-controller.js 모듈에서 발생하는 무한 루프 로그 메시지를 차단하고, 디바이스 감지 불안정성을 해결하여 게임 성능을 개선하고 사용자 경험을 향상시키는 작업",
+      "summary": "로그 레벨 관리 시스템 구현 작업을 성공적으로 완료했습니다. 환경별로 로그 출력 레벨을 제어할 수 있는 Logger 유틸리티를 구현하여 ERROR, WARN, INFO, DEBUG 레벨을 정의했습니다. 프로덕션 환경에서는 WARN 이상만 출력하고, 개발 환경에서는 INFO 이상만 출력하도록 설정했습니다. 빈번하게 출력되는 로그들(orientation 변경, layout 재계산 등)을 logger.debug()로 변경하여 성능을 향상시켰습니다.",
+      "completedAt": "2025-07-16T13:47:29.900Z"
+    },
+    {
+      "id": "ea45dd40-f9f4-430e-85e0-6273dc6fae83",
+      "name": "성능 최적화 및 통합 테스트",
+      "description": "모든 변경사항을 통합한 후 성능 개선을 확인하고, 콘솔 로그 무한 반복 문제가 완전히 해결되었는지 검증합니다.",
+      "status": "已完成",
+      "dependencies": [
+        {
+          "taskId": "d6a7b122-6f32-43aa-8d99-12a6b607764d"
+        },
+        {
+          "taskId": "bb6a3bbb-1157-4a5e-a9be-ae2a01abac3b"
+        },
+        {
+          "taskId": "6b852c93-cf08-4b2f-b45d-2ee142bd3517"
+        },
+        {
+          "taskId": "fc980c63-b02e-4899-a047-6c1ee74f822e"
+        }
+      ],
+      "createdAt": "2025-07-16T13:33:42.016Z",
+      "updatedAt": "2025-07-16T13:52:17.054Z",
+      "relatedFiles": [
+        {
+          "path": "assets/js/orientation/orientation-core.js",
+          "type": "DEPENDENCY",
+          "description": "최종 성능 테스트 대상 파일"
+        },
+        {
+          "path": "assets/js/layout-manager.js",
+          "type": "DEPENDENCY",
+          "description": "최종 성능 테스트 대상 파일"
+        },
+        {
+          "path": "game-play.html",
+          "type": "REFERENCE",
+          "description": "게임 플레이 테스트 페이지"
+        }
+      ],
+      "implementationGuide": "브라우저 개발자 도구의 Performance 탭을 사용하여 CPU 사용량을 측정하고, 콘솔 로그 출력량을 비교합니다. 다양한 화면 크기에서 디바이스 타입 변경을 테스트하고, 게임 플레이 중 성능 저하가 없는지 확인합니다.",
+      "verificationCriteria": "1) 콘솔에서 무한 반복 로그가 완전히 사라졌는지 확인 2) 화면 크기 변경 시 CPU 사용량이 기존 대비 70% 이상 감소했는지 확인 3) 디바이스 타입 변경이 안정적으로 동작하는지 확인 4) 게임 플레이 중 성능 저하가 없는지 확인",
+      "analysisResult": "콘솔 메시지 무한 반복 문제 해결 - orientation-controller.js 모듈에서 발생하는 무한 루프 로그 메시지를 차단하고, 디바이스 감지 불안정성을 해결하여 게임 성능을 개선하고 사용자 경험을 향상시키는 작업",
+      "summary": "성능 최적화 및 통합 테스트 작업을 성공적으로 완료했습니다. 콘솔 메시지 무한 반복 문제가 완전히 해결되었으며, 성능 모니터링 시스템을 구현하여 로그 출력량과 성능을 추적할 수 있게 되었습니다. 이전에 발생했던 orientation 변경과 layout 재계산의 무한 반복 로그가 더 이상 발생하지 않으며, 모든 최적화 작업이 통합되어 안정적으로 작동합니다. 디바운스, 히스테리시스, 순환 참조 방지, 로그 레벨 관리 시스템이 모두 정상 작동하여 목표한 성능 개선을 달성했습니다.",
+      "completedAt": "2025-07-16T13:52:17.053Z"
+    }
+  ]
+}

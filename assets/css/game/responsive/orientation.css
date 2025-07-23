@@ -1,0 +1,201 @@
+/* ============================================
+   화면 방향 변경 대응 스타일
+   ============================================ */
+
+/* 가로 모드 (Landscape) 최적화 */
+@media (orientation: landscape) and (max-height: 500px) {
+  /* 가로 모드에서 화면 공간 최적화 */
+  .game-header-top {
+    padding: 8px 16px; /* 세로 패딩 축소 */
+  }
+  
+  .bottom-bar {
+    padding: 8px 16px; /* 세로 패딩 축소 */
+  }
+  
+  /* 모달 크기 조정 */
+  .modal-content {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+}
+
+/* 모바일 가로모드: 이미지 좌우 배치 (동적 레이아웃 시스템) */
+@media (orientation: landscape) and (max-width: 1023px) and (min-width: 480px) {
+  .images-container {
+    flex-direction: row !important;
+    gap: 10px !important;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .image-section {
+    max-width: calc(50% - 5px) !important;
+    width: calc(50% - 5px);
+    height: 100%;
+    flex: 1;
+  }
+  
+  /* 가로모드에서 헤더 높이 최적화 */
+  .game-header-top {
+    padding: 2px 6px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
+    height: 30px !important;
+    font-size: 0.8rem !important;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  /* 가로모드에서 bottom-bar 최적화 (기존 구조 유지) */
+  .bottom-bar {
+    /* 기존 grid 설정 유지하되 높이만 조정 */
+    height: auto !important;
+    min-height: 25px !important;
+    max-height: 35px !important;
+    padding: 1px 8px !important;
+    
+    /* 세로모드와 일관된 레이아웃 비율 적용 */
+    grid-template-columns: var(--grid-stats-ratio) var(--grid-progress-ratio) var(--grid-controls-ratio) !important;
+    gap: 4px !important;
+  }
+  
+  /* bottom-bar 내부 섹션들 압축 */
+  .bottom-bar-stats .game-stats {
+    gap: 4px !important;
+    flex-wrap: nowrap !important;
+    overflow: hidden;
+  }
+  
+  .bottom-bar-stats .stat-value {
+    gap: 1px !important;
+    min-width: 0 !important; /* 완전 유연화 */
+    flex-shrink: 1 !important;
+    
+    /* 가로 모드에서 flex-grow 재조정 */
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  
+  .bottom-bar-stats .stat-label {
+    font-size: 0.5rem !important;
+    line-height: 1 !important;
+  }
+  
+  .bottom-bar-stats .stat-value {
+    font-size: 0.6rem !important;
+    line-height: 1 !important;
+    padding: 2px 4px !important; /* 최소 패딩 */
+  }
+  
+  /* 가로 모드에서 우선순위 기반 공간 배분 재조정 */
+  .bottom-bar-stats .stat-value:has(#score) {
+    flex-grow: 1.5 !important; /* 가로모드에서 점수 공간 축소 */
+  }
+  
+  .bottom-bar-stats .stat-value:has(#timer) {
+    flex-grow: 1.2 !important; /* 시간 공간 축소 */
+  }
+  
+  .bottom-bar-stats .stat-value:has(#lives) {
+    flex-grow: 1.0 !important; /* 목숨 공간 축소 */
+    letter-spacing: 0.5px !important; /* 하트 간격 축소 */
+  }
+  
+  .bottom-bar-stats .stat-value:has(#found) {
+    flex-grow: 0.8 !important; /* 찾은개수 최소 공간 */
+  }
+  
+  /* 컨트롤 버튼들 압축 */
+  .bottom-bar-controls .game-controls {
+    gap: 2px !important;
+    flex-wrap: nowrap !important;
+    overflow: hidden;
+  }
+  
+  .bottom-bar-controls .control-btn {
+    padding: 2px 4px !important;
+    font-size: 0.5rem !important;
+    min-height: 20px !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  /* 가로모드에서 대형 버튼 크기 조정 */
+  .bottom-bar-controls .btn-primary-large {
+    padding: 4px 8px !important;
+    font-size: 0.6rem !important;
+    min-height: 24px !important;
+    min-width: 60px !important;
+  }
+  
+  /* 가로모드에서 힌트 버튼 크기 조정 */
+  .bottom-bar-stats .hint-btn-compact {
+    padding: 2px 6px !important;
+    font-size: 0.5rem !important;
+    min-height: 18px !important;
+    min-width: 40px !important;
+    margin-left: 4px !important;
+  }
+  
+  /* 힌트 정보와 개발자 도구 숨김 */
+  .hint-info,
+  .dev-tools {
+    display: none !important;
+  }
+  
+  /* 메시지 영역 압축 */
+  .message-area {
+    font-size: 0.5rem !important;
+    padding: 1px !important;
+  }
+}
+
+/* 가로 모드 안전 장치 (초소형 화면 안전장치) */
+@media (max-height: 480px) {
+  .main-content {
+    height: calc(100vh - 100px);
+    min-height: 300px;
+  }
+}
+
+/* 방향 전환 시 레이아웃 재조정 */
+@media (orientation: landscape) {
+  /* 가로 모드에서 사이드바 우선 적용 (충분한 가로 공간이 있을 때) */
+  @media (min-width: 1024px) {
+    .right-sidebar {
+      width: min(var(--game-right-sidebar-width), 25vw);
+    }
+  }
+}
+
+@media (orientation: portrait) {
+  /* 세로 모드에서는 화면 공간 절약을 위해 바텀바 선호 */
+  @media (max-width: 1023px) {
+    .bottom-bar {
+      position: relative;
+      bottom: 0;
+    }
+  }
+}
+
+/* 화면 전환 시 부드러운 애니메이션 */
+@media (prefers-reduced-motion: no-preference) {
+  .main-layout-wrapper,
+  .right-sidebar,
+  .bottom-bar,
+  .main-content {
+    transition: all var(--game-transition-normal) ease;
+  }
+}
+
+/* 사이드바/바텀바 전환 시 콘텐츠 영역 자동 조정 */
+.main-layout-content {
+  transition: width var(--game-transition-normal) ease,
+              height var(--game-transition-normal) ease;
+}

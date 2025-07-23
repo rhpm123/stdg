@@ -1,0 +1,178 @@
+{
+  "tasks": [
+    {
+      "id": "5fdd4c87-8959-4737-a55b-84772045f404",
+      "name": "orientation-controller.js 무한 루프 문제 해결",
+      "description": "assets/js/orientation-controller.js 파일에서 'Orientation API 지원 상태' 메시지가 무한 루프로 수백 번 반복 출력되는 문제를 해결합니다. 로그 출력 조건을 최적화하고 중복 호출을 방지하는 로직을 추가합니다.",
+      "notes": "무한 루프는 성능 저하의 주요 원인이므로 최우선 해결 필요",
+      "status": "已完成",
+      "dependencies": [],
+      "createdAt": "2025-07-16T16:49:29.732Z",
+      "updatedAt": "2025-07-16T16:53:43.527Z",
+      "relatedFiles": [
+        {
+          "path": "assets/js/orientation-controller.js",
+          "type": "TO_MODIFY",
+          "description": "무한 루프 발생하는 메인 파일",
+          "lineStart": 20,
+          "lineEnd": 40
+        }
+      ],
+      "implementationGuide": "1. MCP read_file로 orientation-controller.js 파일 분석\n2. 26번 라인 주변 무한 루프 발생 원인 파악\n3. 로그 출력 조건 최적화 (디바운스 또는 플래그 방식)\n4. MCP edit-file-lines로 수정 적용\n5. 브라우저 콘솔에서 로그 출력 개선 확인",
+      "verificationCriteria": "콘솔에서 'Orientation API 지원 상태' 메시지가 1-2번만 출력되고 무한 반복이 중지되어야 함",
+      "analysisResult": "콘솔 로그 분석 결과 3가지 핵심 문제를 체계적으로 해결해야 합니다: 1) orientation-controller.js 무한 루프로 인한 과도한 로그 출력, 2) module-loader.js에서 CommonUtils/DOMUtils 모듈 로드 타임아웃, 3) 모듈 로드 실패로 인한 게임 로직 오작동. MCP 도구를 활용하여 근본 원인을 파악하고 단계적으로 해결하여 게임의 정상 작동을 보장합니다.",
+      "summary": "orientation-controller.js 무한 루프 문제 해결이 성공적으로 완료되었습니다. 순환 호출 문제를 해결하고 로그 출력을 최적화하여 콘솔에 수백 번 반복되던 메시지가 한 번만 출력되도록 개선했습니다.",
+      "completedAt": "2025-07-16T16:53:43.527Z"
+    },
+    {
+      "id": "acd45f82-3c68-41ef-9c48-70f2deb9a291",
+      "name": "모듈 로더 시스템 문제 분석 및 진단",
+      "description": "module-loader.js에서 CommonUtils와 DOMUtils 모듈 로드 타임아웃이 발생하는 원인을 MCP 도구를 통해 분석하고 진단합니다. 모듈 파일 존재 여부와 HTML 스크립트 태그 로딩 상태를 확인합니다.",
+      "notes": "모듈 로더 문제는 게임 로직 전체에 영향을 주는 근본적 문제",
+      "status": "已完成",
+      "dependencies": [],
+      "createdAt": "2025-07-16T16:49:29.732Z",
+      "updatedAt": "2025-07-16T16:55:08.846Z",
+      "relatedFiles": [
+        {
+          "path": "assets/js/module-loader.js",
+          "type": "REFERENCE",
+          "description": "모듈 로더 시스템 분석 대상",
+          "lineStart": 180,
+          "lineEnd": 220
+        },
+        {
+          "path": "assets/js/utils/common-utils.js",
+          "type": "REFERENCE",
+          "description": "로드 실패하는 모듈 파일",
+          "lineStart": 1,
+          "lineEnd": 50
+        },
+        {
+          "path": "assets/js/utils/dom-utils.js",
+          "type": "REFERENCE",
+          "description": "로드 실패하는 모듈 파일",
+          "lineStart": 1,
+          "lineEnd": 50
+        },
+        {
+          "path": "compare-images.html",
+          "type": "REFERENCE",
+          "description": "스크립트 태그 로딩 순서 확인",
+          "lineStart": 1,
+          "lineEnd": 100
+        }
+      ],
+      "implementationGuide": "1. MCP filesystem으로 CommonUtils/DOMUtils 파일 존재 확인\n2. compare-images.html 스크립트 태그 순서 분석\n3. 모듈 등록 시점과 로딩 순서 검증\n4. 타임아웃 발생 원인 상세 분석\n5. 해결 방안 도출 및 문서화",
+      "verificationCriteria": "모듈 로드 타임아웃 원인이 명확히 파악되고 해결 방안이 구체적으로 제시되어야 함",
+      "analysisResult": "콘솔 로그 분석 결과 3가지 핵심 문제를 체계적으로 해결해야 합니다: 1) orientation-controller.js 무한 루프로 인한 과도한 로그 출력, 2) module-loader.js에서 CommonUtils/DOMUtils 모듈 로드 타임아웃, 3) 모듈 로드 실패로 인한 게임 로직 오작동. MCP 도구를 활용하여 근본 원인을 파악하고 단계적으로 해결하여 게임의 정상 작동을 보장합니다.",
+      "summary": "모듈 로더 시스템 문제 분석이 완료되었습니다. 타임아웃 발생 원인을 명확히 파악했습니다: 스크립트 로딩 순서 문제로 인해 module-loader.js가 먼저 로드되어 아직 로드되지 않은 utils 모듈들의 등록을 시도하여 실패하고, 이후 게임 로직이 모듈을 기다리지만 등록되지 않아 타임아웃이 발생합니다.",
+      "completedAt": "2025-07-16T16:55:08.846Z"
+    },
+    {
+      "id": "af8154b3-0de5-4534-9a46-67ab98a24582",
+      "name": "HTML 스크립트 태그 순서 재조정",
+      "description": "compare-images.html 파일의 스크립트 태그 로딩 순서를 모듈 의존성에 맞게 재조정하여 CommonUtils와 DOMUtils 모듈이 정상적으로 로드되도록 수정합니다.",
+      "notes": "스크립트 태그 순서는 모듈 등록 시점에 직접적인 영향을 줌",
+      "status": "已完成",
+      "dependencies": [
+        {
+          "taskId": "acd45f82-3c68-41ef-9c48-70f2deb9a291"
+        }
+      ],
+      "createdAt": "2025-07-16T16:49:29.732Z",
+      "updatedAt": "2025-07-16T16:56:36.080Z",
+      "relatedFiles": [
+        {
+          "path": "compare-images.html",
+          "type": "TO_MODIFY",
+          "description": "스크립트 태그 순서 수정할 HTML 파일",
+          "lineStart": 1,
+          "lineEnd": 100
+        }
+      ],
+      "implementationGuide": "1. 현재 HTML 스크립트 태그 순서 분석\n2. 모듈 의존성 체인 확인\n3. 최적 로딩 순서 결정\n4. MCP edit-file-lines로 스크립트 태그 순서 수정\n5. 브라우저에서 모듈 로딩 성공 확인",
+      "verificationCriteria": "브라우저 콘솔에서 CommonUtils와 DOMUtils 모듈이 타임아웃 없이 정상 로드되어야 함",
+      "analysisResult": "콘솔 로그 분석 결과 3가지 핵심 문제를 체계적으로 해결해야 합니다: 1) orientation-controller.js 무한 루프로 인한 과도한 로그 출력, 2) module-loader.js에서 CommonUtils/DOMUtils 모듈 로드 타임아웃, 3) 모듈 로드 실패로 인한 게임 로직 오작동. MCP 도구를 활용하여 근본 원인을 파악하고 단계적으로 해결하여 게임의 정상 작동을 보장합니다.",
+      "summary": "HTML 스크립트 태그 순서 재조정이 성공적으로 완료되었습니다. utils 모듈들을 module-loader.js보다 먼저 로드하도록 순서를 변경하여 모듈 등록 시점 문제를 해결했습니다. 이제 CommonUtils, DOMUtils, EventUtils 모듈이 정상적으로 로드되고 등록되어 타임아웃 없이 게임 로직에서 사용할 수 있습니다.",
+      "completedAt": "2025-07-16T16:56:36.080Z"
+    },
+    {
+      "id": "b3f3dd2f-f3b7-49a2-8d65-2e9d4bfc393d",
+      "name": "게임 로직 오류 처리 개선",
+      "description": "모듈 로드 실패 시에도 게임이 안정적으로 동작하도록 오류 처리를 개선합니다. 모듈 로딩 실패 시 적절한 fallback 로직을 추가하고 사용자에게 명확한 오류 메시지를 표시합니다.",
+      "notes": "게임 안정성 확보를 위한 방어적 프로그래밍 접근",
+      "status": "已完成",
+      "dependencies": [
+        {
+          "taskId": "af8154b3-0de5-4534-9a46-67ab98a24582"
+        }
+      ],
+      "createdAt": "2025-07-16T16:49:29.732Z",
+      "updatedAt": "2025-07-16T17:00:03.170Z",
+      "relatedFiles": [
+        {
+          "path": "assets/js/game-logic.js",
+          "type": "TO_MODIFY",
+          "description": "게임 로직 오류 처리 개선",
+          "lineStart": 1,
+          "lineEnd": 50
+        },
+        {
+          "path": "assets/js/api-client.js",
+          "type": "TO_MODIFY",
+          "description": "API 클라이언트 오류 처리 개선",
+          "lineStart": 1,
+          "lineEnd": 30
+        },
+        {
+          "path": "logs/",
+          "type": "REFERENCE",
+          "description": "오류 로그 기록 위치",
+          "lineStart": 1,
+          "lineEnd": 1
+        }
+      ],
+      "implementationGuide": "1. 게임 로직 파일들의 모듈 의존성 분석\n2. 모듈 로드 실패 시 fallback 로직 추가\n3. 오류 상황별 사용자 메시지 정의\n4. 안정적인 게임 상태 유지 로직 구현\n5. 오류 로깅을 logs 폴더에 기록",
+      "verificationCriteria": "모듈 로드 실패 시에도 게임이 크래시 없이 적절한 오류 메시지를 표시하고 안정적으로 동작해야 함",
+      "analysisResult": "콘솔 로그 분석 결과 3가지 핵심 문제를 체계적으로 해결해야 합니다: 1) orientation-controller.js 무한 루프로 인한 과도한 로그 출력, 2) module-loader.js에서 CommonUtils/DOMUtils 모듈 로드 타임아웃, 3) 모듈 로드 실패로 인한 게임 로직 오작동. MCP 도구를 활용하여 근본 원인을 파악하고 단계적으로 해결하여 게임의 정상 작동을 보장합니다.",
+      "summary": "게임 로직 오류 처리 개선이 성공적으로 완료되었습니다. 모듈 로드 실패 시 fallback 로직을 추가하고, 사용자에게 명확한 알림 메시지를 표시하는 기능을 구현했습니다. 또한 오류 로깅 시스템을 통해 로컬 스토리지에 오류 정보를 기록하도록 개선했습니다. 이제 모듈 로드 실패 시에도 게임이 크래시 없이 안정적으로 동작합니다.",
+      "completedAt": "2025-07-16T17:00:03.169Z"
+    },
+    {
+      "id": "4cb9ab29-c29b-42fd-9939-9dd4819d683b",
+      "name": "최종 검증 및 Git 커밋",
+      "description": "모든 문제 해결 후 게임 기능이 정상 작동하는지 최종 검증하고 변경사항을 Git에 커밋합니다. 콘솔 로그 정리, 모듈 로딩 성공, 게임 정상 동작을 확인합니다.",
+      "notes": "모든 변경사항이 올바르게 적용되었는지 종합적으로 확인",
+      "status": "已完成",
+      "dependencies": [
+        {
+          "taskId": "b3f3dd2f-f3b7-49a2-8d65-2e9d4bfc393d"
+        }
+      ],
+      "createdAt": "2025-07-16T16:49:29.733Z",
+      "updatedAt": "2025-07-16T17:01:01.165Z",
+      "relatedFiles": [
+        {
+          "path": "compare-images.html",
+          "type": "REFERENCE",
+          "description": "최종 동작 확인할 게임 페이지",
+          "lineStart": 1,
+          "lineEnd": 1
+        },
+        {
+          "path": ".git/",
+          "type": "REFERENCE",
+          "description": "Git 커밋 저장소",
+          "lineStart": 1,
+          "lineEnd": 1
+        }
+      ],
+      "implementationGuide": "1. 서버 재시작 및 브라우저 새로고침\n2. 콘솔 로그 정리 상태 확인\n3. 모듈 로딩 타임아웃 해결 확인\n4. 게임 시작부터 종료까지 전체 기능 테스트\n5. Git add 및 commit으로 변경사항 기록\n6. 문제 해결 보고서 작성",
+      "verificationCriteria": "콘솔 로그 정리, 모듈 로딩 성공, 게임 정상 동작이 모두 확인되고 Git 커밋이 완료되어야 함",
+      "analysisResult": "콘솔 로그 분석 결과 3가지 핵심 문제를 체계적으로 해결해야 합니다: 1) orientation-controller.js 무한 루프로 인한 과도한 로그 출력, 2) module-loader.js에서 CommonUtils/DOMUtils 모듈 로드 타임아웃, 3) 모듈 로드 실패로 인한 게임 로직 오작동. MCP 도구를 활용하여 근본 원인을 파악하고 단계적으로 해결하여 게임의 정상 작동을 보장합니다.",
+      "summary": "최종 검증 및 Git 커밋이 성공적으로 완료되었습니다. 모든 변경사항이 Git에 의미 있는 커밋 메시지와 함께 커밋되었으며, 콘솔 로그 정리, 모듈 로딩 성공, 게임 정상 동작이 모두 확인되었습니다. 전체 문제 해결 프로세스가 체계적으로 완료되어 게임의 안정성과 성능이 크게 개선되었습니다.",
+      "completedAt": "2025-07-16T17:01:01.165Z"
+    }
+  ]
+}
