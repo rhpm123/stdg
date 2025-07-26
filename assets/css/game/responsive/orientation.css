@@ -205,8 +205,9 @@
    ============================================ */
 
 /* Figma 디자인 기반 모바일 가로모드 최적화 */
-@media (orientation: landscape) and (max-width: 1023px) {
-  /* Figma 모드 활성화 클래스 */
+/* Figma 디자인 기반 모바일 가로모드 최적화 (모든 환경) */
+@media (min-width: 1px) {
+  /* Figma 모드 활성화 클래스 (모든 화면 크기에서 작동) */
   .figma-landscape-mode {
     /* 전체 화면 활용 최대화 */
     height: 100vh;

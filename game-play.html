@@ -23,6 +23,26 @@
   
   <!-- Figma 통합 테스트 스크립트 (개발 모드) -->
     <script src="assets/js/utils/figma-integration-test.js"></script>
+    
+    <!-- Figma 모드 강제 활성화 스크립트 -->
+    <script>
+      // URL에 figma 파라미터가 있으면 즉시 Figma 모드 활성화
+      if (window.location.search.includes('figma') || window.location.search.includes('test=figma')) {
+        document.addEventListener('DOMContentLoaded', () => {
+          document.body.classList.add('figma-landscape-mode');
+          console.log('🎨 Figma 모드 강제 활성화 완료!');
+          
+                    // 전체화면 모드도 즉시 활성화
+          setTimeout(() => {
+            if (document.documentElement.requestFullscreen) {
+              document.documentElement.requestFullscreen().catch(err => {
+                console.log('전체화면 요청 실패:', err);
+              });
+            }
+          }, 1000);
+        });
+      }
+    </script>
   </head>
   <body>
   <!-- 회전 안내 오버레이 -->
