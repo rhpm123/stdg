@@ -1001,6 +1001,106 @@ class OrientationController {
     return OrientationFallback.tryVisualIndicatorOnly();
   }
   
+  
+  /**
+   * 전체화면 모드로 전환
+   * @returns {Promise<boolean>} 성공 여부
+   */
+  async enterFullscreen() {
+    try {
+      if (!document.fullscreenElement) {
+        // Figma 모드 활성화
+        this.enableFigmaMode();
+        
+        // 전체화면 요청
+        await document.documentElement.requestFullscreen();
+        
+        console.log('🎆 전체화면 모드 활성화');
+        return true;
+      } else {
+        console.log('⚠️ 이미 전체화면 모드입니다');
+        return false;
+      }
+    } catch (error) {
+      console.error('❌ 전체화면 전환 실패:', error);
+      return false;
+    }
+  }
+  
+  /**
+   * 전체화면 모드 종료
+   * @returns {Promise<boolean>} 성공 여부
+   */
+  async exitFullscreen() {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+        
+        // Figma 모드 비활성화
+        this.disableFigmaMode();
+        
+        console.log('🔙 전체화면 모드 종료');
+        return true;
+      } else {
+        console.log('⚠️ 이미 전체화면 모드가 아닙니다');
+        return false;
+      }
+    } catch (error) {
+      console.error('❌ 전체화면 종료 실패:', error);
+      return false;
+    }
+  }
+  
+  /**
+   * 전체화면 모드 토글
+   * @returns {Promise<boolean>} 성공 여부
+   */
+  async toggleFullscreen() {
+    if (document.fullscreenElement) {
+      return await this.exitFullscreen();
+    } else {
+      return await this.enterFullscreen();
+    }
+  }
+  
+  /**
+   * Figma 디자인 모드 활성화
+   */
+  enableFigmaMode() {
+    try {
+      // body에 figma-landscape-mode 클래스 추가
+      document.body.classList.add('figma-landscape-mode');
+      
+      // gameState 업데이트
+      if (typeof gameState !== 'undefined' && gameState.orientation) {
+        gameState.orientation.figmaMode = true;
+      }
+      
+      console.log('🎨 Figma 디자인 모드 활성화');
+    } catch (error) {
+      console.error('❌ Figma 모드 활성화 실패:', error);
+    }
+  }
+  
+  /**
+   * Figma 디자인 모드 비활성화
+   */
+  disableFigmaMode() {
+    try {
+      // body에서 figma-landscape-mode 클래스 제거
+      document.body.classList.remove('figma-landscape-mode');
+      
+      // gameState 업데이트
+      if (typeof gameState !== 'undefined' && gameState.orientation) {
+        gameState.orientation.figmaMode = false;
+      }
+      
+      console.log('🔄 Figma 디자인 모드 비활성화');
+    } catch (error) {
+      console.error('❌ Figma 모드 비활성화 실패:', error);
+    }
+  }
+  
   updateBottomBarMode() {
     this.core.updateBottomBarMode();
   }
@@ -1039,5 +1139,34 @@ if (typeof window !== 'undefined' &&
 // 즉시 사용 가능하도록 전역 등록
 if (typeof window !== 'undefined') {
   console.log('✅ OrientationController 통합 모듈 로드 완료 - ES6 import 제거됨');
+  
+  // FULL 버튼 이벤트 핸들러 설정
+  document.addEventListener('DOMContentLoaded', () => {
+    const fullscreenBtn = document.getElementById('sidebarFullscreenBtn');
+    if (fullscreenBtn) {
+      fullscreenBtn.addEventListener('click', async () => {
+        try {
+          if (window.orientationController && 
+              typeof window.orientationController.toggleFullscreen === 'function') {
+            const success = await window.orientationController.toggleFullscreen();
+            
+            if (success) {
+              console.log('🎆 FULL 버튼: 전체화면 전환 성공');
+            } else {
+              console.log('⚠️ FULL 버튼: 전체화면 전환 실패');
+            }
+          } else {
+            console.error('❌ OrientationController가 없거나 toggleFullscreen 메서드가 없습니다');
+          }
+        } catch (error) {
+          console.error('❌ FULL 버튼 클릭 처리 중 오류:', error);
+        }
+      });
+      
+      console.log('🔘 FULL 버튼 이벤트 핸들러 등록 완료');
+    } else {
+      console.warn('⚠️ FULL 버튼(sidebarFullscreenBtn)을 찾을 수 없습니다');
+    }
+  });
 }
   

@@ -20,6 +20,9 @@
   
   <!-- 메인 게임 스타일 -->
   <link rel="stylesheet" href="assets/css/game-play.css">
+  
+  <!-- Figma 통합 테스트 스크립트 (개발 모드) -->
+    <script src="assets/js/utils/figma-integration-test.js"></script>
   </head>
   <body>
   <!-- 회전 안내 오버레이 -->
@@ -90,7 +93,7 @@
               <span class="sidebar-stat-value" id="sidebarFound" aria-labelledby="sidebar-progress-label">0/0</span>
             <div class="sidebar-stat-item" role="status" aria-live="polite">
               <span class="sidebar-stat-label" id="sidebar-life-label">생명</span>
-              <span class="sidebar-stat-value" id="sidebarLives" aria-labelledby="sidebar-life-label" aria-label="현재 생명 5개" role="img">❤️❤️❤️❤️❤️</span>
+                            <span class="sidebar-stat-value compact-hearts" id="sidebarLives" aria-labelledby="sidebar-life-label" aria-label="현재 생명 3개" role="img">❤️ X3</span>
             </div>
             </div>
           </div>
@@ -112,8 +115,11 @@
         <section class="sidebar-section sidebar-controls" role="region" aria-labelledby="sidebar-controls-heading">
           <h4 id="sidebar-controls-heading">게임 제어</h4>
           <div class="sidebar-controls-grid" role="group" aria-label="게임 제어 버튼">
+            <!-- Figma FULL 버튼 (전체화면 모드) -->
+            <button class="sidebar-btn fullscreen-btn" id="sidebarFullscreenBtn" type="button" aria-describedby="fullscreen-btn-desc">FULL</button>
             <button class="sidebar-btn btn-primary" id="sidebarStartBtn" type="button" aria-describedby="start-btn-desc">게임 시작</button>
             <button class="sidebar-btn hint-btn" id="sidebarHintBtn" type="button" disabled aria-describedby="hint-btn-desc">💡 힙트</button>
+            <span id="fullscreen-btn-desc" class="sr-only">게임을 전체화면 모드로 전환합니다</span>
             <span id="start-btn-desc" class="sr-only">게임을 시작하거나 일시정지합니다</span>
             <span id="hint-btn-desc" class="sr-only">틀린 부분에 대한 힙트를 보여줍니다</span>
           </div>

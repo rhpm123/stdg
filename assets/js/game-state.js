@@ -61,6 +61,14 @@ let gameState = {
         bottomBarMode: 'full',     // PC에서는 전체 모드로 고정
         enableFullscreen: false,   // PC에서는 풀스크린 불필요
         showOrientationOverlay: false  // PC에서는 회전 안내 불필요
+      },
+      figmaLandscape: {
+        bottomBarMode: 'hidden',   // Figma 모드에서는 사이드바만 사용
+        enableFullscreen: true,    // 전체화면 추천
+        showOrientationOverlay: false,  // 회전 안내 숨김
+        compactSidebar: true,      // 컴팩트 사이드바 모드
+        maxImageSize: true,        // 이미지 최대화
+        figmaMode: true            // Figma 디자인 모드 활성화
       }
     }
   }

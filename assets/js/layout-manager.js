@@ -30,6 +30,12 @@ class LayoutManager {
     this.previousDeviceType = null; // 히스테리시스용 이전 디바이스 타입
     this.isProcessing = false; // 순환 참조 방지 플래그
     
+    // Figma 모드 관리 (새롭게 추가)
+    this.figmaMode = false;
+    this.previousFigmaMode = false;
+    this.figmaTransitionInProgress = false;
+    
+    
     // 히스테리시스 마진 설정 (±20px)
     this.hysteresisMargin = 20;
     
@@ -285,6 +291,9 @@ class LayoutManager {
       } else {
         this.applyBottomBarMode();
       }
+      
+      // Figma 모드 상태 감지 및 처리
+      this.checkFigmaMode();
       
       const endTime = performance.now();
       const afterWidth = this.sidebarWidth[this.deviceType];
@@ -619,7 +628,160 @@ class LayoutManager {
     } catch (error) {
       console.error('❌ LayoutManager 해제 실패:', error);
     }
+  
+  /**
+   * Figma 모드 상태 감지 및 처리
+   */
+  checkFigmaMode() {
+    try {
+      // gameState에서 Figma 모드 상태 확인
+      const newFigmaMode = typeof gameState !== 'undefined' && 
+                          gameState.orientation && 
+                          gameState.orientation.figmaMode === true;
+      
+      // 상태 변경 감지
+      if (newFigmaMode !== this.figmaMode && !this.figmaTransitionInProgress) {
+        console.log(`🎨 Figma 모드 변경 감지: ${this.figmaMode} → ${newFigmaMode}`);
+        
+        this.previousFigmaMode = this.figmaMode;
+        this.figmaMode = newFigmaMode;
+        
+        // Figma 모드 전환 처리
+        this.handleFigmaModeTransition();
+      }
+      
+      return this.figmaMode;
+    } catch (error) {
+      console.error('❌ Figma 모드 감지 실패:', error);
+      return false;
+    }
   }
+  
+  /**
+   * Figma 모드 전환 처리
+   */
+  async handleFigmaModeTransition() {
+    if (this.figmaTransitionInProgress) {
+      console.log('⚠️ Figma 모드 전환 이미 진행 중');
+      return;
+    }
+    
+    try {
+      this.figmaTransitionInProgress = true;
+      
+      if (this.figmaMode) {
+        // Figma 모드 활성화
+        await this.enableFigmaLayoutMode();
+      } else {
+        // Figma 모드 비활성화
+        await this.disableFigmaLayoutMode();
+      }
+      
+      console.log(`🎨 Figma 모드 전환 완료: ${this.figmaMode}`);
+    } catch (error) {
+      console.error('❌ Figma 모드 전환 실패:', error);
+    } finally {
+      this.figmaTransitionInProgress = false;
+    }
+  }
+  
+  /**
+   * Figma 레이아웃 모드 활성화
+   */
+  async enableFigmaLayoutMode() {
+    try {
+      console.log('🎨 Figma 레이아웃 모드 활성화 시작...');
+      
+      // CSS 전환 애니메이션 효과
+      document.body.style.transition = 'all 0.3s ease';
+      
+      // 사이드바 최소 모드로 전환
+      this.applySidebarMode();
+      
+      // Figma 전용 CSS 클래스 확인 (이미 OrientationController에서 추가됨)
+      if (!document.body.classList.contains('figma-landscape-mode')) {
+        document.body.classList.add('figma-landscape-mode');
+      }
+      
+      // 이미지 및 사이드바 크기 최적화
+      this.optimizeFigmaLayout();
+      
+      // 짧은 딬레이 후 애니메이션 제거
+      setTimeout(() => {
+        document.body.style.transition = '';
+      }, 300);
+      
+      console.log('✅ Figma 레이아웃 모드 활성화 완료');
+    } catch (error) {
+      console.error('❌ Figma 레이아웃 모드 활성화 실패:', error);
+    }
+  }
+  
+  /**
+   * Figma 레이아웃 모드 비활성화
+   */
+  async disableFigmaLayoutMode() {
+    try {
+      console.log('🔄 Figma 레이아웃 모드 비활성화 시작...');
+      
+      // CSS 전환 애니메이션 효과
+      document.body.style.transition = 'all 0.3s ease';
+      
+      // Figma CSS 클래스 제거
+      document.body.classList.remove('figma-landscape-mode');
+      
+      // 기본 레이아웃으로 복원
+      this.detectDeviceType();
+      this.setupCSS();
+      
+      // 현재 모드에 따른 레이아웃 적용
+      if (this.currentMode === 'sidebar') {
+        this.applySidebarMode();
+      } else {
+        this.applyBottomBarMode();
+      }
+      
+      // 짧은 딬레이 후 애니메이션 제거
+      setTimeout(() => {
+        document.body.style.transition = '';
+      }, 300);
+      
+      console.log('✅ Figma 레이아웃 모드 비활성화 완료');
+    } catch (error) {
+      console.error('❌ Figma 레이아웃 모드 비활성화 실패:', error);
+    }
+  }
+  
+  /**
+   * Figma 레이아웃 최적화
+   */
+  optimizeFigmaLayout() {
+    try {
+      const root = document.documentElement;
+      
+      // Figma 디자인에 맞는 사이드바 너비 (38px)
+      root.style.setProperty('--game-right-sidebar-width', '38px');
+      
+      // 이미지 컨테이너 최대화
+      const imagesContainer = document.querySelector('.images-container');
+      if (imagesContainer) {
+        imagesContainer.style.width = 'calc(100vw - 38px)';
+        imagesContainer.style.height = '100%';
+      }
+      
+      // 사이드바 컴팩트 모드 스타일 적용
+      const sidebar = document.querySelector('.right-sidebar');
+      if (sidebar) {
+        sidebar.style.width = '38px';
+        sidebar.style.minWidth = '38px';
+        sidebar.style.maxWidth = '38px';
+      }
+      
+      console.log('🎨 Figma 레이아웃 최적화 완료');
+    } catch (error) {
+      console.error('❌ Figma 레이아웃 최적화 실패:', error);
+    }
+  
 }
 
 // 전역 LayoutManager 인스턴스 생성

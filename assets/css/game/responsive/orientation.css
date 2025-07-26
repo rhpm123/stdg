@@ -198,4 +198,173 @@
 .main-layout-content {
   transition: width var(--game-transition-normal) ease,
               height var(--game-transition-normal) ease;
+
+
+/* ============================================
+   Figma 가로모드 최적화 (모바일 게임플레이)
+   ============================================ */
+
+/* Figma 디자인 기반 모바일 가로모드 최적화 */
+@media (orientation: landscape) and (max-width: 1023px) {
+  /* Figma 모드 활성화 클래스 */
+  .figma-landscape-mode {
+    /* 전체 화면 활용 최대화 */
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  
+  /* 헤더 최소화 (Figma: 25px) */
+  .figma-landscape-mode .game-header-top {
+    min-height: 25px !important;
+    max-height: 25px !important;
+    height: 25px !important;
+    padding: 2px 8px !important;
+    font-size: 0.75rem !important;
+  }
+  
+  /* 메인 게임 영역 최대화 */
+  .figma-landscape-mode .main-layout-wrapper {
+    height: calc(100vh - 25px) !important;
+    height: calc(100dvh - 25px) !important;
+    grid-template-columns: 1fr 38px !important;
+  }
+  
+  /* 이미지 컨테이너 최대화 */
+  .figma-landscape-mode .images-container {
+    flex-direction: row !important;
+    gap: 5px !important;
+    height: 100% !important;
+    padding: 5px !important;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* 이미지 섹션 크기 최대화 (Figma: 385×345px, 384×345px) */
+  .figma-landscape-mode .image-section {
+    max-width: calc(50% - 2.5px) !important;
+    width: calc(50% - 2.5px) !important;
+    height: 345px !important;
+    max-height: 345px !important;
+    flex: 1;
+    margin: 0;
+  }
+  
+  /* 실제 이미지 크기 최대화 (Figma: 375×335px, 374×335px) */
+  .figma-landscape-mode .game-image {
+    width: 100% !important;
+    height: 335px !important;
+    max-height: 335px !important;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  
+  /* 사이드바 컴팩트 모드 (Figma: 38px) */
+  .figma-landscape-mode .right-sidebar {
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    padding: 4px 2px !important;
+    gap: 8px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center;
+    justify-content: flex-start;
+    background: #fafafa;
+    border-left: 1px solid #e6e6e6;
+  }
+
+  
+  /* FULL 버튼 스타일 (Figma: 40x28px, 파란색) */
+  .figma-landscape-mode .fullscreen-btn {
+    width: 34px !important;
+    height: 28px !important;
+    background: #3366cc !important;
+    color: white !important;
+    border: 1px solid #2555bb !important;
+    border-radius: 14px !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 4px;
+  }
+  
+  .figma-landscape-mode .fullscreen-btn:hover {
+    background: #2555bb !important;
+    transform: scale(1.05);
+  }
+  
+  /* 컴팩트 하트 표시 (❤️ X3 형태) */
+  .figma-landscape-mode .compact-hearts {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 18px;
+  }
+  
+  /* 사이드바 통계 아이템 컴팩트 모드 */
+  .figma-landscape-mode .sidebar-stat-item {
+    min-height: 16px !important;
+    padding: 2px !important;
+    margin: 1px 0 !important;
+  }
+  
+  .figma-landscape-mode .sidebar-stat-label {
+    font-size: 8px !important;
+    margin-bottom: 1px !important;
+    display: none; /* 라벨 숨김으로 공간 절약 */
+  }
+  
+  .figma-landscape-mode .sidebar-stat-value {
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    line-height: 1.1;
+    text-align: center;
+  }
+  
+  /* 사이드바 버튼 컴팩트 모드 */
+  .figma-landscape-mode .sidebar-btn {
+    width: 30px !important;
+    height: 24px !important;
+    font-size: 9px !important;
+    padding: 2px 4px !important;
+    border-radius: 12px !important;
+    margin: 1px 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  /* 체력바 컴팩트 모드 */
+  .figma-landscape-mode .health-bar {
+    width: 30px !important;
+    height: 60px !important;
+    writing-mode: vertical-lr;
+    text-orientation: mixed;
+  }
+  
+  .figma-landscape-mode .health-bar-fill {
+    height: 100% !important;
+    width: 6px !important;
+    margin: 0 auto;
+  }
+  
+  .figma-landscape-mode .health-bar-text {
+    font-size: 8px !important;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
 }
