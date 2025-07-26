@@ -215,12 +215,27 @@
   }
   
   /* 헤더 최소화 (Figma: 25px) */
+  /* 헤더 최소화 (Figma: 파란색 배경, 25px) */
   .figma-landscape-mode .game-header-top {
     min-height: 25px !important;
     max-height: 25px !important;
     height: 25px !important;
     padding: 2px 8px !important;
     font-size: 0.75rem !important;
+    background: #6366f1 !important;  /* Figma 파란색 배경 */
+    color: white !important;          /* 흰색 텍스트 */
+    border-bottom: 1px solid #5046e4 !important;
+  }
+  
+  /* Figma 디자인 헤더 내 모든 텍스트 흰색 */
+  .figma-landscape-mode .game-header-top * {
+  color: white !important;
+  }
+  
+  .figma-landscape-mode .game-header-top .stat-value,
+  .figma-landscape-mode .game-header-top .stat-label,
+  .figma-landscape-mode .game-header-top .game-title {
+  color: white !important;
   }
   
   /* 메인 게임 영역 최대화 */
@@ -346,6 +361,32 @@
     text-overflow: ellipsis;
   }
   
+  /* Figma 디자인 버튼 색상 정의 */
+  .figma-landscape-mode .sidebar-btn.btn-primary,
+  .figma-landscape-mode #sidebarStartBtn {
+    background: #22c55e !important;  /* PLAY 버튼 - 초록색 */
+    color: white !important;
+    border: 1px solid #16a34a !important;
+  }
+  
+  .figma-landscape-mode .sidebar-btn.btn-primary:hover,
+  .figma-landscape-mode #sidebarStartBtn:hover {
+    background: #16a34a !important;
+    transform: scale(1.05);
+  }
+  
+  .figma-landscape-mode .sidebar-btn.hint-btn,
+  .figma-landscape-mode #sidebarHintBtn {
+    background: #eab308 !important;  /* HINT 버튼 - 노란색 */
+    color: white !important;
+    border: 1px solid #ca8a04 !important;
+  }
+  
+  .figma-landscape-mode .sidebar-btn.hint-btn:hover,
+  .figma-landscape-mode #sidebarHintBtn:hover {
+    background: #ca8a04 !important;
+    transform: scale(1.05);
+  }
   /* 체력바 컴팩트 모드 */
   .figma-landscape-mode .health-bar {
     width: 30px !important;
