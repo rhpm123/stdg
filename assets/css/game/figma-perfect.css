@@ -36,6 +36,32 @@ body.figma-unified > *:not(.figma-header):not(.main-layout-wrapper) {
   display: none !important;
 }
 
+/* 바텀바 완전 숨김 */
+body.figma-unified .bottom-bar {
+  display: none !important;
+}
+
+/* 다른 헤더들 숨김 */
+body.figma-unified .game-header:not(.figma-header) {
+  display: none !important;
+}
+
+/* 메인 콘텐츠 숨겨진 요소들 표시 */
+body.figma-unified .images-container {
+  display: flex !important;
+}
+
+body.figma-unified .main-content {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* 불필요한 설명들 숨김 */
+body.figma-unified .sr-only,
+body.figma-unified [aria-describedby] + .sr-only {
+  display: none !important;
+}
+
 /* ============================================
    Figma 헤더 - 812×25px
    ============================================ */
@@ -242,7 +268,7 @@ body.figma-unified .image-container {
 }
 
 /* ============================================
-   오른쪽 사이드바 - 35×335px
+   오른쪽 사이드바 - 35×335px (실제 HTML 구조 기반)
    ============================================ */
 body.figma-unified .right-sidebar {
   width: 35px !important;
@@ -262,7 +288,53 @@ body.figma-unified .right-sidebar {
   position: relative !important;
 }
 
-/* 사이드바 하트 표시 */
+/* 사이드바 섹션 헤딩 숨김 */
+body.figma-unified .sidebar-section h4 {
+  display: none !important;
+}
+
+/* 사이드바 전체 섹션 스타일 초기화 */
+body.figma-unified .sidebar-section {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+/* 사이드바 통계 섹션 */
+body.figma-unified .sidebar-section.sidebar-stats {
+  height: auto !important;
+  margin-bottom: 4px !important;
+}
+
+body.figma-unified .sidebar-stats-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 2px !important;
+  width: 100% !important;
+}
+
+body.figma-unified .sidebar-stat-item {
+  width: 31px !important;
+  height: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.figma-unified .sidebar-stat-label {
+  display: none !important; /* 라벨 숨김 */
+}
+
+/* 사이드바 하트 표시 (생명) */
 body.figma-unified .sidebar-stat-value.compact-hearts,
 body.figma-unified #sidebarLives {
   font-family: 'Inter', sans-serif !important;
@@ -279,10 +351,11 @@ body.figma-unified #sidebarLives {
   justify-content: center !important;
   margin: 0 !important;
   padding: 0 !important;
+  background: transparent !important;
 }
 
-/* 진행도 섹션 */
-body.figma-unified .sidebar-progress {
+/* 진행도 값 (3/7 등) */
+body.figma-unified #sidebarFound {
   width: 31px !important;
   height: 18px !important;
   background: #ffffff !important;
@@ -291,21 +364,23 @@ body.figma-unified .sidebar-progress {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  margin: 0 !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 8px !important;
+  line-height: 10px !important;
+  color: #333333 !important;
+  text-align: center !important;
+  margin: 2px 0 !important;
   padding: 0 !important;
 }
 
-body.figma-unified .sidebar-progress-value {
-  font-family: 'Inter', sans-serif !important;
-  font-weight: 700 !important;
-  font-size: 12px !important;
-  line-height: 14px !important;
-  color: #333333 !important;
-  text-align: center !important;
+/* 체력바 섹션 */
+body.figma-unified .sidebar-section.sidebar-progress {
+  height: auto !important;
+  margin: 4px 0 !important;
 }
 
-/* 체력 섹션 */
-body.figma-unified .sidebar-health {
+body.figma-unified .sidebar-health-bar-section {
   width: 31px !important;
   height: 80px !important;
   background: #ffffff !important;
@@ -319,95 +394,53 @@ body.figma-unified .sidebar-health {
   padding: 2px !important;
 }
 
-body.figma-unified .sidebar-health-bar {
+body.figma-unified .health-bar {
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+}
+
+body.figma-unified .health-bar-fill {
   width: 6px !important;
   height: 70px !important;
   background: #00ff88 !important;
   border-radius: 3px !important;
 }
 
+body.figma-unified .health-bar-text {
+  display: none !important; /* 텍스트 숨김 */
+}
+
 /* 컨트롤 버튼 섹션 */
-body.figma-unified .sidebar-controls {
+body.figma-unified .sidebar-section.sidebar-controls {
+  height: auto !important;
+  margin-top: 4px !important;
+}
+
+body.figma-unified .sidebar-controls-grid {
   width: 31px !important;
-  height: 120px !important;
+  height: auto !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: space-around !important;
-  padding: 4px 2px !important;
-  gap: 6px !important;
+  padding: 2px !important;
+  gap: 4px !important;
   margin: 0 !important;
 }
 
-/* PLAY 버튼 */
-body.figma-unified .btn-play,
-body.figma-unified #sidebarStartBtn {
+/* 사이드바 버튼 공통 스타일 */
+body.figma-unified .sidebar-btn {
+  min-width: 27px !important;
   width: 27px !important;
-  height: 27px !important;
-  background: #27ae60 !important;
-  color: #ffffff !important;
+  height: 24px !important;
   border: none !important;
   border-radius: 14px !important;
   font-family: 'Inter', sans-serif !important;
   font-weight: 600 !important;
-  font-size: 8px !important;
-  line-height: 10px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  cursor: pointer !important;
-  transition: all 0.2s ease !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  text-transform: uppercase !important;
-}
-
-body.figma-unified .btn-play:hover,
-body.figma-unified #sidebarStartBtn:hover {
-  background: #219a52 !important;
-  transform: scale(1.05) !important;
-}
-
-/* HINT 버튼 */
-body.figma-unified .btn-hint,
-body.figma-unified #sidebarHintBtn {
-  width: 27px !important;
-  height: 26px !important;
-  background: #ffc107 !important;
-  color: #ffffff !important;
-  border: none !important;
-  border-radius: 14px !important;
-  font-family: 'Inter', sans-serif !important;
-  font-weight: 600 !important;
-  font-size: 8px !important;
-  line-height: 10px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  cursor: pointer !important;
-  transition: all 0.2s ease !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  text-transform: uppercase !important;
-}
-
-body.figma-unified .btn-hint:hover,
-body.figma-unified #sidebarHintBtn:hover {
-  background: #e0a800 !important;
-  transform: scale(1.05) !important;
-}
-
-/* FULL 버튼 */
-body.figma-unified .btn-full,
-body.figma-unified #sidebarFullscreenBtn {
-  width: 27px !important;
-  height: 22px !important;
-  background: #3366cc !important;
-  color: #ffffff !important;
-  border: 1px solid #1a4db2 !important;
-  border-radius: 14px !important;
-  font-family: 'Inter', sans-serif !important;
-  font-weight: 700 !important;
   font-size: 7px !important;
   line-height: 9px !important;
   display: flex !important;
@@ -420,10 +453,60 @@ body.figma-unified #sidebarFullscreenBtn {
   text-transform: uppercase !important;
 }
 
-body.figma-unified .btn-full:hover,
+/* FULL 버튼 (전체화면) */
+body.figma-unified .sidebar-btn.fullscreen-btn,
+body.figma-unified #sidebarFullscreenBtn {
+  height: 22px !important;
+  background: #3366cc !important;
+  color: #ffffff !important;
+  border: 1px solid #1a4db2 !important;
+}
+
+body.figma-unified .sidebar-btn.fullscreen-btn:hover,
 body.figma-unified #sidebarFullscreenBtn:hover {
   background: #1a4db2 !important;
   transform: scale(1.05) !important;
+}
+
+/* PLAY 버튼 */
+body.figma-unified .sidebar-btn.btn-primary,
+body.figma-unified #sidebarStartBtn {
+  height: 27px !important;
+  background: #27ae60 !important;
+  color: #ffffff !important;
+}
+
+body.figma-unified .sidebar-btn.btn-primary:hover,
+body.figma-unified #sidebarStartBtn:hover {
+  background: #219a52 !important;
+  transform: scale(1.05) !important;
+}
+
+/* HINT 버튼 */
+body.figma-unified .sidebar-btn.hint-btn,
+body.figma-unified #sidebarHintBtn {
+  height: 26px !important;
+  background: #ffc107 !important;
+  color: #ffffff !important;
+}
+
+body.figma-unified .sidebar-btn.hint-btn:hover,
+body.figma-unified #sidebarHintBtn:hover {
+  background: #e0a800 !important;
+  transform: scale(1.05) !important;
+}
+
+/* 비활성화된 버튼 */
+body.figma-unified .sidebar-btn:disabled {
+  background: #cccccc !important;
+  color: #666666 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+/* 접근성 관련 숨김 요소 */
+body.figma-unified .sr-only {
+  display: none !important;
 }
 
 /* ============================================
