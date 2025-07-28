@@ -17,7 +17,10 @@
   <!-- CSS 모듈 (성능 최적화됨) -->
   <!-- 최적화된 CSS 로더 -->
   <link rel="stylesheet" href="assets/css/game/optimal.css">
+  <!-- Figma 완벽 버전 CSS -->
+  <link rel="stylesheet" href="assets/css/game/figma-perfect.css">
   
+  <!-- 메인 게임 스타일 -->
   <!-- 메인 게임 스타일 -->
   <link rel="stylesheet" href="assets/css/game-play.css">
   
@@ -29,8 +32,8 @@
       // URL에 figma 파라미터가 있으면 즉시 Figma 모드 활성화
       if (window.location.search.includes('figma') || window.location.search.includes('test=figma')) {
         document.addEventListener('DOMContentLoaded', () => {
-          document.body.classList.add('figma-landscape-mode');
-          console.log('🎨 Figma 모드 강제 활성화 완료!');
+          document.body.classList.add('figma-unified');
+          console.log('🎨 Figma 통합 모드 활성화 완료!');
           
                     // 전체화면 모드도 즉시 활성화
           setTimeout(() => {
@@ -58,17 +61,35 @@
     </div>
   </div>
 
-  <!-- 상단 헤더: 게임 제목 + 사용자 정보 -->
-    <header class="game-header-top">
-      <div class="game-header">
-        <h1 class="game-title">틀린그림찾기 게임</h1>
-      </div>
-      
-      <!-- 사용자 정보 영역 -->
-      <div class="user-section" id="userSection">
-        <!-- 인증 관리자가 동적으로 채움 -->
-      </div>
-    </header>
+  <!-- Figma 디자인 헤더: 812×25px, 배경 #667eea -->
+  <header class="game-header-top figma-header">
+    <!-- 게임 제목 (좌측 35px 위치) -->
+    <div class="figma-header-title">
+      <h1 class="figma-game-title">🎮 틀린그림찾기</h1>
+    </div>
+    
+    <!-- 헤더 통계 섹션 (중앙 325.5px 위치, 200px 너비) -->
+    <div class="figma-header-stats">
+      <span class="figma-stat-item score">
+        <span class="figma-stat-icon">🏆</span>
+        <span class="figma-stat-value" id="figmaHeaderScore">1250</span>
+      </span>
+      <span class="figma-stat-item time">
+        <span class="figma-stat-icon">⏰</span>
+        <span class="figma-stat-value" id="figmaHeaderTimer">02:35</span>
+      </span>
+      <span class="figma-stat-item hearts">
+        <span class="figma-stat-icon">❤️</span>
+        <span class="figma-stat-value hearts-text" id="figmaHeaderHearts">X3</span>
+      </span>
+    </div>
+    
+    <!-- 사용자 정보 (우측 707px 위치, 100px 너비) -->
+    <div class="figma-header-user">
+      <div class="figma-user-avatar" id="figmaUserAvatar"></div>
+      <span class="figma-username" id="figmaUsername">사용자</span>
+    </div>
+  </header>
     
     <!-- 메인 레이아웃 래퍼 (그리드: 콘텐츠 + 사이드바) -->
     <div class="main-layout-wrapper">
