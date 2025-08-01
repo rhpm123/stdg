@@ -11,7 +11,8 @@
     "test:api": "node test-api-endpoints.js",
     "test:security": "node test-security.js",
     "deploy": "vercel --prod",
-    "deploy:preview": "vercel"
+    "deploy:preview": "vercel",
+    "socket": "bunx cursor-talk-to-figma-socket"
   },
   "dependencies": {
     "@modelcontextprotocol/server-postgres": "^0.6.2",
