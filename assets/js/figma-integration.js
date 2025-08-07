@@ -1,0 +1,378 @@
+/* ============================================
+   Figma 디자인 통합 JavaScript
+   기존 게임 로직과 새로운 Figma UI 연동
+   ============================================ */
+
+/**
+ * Figma UI 요소들과 기존 게임 시스템 연동
+ */
+class FigmaGameIntegration {
+  constructor() {
+    this.isInitialized = false;
+    this.syncInterval = null;
+    
+    // 요소 매핑 테이블
+    this.elementMap = {
+      // 버튼 매핑
+      buttons: {
+        'figmaStartBtn': 'startBtn',
+        'figmaHintBtn': 'hintBtn', 
+        'figmaFullBtn': 'sidebarFullscreenBtn'
+      },
+      
+      // 이미지 컨테이너 매핑
+      containers: {
+        'figmaOriginalContainer': 'originalContainer',
+        'figmaModifiedContainer': 'modifiedContainer'
+      },
+      
+      // 통계 표시 매핑
+      stats: {
+        'figmaHeaderScore': 'score',
+        'figmaHeaderTimer': 'timer',
+        'figmaHeaderHearts': 'lives',
+        'figmaProgressText': 'found',
+        'figmaHeartsText': 'sidebarLives'
+      }
+    };
+    
+    this.init();
+  }
+  
+  /**
+   * 초기화
+   */
+  init() {
+    if (this.isInitialized) return;
+    
+    try {
+      this.setupButtonSynchronization();
+      this.setupImageContainerSynchronization();
+      this.setupStatsSynchronization();
+      this.setupEventDelegation();
+      
+      // 주기적 동기화 시작 (1초마다)
+      this.startSyncLoop();
+      
+      this.isInitialized = true;
+      console.log('✅ Figma 게임 통합 초기화 완료');
+      
+    } catch (error) {
+      console.error('❌ Figma 게임 통합 초기화 실패:', error);
+    }
+  }
+  
+  /**
+   * 버튼 동기화 설정
+   */
+  setupButtonSynchronization() {
+    Object.entries(this.elementMap.buttons).forEach(([figmaId, originalId]) => {
+      const figmaBtn = document.getElementById(figmaId);
+      const originalBtn = document.getElementById(originalId);
+      
+      if (figmaBtn && originalBtn) {
+        // Figma 버튼 클릭 시 원본 버튼 클릭 트리거
+        figmaBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          console.log(`🎯 Figma 버튼 클릭: ${figmaId} → ${originalId}`);
+          originalBtn.click();
+        });
+        
+        // 초기 상태 동기화
+        this.syncButtonState(figmaBtn, originalBtn);
+        
+        console.log(`🔗 버튼 연동 완료: ${figmaId} ↔ ${originalId}`);
+      }
+    });
+  }
+  
+  /**
+   * 이미지 컨테이너 동기화 설정
+   */
+  setupImageContainerSynchronization() {
+    Object.entries(this.elementMap.containers).forEach(([figmaId, originalId]) => {
+      const figmaContainer = document.getElementById(figmaId);
+      const originalContainer = document.getElementById(originalId);
+      
+      if (figmaContainer && originalContainer) {
+        // 이미지 요소 복사
+        const originalImg = originalContainer.querySelector('img');
+        const figmaImg = figmaContainer.querySelector('img');
+        
+        if (originalImg && figmaImg) {
+          // 이미지 소스 동기화
+          figmaImg.src = originalImg.src;
+          figmaImg.alt = originalImg.alt;
+          
+          // 클릭 이벤트 위임 (수정된 이미지만)
+          if (figmaId === 'figmaModifiedContainer') {
+            figmaContainer.addEventListener('click', (e) => {
+              console.log('🖱️ Figma 수정 이미지 클릭');
+              this.forwardClickEvent(e, figmaContainer, originalContainer);
+            });
+          }
+          
+          console.log(`🖼️ 이미지 컨테이너 연동 완료: ${figmaId} ↔ ${originalId}`);
+        }
+      }
+    });
+  }
+  
+  /**
+   * 통계 동기화 설정
+   */
+  setupStatsSynchronization() {
+    // 통계 요소들은 주기적 동기화로 처리
+    console.log('📊 통계 동기화 설정 완료 (주기적 업데이트)');
+  }
+  
+  /**
+   * 이벤트 위임 설정
+   */
+  setupEventDelegation() {
+    // 전역 게임 상태 변경 이벤트 리스너
+    document.addEventListener('gameStateChanged', (e) => {
+      this.handleGameStateChange(e.detail);
+    });
+    
+    // 이미지 로드 이벤트 리스너
+    document.addEventListener('imagesLoaded', () => {
+      this.syncImageSources();
+    });
+  }
+  
+  /**
+   * 주기적 동기화 루프 시작
+   */
+  startSyncLoop() {
+    if (this.syncInterval) {
+      clearInterval(this.syncInterval);
+    }
+    
+    this.syncInterval = setInterval(() => {
+      this.syncAllElements();
+    }, 1000); // 1초마다 동기화
+  }
+  
+  /**
+   * 모든 요소 동기화
+   */
+  syncAllElements() {
+    try {
+      this.syncButtons();
+      this.syncStats();
+      this.syncImages();
+    } catch (error) {
+      console.warn('⚠️ 동기화 중 오류:', error);
+    }
+  }
+  
+  /**
+   * 버튼 상태 동기화
+   */
+  syncButtons() {
+    Object.entries(this.elementMap.buttons).forEach(([figmaId, originalId]) => {
+      const figmaBtn = document.getElementById(figmaId);
+      const originalBtn = document.getElementById(originalId);
+      
+      if (figmaBtn && originalBtn) {
+        this.syncButtonState(figmaBtn, originalBtn);
+      }
+    });
+  }
+  
+  /**
+   * 개별 버튼 상태 동기화
+   */
+  syncButtonState(figmaBtn, originalBtn) {
+    // 활성화/비활성화 상태 동기화
+    figmaBtn.disabled = originalBtn.disabled;
+    
+    // 텍스트 동기화 (특별한 경우 제외)
+    if (!figmaBtn.dataset.keepText) {
+      const originalText = originalBtn.textContent || originalBtn.innerHTML;
+      if (originalText && !originalText.includes('💡') && !originalText.includes('FULL')) {
+        // PLAY, HINT, FULL 텍스트는 유지
+        if (figmaBtn.classList.contains('start')) {
+          figmaBtn.textContent = 'PLAY';
+        } else if (figmaBtn.classList.contains('hint')) {
+          figmaBtn.textContent = 'HINT';
+        } else if (figmaBtn.classList.contains('full')) {
+          figmaBtn.textContent = 'FULL';
+        }
+      }
+    }
+    
+    // 스타일 동기화
+    if (originalBtn.disabled) {
+      figmaBtn.style.opacity = '0.5';
+    } else {
+      figmaBtn.style.opacity = '1';
+    }
+  }
+  
+  /**
+   * 통계 정보 동기화
+   */
+  syncStats() {
+    Object.entries(this.elementMap.stats).forEach(([figmaId, originalId]) => {
+      const figmaEl = document.getElementById(figmaId);
+      const originalEl = document.getElementById(originalId);
+      
+      if (figmaEl && originalEl) {
+        const originalText = originalEl.textContent || originalEl.innerHTML;
+        
+        // 특별한 형식 처리
+        if (figmaId === 'figmaHeaderScore') {
+          figmaEl.textContent = `🏆 ${originalText}`;
+        } else if (figmaId === 'figmaHeaderTimer') {
+          figmaEl.textContent = `⏰ ${originalText}`;
+        } else if (figmaId === 'figmaHeaderHearts') {
+          figmaEl.textContent = `❤️ ${originalText}`;
+        } else if (figmaId === 'figmaProgressText') {
+          figmaEl.textContent = originalText;
+        } else if (figmaId === 'figmaHeartsText') {
+          // 사이드바 하트 표시 (X12 형식으로 유지)
+          const heartCount = originalText.match(/\d+/)?.[0] || '3';
+          figmaEl.textContent = `❤️ X${heartCount}`;
+        } else {
+          figmaEl.textContent = originalText;
+        }
+      }
+    });
+  }
+  
+  /**
+   * 이미지 동기화
+   */
+  syncImages() {
+    Object.entries(this.elementMap.containers).forEach(([figmaId, originalId]) => {
+      const figmaContainer = document.getElementById(figmaId);
+      const originalContainer = document.getElementById(originalId);
+      
+      if (figmaContainer && originalContainer) {
+        const originalImg = originalContainer.querySelector('img');
+        const figmaImg = figmaContainer.querySelector('img');
+        
+        if (originalImg && figmaImg) {
+          // 소스가 다르면 동기화
+          if (figmaImg.src !== originalImg.src) {
+            figmaImg.src = originalImg.src;
+          }
+          
+          // 표시 상태 동기화
+          if (originalImg.style.display === 'none') {
+            figmaImg.style.display = 'none';
+          } else {
+            figmaImg.style.display = 'block';
+          }
+        }
+      }
+    });
+  }
+  
+  /**
+   * 클릭 이벤트 전달
+   */
+  forwardClickEvent(figmaEvent, figmaContainer, originalContainer) {
+    try {
+      // Figma 컨테이너의 클릭 좌표를 원본 컨테이너 좌표로 변환
+      const figmaRect = figmaContainer.getBoundingClientRect();
+      const originalRect = originalContainer.getBoundingClientRect();
+      
+      const relativeX = figmaEvent.clientX - figmaRect.left;
+      const relativeY = figmaEvent.clientY - figmaRect.top;
+      
+      // 비율 계산
+      const scaleX = originalRect.width / figmaRect.width;
+      const scaleY = originalRect.height / figmaRect.height;
+      
+      // 원본 컨테이너의 절대 좌표 계산
+      const originalX = originalRect.left + (relativeX * scaleX);
+      const originalY = originalRect.top + (relativeY * scaleY);
+      
+      // 가상 클릭 이벤트 생성
+      const syntheticEvent = new MouseEvent('click', {
+        bubbles: true,
+        cancelable: true,
+        clientX: originalX,
+        clientY: originalY,
+        button: figmaEvent.button,
+        buttons: figmaEvent.buttons
+      });
+      
+      // 원본 컨테이너의 이미지에 이벤트 전달
+      const originalImg = originalContainer.querySelector('img');
+      if (originalImg) {
+        originalImg.dispatchEvent(syntheticEvent);
+        console.log('🎯 클릭 이벤트 전달 완료:', {
+          figma: { x: relativeX, y: relativeY },
+          original: { x: originalX - originalRect.left, y: originalY - originalRect.top },
+          scale: { x: scaleX, y: scaleY }
+        });
+      }
+    } catch (error) {
+      console.error('❌ 클릭 이벤트 전달 실패:', error);
+    }
+  }
+  
+  /**
+   * 게임 상태 변경 처리
+   */
+  handleGameStateChange(gameState) {
+    console.log('🎮 게임 상태 변경 감지:', gameState);
+    // 즉시 동기화 실행
+    this.syncAllElements();
+  }
+  
+  /**
+   * 이미지 소스 동기화
+   */
+  syncImageSources() {
+    console.log('🖼️ 이미지 소스 동기화 시작');
+    this.syncImages();
+  }
+  
+  /**
+   * 리소스 정리
+   */
+  destroy() {
+    if (this.syncInterval) {
+      clearInterval(this.syncInterval);
+      this.syncInterval = null;
+    }
+    this.isInitialized = false;
+    console.log('🧹 Figma 게임 통합 리소스 정리 완료');
+  }
+}
+
+// 전역 인스턴스 생성
+let figmaGameIntegration = null;
+
+/**
+ * Figma 통합 초기화 함수
+ */
+function initFigmaIntegration() {
+  if (!figmaGameIntegration) {
+    figmaGameIntegration = new FigmaGameIntegration();
+    
+    // 전역 참조 설정
+    window.figmaGameIntegration = figmaGameIntegration;
+  }
+  return figmaGameIntegration;
+}
+
+/**
+ * DOM 로드 완료 시 자동 초기화
+ */
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initFigmaIntegration);
+} else {
+  // 이미 로드된 경우 즉시 초기화
+  initFigmaIntegration();
+}
+
+// 전역 함수 노출
+window.initFigmaIntegration = initFigmaIntegration;
+
+console.log('📦 Figma 게임 통합 모듈 로드 완료');

@@ -17,11 +17,11 @@
   <!-- CSS 모듈 (성능 최적화됨) -->
   <!-- 최적화된 CSS 로더 -->
   <link rel="stylesheet" href="assets/css/game/optimal.css">
-  <!-- Figma 완벽 버전 CSS -->
-  <link rel="stylesheet" href="assets/css/game/figma-perfect.css">
+  <!-- Figma 정확한 디자인 CSS -->
+  <link rel="stylesheet" href="assets/css/game/figma-exact.css">
   
-  <!-- 메인 게임 스타일 -->
-  <link rel="stylesheet" href="assets/css/game-play.css">
+  <!-- 기존 최적화된 CSS 로더 -->
+  <link rel="stylesheet" href="assets/css/game/optimal.css">
   
   
   <!-- Figma 통합 테스트 스크립트 (개발 모드) -->
@@ -61,152 +61,116 @@
     </div>
   </div>
 
-  <!-- Figma 디자인 헤더: 812×25px, 배경 #667eea -->
-  <header class="game-header-top figma-header">
-    <!-- 게임 제목 (좌측 35px 위치) -->
-    <div class="figma-header-title">
-      <h1 class="figma-game-title">🎮 틀린그림찾기</h1>
-    </div>
-    
-    <!-- 헤더 통계 섹션 (중앙 325.5px 위치, 200px 너비) -->
-    <div class="figma-header-stats">
-      <span class="figma-stat-item score">
-        <span class="figma-stat-icon">🏆</span>
-        <span class="figma-stat-value" id="figmaHeaderScore">1250</span>
-      </span>
-      <span class="figma-stat-item time">
-        <span class="figma-stat-icon">⏰</span>
-        <span class="figma-stat-value" id="figmaHeaderTimer">02:35</span>
-      </span>
-      <span class="figma-stat-item hearts">
-        <span class="figma-stat-icon">❤️</span>
-        <span class="figma-stat-value hearts-text" id="figmaHeaderHearts">X3</span>
-      </span>
-    </div>
-    
-    <!-- 사용자 정보 (우측 707px 위치, 100px 너비) -->
-    <div class="figma-header-user">
-      <div class="figma-user-avatar" id="figmaUserAvatar"></div>
-      <span class="figma-username" id="figmaUsername">사용자</span>
-    </div>
-  </header>
-    
-    <!-- 메인 레이아웃 래퍼 (그리드: 콘텐츠 + 사이드바) -->
-    <div class="main-layout-wrapper">
-      <!-- 메인 콘텐츠 영역 -->
-      <div class="main-layout-content">
-    <!-- 메인 이미지 영역 -->
-    <main class="main-content">
-      <div class="images-container" id="imagesContainer" style="display: none;">
-        <div class="image-section">
-          <h3>원본 이미지</h3>
-          <div class="image-container" id="originalContainer">
-            <img id="originalImage" class="game-image" src="" alt="원본 이미지">
+  <!-- Figma 정확한 디자인 구조: 화면보다 더 큰 컴팩트 디자인 -->
+  <div class="figma-game-container">
+    <!-- Figma 헤더 (27.95px 높이) -->
+    <header class="figma-header">
+      <div class="figma-header-content">
+        <!-- 게임 제목 (좌측) -->
+        <div class="figma-header-title">
+          <h1 class="figma-game-title">🎮 틀린그림찾기</h1>
+        </div>
+        
+        <!-- 헤더 통계 (중앙) -->
+        <div class="figma-header-stats">
+          <div class="figma-stat-frame">
+            <span class="figma-stat-item" id="figmaHeaderScore">🏆 1250</span>
+          </div>
+          <div class="figma-stat-frame">
+            <span class="figma-stat-item" id="figmaHeaderTimer">⏰ 02:35</span>
+          </div>
+          <div class="figma-stat-frame">
+            <span class="figma-stat-item hearts" id="figmaHeaderHearts">❤️ X3</span>
           </div>
         </div>
         
-        <div class="image-section">
-          <h3>수정 이미지 (여기서 찾으세요!)</h3>
-          <div class="image-container" id="modifiedContainer">
-            <img id="modifiedImage" class="game-image" src="" alt="수정 이미지">
-          </div>
+        <!-- 사용자 정보 (우측) -->
+        <div class="figma-header-user">
+          <div class="figma-user-avatar" id="figmaUserAvatar"></div>
+          <span class="figma-username" id="figmaUsername">사용자</span>
         </div>
       </div>
+    </header>
+    
+    <!-- Figma 메인 게임 영역 (605.72x250.10px) -->
+    <main class="figma-main-game-area">
+      <!-- 원본 이미지 섹션 (280.74px) -->
+      <section class="figma-original-section">
+        <div class="figma-original-container" id="figmaOriginalContainer">
+          <img id="originalImage" class="game-image" src="" alt="원본 이미지" style="display: none;">
+        </div>
+      </section>
+      
+      <!-- 수정된 이미지 섹션 (280.74px) -->
+      <section class="figma-modified-section">
+        <div class="figma-modified-container" id="figmaModifiedContainer">
+          <img id="modifiedImage" class="game-image" src="" alt="수정 이미지" style="display: none;">
+        </div>
+      </section>
+      
+      <!-- 오른쪽 사이드바 (37.14px) -->
+      <aside class="figma-right-sidebar" role="complementary" aria-label="게임 정보 및 제어 패널">
+        <!-- 하트 프레임 -->
+        <div class="figma-hearts-frame">
+          <div class="figma-hearts-text" id="figmaHeartsText">❤️ X12</div>
+        </div>
+        
+        <!-- 진행 상황 섹션 -->
+        <div class="figma-progress-section">
+          <div class="figma-progress-text" id="figmaProgressText">3/7</div>
+        </div>
+        
+        <!-- 체력 섹션 -->
+        <div class="figma-health-section">
+          <div class="figma-health-bar" id="figmaHealthBar"></div>
+        </div>
+        
+        <!-- 컴트롤 버튼들 -->
+        <div class="figma-controls-section">
+          <button class="figma-control-button start" id="figmaStartBtn" type="button" aria-label="게임 시작">PLAY</button>
+          <button class="figma-control-button hint" id="figmaHintBtn" type="button" aria-label="힘트 보기">HINT</button>
+          <button class="figma-control-button full" id="figmaFullBtn" type="button" aria-label="전체화면">FULL</button>
+        </div>
+      </aside>
     </main>
-      </div> <!-- main-layout-content 종료 -->
-      
-      <!-- 오른쪽 사이드바 (데스크톱 전용, 바텀바와 동일한 구조) -->
-      <aside class="right-sidebar" role="complementary" aria-label="게임 정보 및 제어 패널" tabindex="0">
-        <!-- 사이드바 게임 통계 섹션 -->
-        <section class="sidebar-section sidebar-stats" role="region" aria-labelledby="sidebar-stats-heading">
-          <h4 id="sidebar-stats-heading">게임 정보</h4>
-          <div class="sidebar-stats-grid" role="group" aria-label="게임 통계 정보">
-            <div class="sidebar-stat-item" role="status" aria-live="polite">
-              <span class="sidebar-stat-label" id="sidebar-score-label">점수</span>
-              <span class="sidebar-stat-value" id="sidebarScore" aria-labelledby="sidebar-score-label">0</span>
-            </div>
-            <div class="sidebar-stat-item" role="status" aria-live="polite">
-              <span class="sidebar-stat-label" id="sidebar-time-label">시간</span>
-              <span class="sidebar-stat-value" id="sidebarTimer" aria-labelledby="sidebar-time-label">00:00</span>
-            </div>
-            <div class="sidebar-stat-item" role="status" aria-live="polite">
-              <span class="sidebar-stat-label" id="sidebar-progress-label">진행</span>
-              <span class="sidebar-stat-value" id="sidebarFound" aria-labelledby="sidebar-progress-label">0/0</span>
-            <div class="sidebar-stat-item" role="status" aria-live="polite">
-              <span class="sidebar-stat-label" id="sidebar-life-label">생명</span>
-                            <span class="sidebar-stat-value compact-hearts" id="sidebarLives" aria-labelledby="sidebar-life-label" aria-label="현재 생명 3개" role="img">❤️ X3</span>
-            </div>
-            </div>
-          </div>
-        </div>
-        
-        <!-- 사이드바 진행바 섹션 -->
-        <div class="sidebar-section sidebar-progress" role="region" aria-labelledby="health-title">
-          <h4 id="health-title">체력</h4>
-          <!-- 체력바 (시간 제한 시각화) -->
-          <div class="sidebar-health-bar-section" id="sidebarHealthBarSection">
-            <div class="health-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="체력 100%">
-              <div class="health-bar-fill" id="sidebarHealthBarFill"></div>
-              <div class="health-bar-text" id="sidebarHealthBarText" aria-live="polite">100%</div>
-            </div>
-          </div>
-        </div>
-        
-        <!-- 사이드바 컨트롤 섹션 -->
-        <section class="sidebar-section sidebar-controls" role="region" aria-labelledby="sidebar-controls-heading">
-          <h4 id="sidebar-controls-heading">게임 제어</h4>
-          <div class="sidebar-controls-grid" role="group" aria-label="게임 제어 버튼">
-            <!-- Figma FULL 버튼 (전체화면 모드) -->
-            <button class="sidebar-btn fullscreen-btn" id="sidebarFullscreenBtn" type="button" aria-describedby="fullscreen-btn-desc">FULL</button>
-                        <button class="sidebar-btn btn-primary" id="sidebarStartBtn" type="button" aria-describedby="start-btn-desc">PLAY</button>
-                        <button class="sidebar-btn hint-btn" id="sidebarHintBtn" type="button" disabled aria-describedby="hint-btn-desc">HINT</button>
-            <span id="fullscreen-btn-desc" class="sr-only">게임을 전체화면 모드로 전환합니다</span>
-            <span id="start-btn-desc" class="sr-only">게임을 시작하거나 일시정지합니다</span>
-            <span id="hint-btn-desc" class="sr-only">틀린 부분에 대한 힙트를 보여줍니다</span>
-          </div>
-        </div>
-      </div> <!-- right-sidebar 종료 -->
-    </div> <!-- main-layout-wrapper 종료 -->
+  </div>
   
-    <!-- 바텀바 (모바일 환경에서 표시, 768px 미만) -->
-    <div class="bottom-bar">
-      <!-- 바텀바 게임 통계 섹션 -->
-      <div class="bottom-bar-stats">
-        <div class="stat-item">
-          <div class="stat-label">점수</div>
-          <div class="stat-value" id="score">0</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-label">시간</div>
-          <div class="stat-value" id="timer">00:00</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-label">진행</div>
-          <div class="stat-value" id="found">0/0</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-label">생명</div>
-          <div class="stat-value" id="lives">❤️❤️❤️❤️❤️</div>
+  <!-- 기존 바탐바 (비공개 백업용) -->
+  <div class="bottom-bar" style="display: none;">
+    <div class="bottom-bar-stats">
+      <div class="stat-item">
+        <div class="stat-label">점수</div>
+        <div class="stat-value" id="score">0</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">시간</div>
+        <div class="stat-value" id="timer">00:00</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">진행</div>
+        <div class="stat-value" id="found">0/0</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">생명</div>
+        <div class="stat-value" id="lives">❤️❤️❤️❤️❤️</div>
+      </div>
+    </div>
+    
+    <div class="bottom-bar-progress">
+      <div class="health-bar-section" id="healthBarSection">
+        <div class="health-bar">
+          <div class="health-bar-fill" id="healthBarFill"></div>
+          <div class="health-bar-text" id="healthBarText">100%</div>
         </div>
       </div>
-      
-      <!-- 바텀바 진행바 섹션 -->
-      <div class="bottom-bar-progress">
-        <div class="health-bar-section" id="healthBarSection">
-          <div class="health-bar">
-            <div class="health-bar-fill" id="healthBarFill"></div>
-            <div class="health-bar-text" id="healthBarText">100%</div>
-          </div>
-        </div>
-      </div>
-      
-      <!-- 바텀바 컨트롤 섹션 -->
-      <div class="bottom-bar-controls">
-        <button class="control-btn btn-primary" id="startBtn">게임 시작</button>
-        <button class="control-btn hint-btn" id="hintBtn" disabled>💡 힌트</button>
-      </div>
-    </div> <!-- bottom-bar 종료 -->
-          
+    </div>
+    
+    <div class="bottom-bar-controls">
+      <button class="control-btn btn-primary" id="startBtn">게임 시작</button>
+      <button class="control-btn hint-btn" id="hintBtn" disabled>💡 힘트</button>
+    </div>
+  </div>
+  
             <!-- JavaScript 모듈들 -->
   <!-- Supabase 클라이언트 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -234,6 +198,9 @@
   <script src="assets/js/orientation-controller.js"></script>
   <script src="assets/js/heart-system.js"></script>
   <script src="assets/js/health-bar-system.js"></script>
+  
+  <!-- Figma 통합 시스템 -->
+  <script src="assets/js/figma-integration.js"></script>
   <script src="assets/js/coordinate-utils.js"></script>
   <script src="assets/js/api-client.js"></script>
   <script src="assets/js/game-logic.js"></script>

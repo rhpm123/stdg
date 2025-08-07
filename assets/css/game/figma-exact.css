@@ -1,0 +1,414 @@
+/* ============================================
+   Figma 디자인 완전 복제 CSS
+   📱🔄 Game Play - desktop (607x282px)
+   ============================================ */
+
+:root {
+  /* === Figma 정확한 치수 === */
+  --figma-frame-width: 607px;
+  --figma-frame-height: 282px;
+  --figma-header-height: 27.95px;
+  --figma-main-width: 605.72px;
+  --figma-main-height: 250.10px;
+  --figma-image-section-width: 280.74px;
+  --figma-sidebar-width: 37.14px;
+  
+  /* === Figma 정확한 색상 === */
+  --figma-bg-main: #f2f2f2;
+  --figma-header-bg: #667eea;
+  --figma-main-bg: #ffffff;
+  --figma-image-section-bg: #f5f5f5;
+  --figma-image-section-border: #e6e6e6;
+  --figma-image-container-bg: #d9d9d9;
+  --figma-sidebar-bg: #fafafa;
+  --figma-sidebar-border: #e6e6e6;
+  --figma-button-green: #27ae60;
+  --figma-button-yellow: #ffc107;
+  --figma-button-blue: #3366cc;
+  --figma-button-blue-border: #1a4db2;
+  --figma-health-bar: #00ff88;
+  --figma-avatar-bg: #4caf50;
+  --figma-text-white: #ffffff;
+  --figma-text-dark: #333333;
+  --figma-text-red: #ff3333;
+  
+  /* === Figma 폰트 크기 === */
+  --figma-title-size: 17.74px;
+  --figma-stat-size: 13.96px;
+  --figma-username-size: 11.96px;
+  --figma-progress-size: 17.42px;
+  --figma-button-size: 10.89px;
+  --figma-hearts-size: 21.77px;
+  
+  /* === Figma 코너 라디우스 === */
+  --figma-radius-large: 11.96px;
+  --figma-radius-medium: 7.98px;
+  --figma-radius-small: 3px;
+  --figma-avatar-radius: 13.96px;
+  --figma-button-radius-large: 19.60px;
+  --figma-button-radius-medium: 17.95px;
+}
+
+/* ============================================
+   Figma 메인 프레임 레이아웃
+   ============================================ */
+
+.figma-game-container {
+  width: var(--figma-frame-width);
+  height: var(--figma-frame-height);
+  background-color: var(--figma-bg-main);
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   Figma 헤더 (27.95px 높이)
+   ============================================ */
+
+.figma-header {
+  width: 100%;
+  height: var(--figma-header-height);
+  background-color: var(--figma-header-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  position: relative;
+}
+
+.figma-header-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+/* === 게임 타이틀 (좌측) === */
+.figma-header-title {
+  padding-left: 15.95px;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.figma-game-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: var(--figma-title-size);
+  color: var(--figma-text-white);
+  margin: 0;
+  line-height: 21.47px;
+  letter-spacing: 0;
+}
+
+/* === 헤더 통계 (중앙) === */
+.figma-header-stats {
+  display: flex;
+  gap: 11.63px;
+  align-items: center;
+  height: 100%;
+}
+
+.figma-stat-frame {
+  display: flex;
+  align-items: center;
+  height: 17px;
+}
+
+.figma-stat-item {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: var(--figma-stat-size);
+  color: var(--figma-text-white);
+  line-height: 16.89px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.figma-stat-item.hearts {
+  color: var(--figma-text-red);
+}
+
+/* === 사용자 정보 (우측) === */
+.figma-header-user {
+  padding-right: 15.95px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+}
+
+.figma-user-avatar {
+  width: 27.92px;
+  height: 27.92px;
+  background-color: var(--figma-avatar-bg);
+  border-radius: var(--figma-avatar-radius);
+}
+
+.figma-username {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: var(--figma-username-size);
+  color: var(--figma-text-white);
+  line-height: 14.48px;
+  letter-spacing: 0;
+}
+
+/* ============================================
+   Figma 메인 게임 영역 (605.72x250.10px)
+   ============================================ */
+
+.figma-main-game-area {
+  width: var(--figma-main-width);
+  height: var(--figma-main-height);
+  background-color: var(--figma-main-bg);
+  display: flex;
+  gap: 0;
+  position: relative;
+  margin: 0 auto;
+}
+
+/* === 원본 이미지 섹션 === */
+.figma-original-section {
+  width: var(--figma-image-section-width);
+  height: 100%;
+  background-color: var(--figma-image-section-bg);
+  border: 1px solid var(--figma-image-section-border);
+  border-radius: var(--figma-radius-large);
+  padding: 10.03px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.figma-original-container {
+  width: 100%;
+  flex: 1;
+  background-color: var(--figma-image-container-bg);
+  border-radius: var(--figma-radius-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === 수정된 이미지 섹션 === */
+.figma-modified-section {
+  width: var(--figma-image-section-width);
+  height: 100%;
+  background-color: var(--figma-image-section-bg);
+  border: 1px solid var(--figma-image-section-border);
+  border-radius: var(--figma-radius-large);
+  padding: 10.03px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.figma-modified-container {
+  width: 100%;
+  flex: 1;
+  background-color: var(--figma-image-container-bg);
+  border-radius: var(--figma-radius-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === 오른쪽 사이드바 === */
+.figma-right-sidebar {
+  width: var(--figma-sidebar-width);
+  height: 100%;
+  background-color: var(--figma-sidebar-bg);
+  border: 1px solid var(--figma-sidebar-border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   Figma 사이드바 컴포넌트들
+   ============================================ */
+
+/* === 하트 프레임 === */
+.figma-hearts-frame {
+  width: 100%;
+  height: 45.66px;
+  background-color: var(--figma-text-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px;
+  box-sizing: border-box;
+}
+
+.figma-hearts-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: var(--figma-hearts-size);
+  color: var(--figma-text-red);
+  text-align: center;
+  letter-spacing: -2.18px;
+  line-height: 16px;
+}
+
+/* === 진행 상황 섹션 === */
+.figma-progress-section {
+  width: 100%;
+  height: 22.92px;
+  background-color: var(--figma-text-white);
+  border: 1px solid var(--figma-image-section-border);
+  border-radius: 8.71px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px;
+  box-sizing: border-box;
+}
+
+.figma-progress-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: var(--figma-progress-size);
+  color: var(--figma-text-dark);
+  text-align: center;
+  line-height: 21.09px;
+  letter-spacing: 0;
+}
+
+/* === 체력 섹션 === */
+.figma-health-section {
+  width: 100%;
+  height: 78.58px;
+  background-color: var(--figma-text-white);
+  border: 1px solid var(--figma-image-section-border);
+  border-radius: var(--figma-radius-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px;
+  box-sizing: border-box;
+}
+
+.figma-health-bar {
+  width: 15.14px;
+  height: 76.56px;
+  background-color: var(--figma-health-bar);
+  border-radius: var(--figma-radius-small);
+}
+
+/* === 컨트롤 버튼들 === */
+.figma-controls-section {
+  width: 100%;
+  flex: 1;
+  background-color: var(--figma-text-white);
+  border: 1px solid var(--figma-image-section-border);
+  border-radius: var(--figma-radius-medium);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 1px;
+  box-sizing: border-box;
+}
+
+.figma-control-button {
+  width: 100%;
+  height: 24.92px;
+  border-radius: var(--figma-button-radius-large);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: var(--figma-button-size);
+  color: var(--figma-text-white);
+  line-height: 13.18px;
+  letter-spacing: 0;
+}
+
+.figma-control-button.start {
+  background-color: var(--figma-button-green);
+}
+
+.figma-control-button.hint {
+  background-color: var(--figma-button-yellow);
+}
+
+.figma-control-button.full {
+  background-color: var(--figma-button-blue);
+  border: 1px solid var(--figma-button-blue-border);
+  border-radius: var(--figma-button-radius-medium);
+  font-weight: 700;
+  font-size: 8.97px;
+  line-height: 10.86px;
+}
+
+/* ============================================
+   반응형 오토레이아웃 구현
+   ============================================ */
+
+/* 화면 너비에 따른 비례 확대/축소 */
+@media (max-width: 800px) {
+  .figma-game-container {
+    transform: scale(0.8);
+    transform-origin: center top;
+  }
+}
+
+@media (max-width: 600px) {
+  .figma-game-container {
+    transform: scale(0.6);
+    transform-origin: center top;
+  }
+}
+
+@media (min-width: 1200px) {
+  .figma-game-container {
+    transform: scale(1.2);
+    transform-origin: center top;
+  }
+}
+
+/* 이미지 섹션 내부 이미지 스타일 */
+.figma-original-container img,
+.figma-modified-container img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: var(--figma-radius-medium);
+}
+
+/* ============================================
+   인터랙션 및 호버 효과
+   ============================================ */
+
+.figma-control-button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  transition: all 0.2s ease;
+}
+
+.figma-control-button:active {
+  transform: translateY(0);
+  transition: all 0.1s ease;
+}
+
+/* 게임 이미지 클릭 가능 영역 */
+.figma-modified-container {
+  cursor: crosshair;
+  position: relative;
+}
+
+.figma-modified-container:hover {
+  background-color: #e6e6e6;
+  transition: background-color 0.2s ease;
+}
