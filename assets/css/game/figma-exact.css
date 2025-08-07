@@ -72,16 +72,19 @@
    ============================================ */
 
 .figma-game-container {
-  /* 화면을 꽉 채우는 반응형 설정 */
-  width: 100vw;
-  height: calc(100vw / 2.17);
-  max-height: 100vh;
-  background-color: var(--figma-bg-main);
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  overflow: hidden;
+  /* 화면을 꽉 채우는 반응형 설정 (!important로 강제 적용) */
+  width: 100vw !important;
+  height: calc(100vw / 2.17) !important;
+  max-height: 100vh !important;
+  background-color: var(--figma-bg-main) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
 /* ============================================
