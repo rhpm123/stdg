@@ -37,8 +37,26 @@
   --figma-stat-size: 13.96px;
   --figma-username-size: 11.96px;
   --figma-progress-size: 17.42px;
-  --figma-button-size: 10.89px;
+  --figma-button-play-size: 10.89px;
+  --figma-button-hint-size: 9.97px;
+  --figma-button-full-size: 8.97px;
   --figma-hearts-size: 21.77px;
+  
+  /* === Figma 사이드바 정확한 치수 === */
+  --figma-sidebar-exact-width: 40.53px;
+  --figma-sidebar-exact-height: 346.72px;
+  --figma-hearts-frame-width: 35.55px;
+  --figma-hearts-frame-height: 45.75px;
+  --figma-progress-section-width: 37.05px;
+  --figma-progress-section-height: 23.20px;
+  --figma-health-section-width: 28.37px;
+  --figma-health-section-height: 132.18px;
+  --figma-health-bar-width: 16.43px;
+  --figma-health-bar-height: 130.12px;
+  --figma-control-buttons-width: 35.16px;
+  --figma-control-buttons-height: 136.20px;
+  --figma-single-button-width: 32.14px;
+  --figma-single-button-height: 42.84px;
   
   /* === Figma 코너 라디우스 === */
   --figma-radius-large: 11.96px;
@@ -47,7 +65,7 @@
   --figma-avatar-radius: 13.96px;
   --figma-button-radius-large: 19.60px;
   --figma-button-radius-medium: 17.95px;
-}
+  --figma-progress-radius: 8.71px;
 
 /* ============================================
    Figma 메인 프레임 레이아웃
@@ -220,33 +238,35 @@
   justify-content: center;
 }
 
-/* === 오른쪽 사이드바 === */
+/* === 오른쪽 사이드바 (정확한 Figma 설정) === */
 .figma-right-sidebar {
-  width: var(--figma-sidebar-width);
-  height: 100%;
+  width: var(--figma-sidebar-exact-width);
+  height: var(--figma-sidebar-exact-height);
   background-color: var(--figma-sidebar-bg);
   border: 1px solid var(--figma-sidebar-border);
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 2px;
+  gap: 1.5px;
+  padding: 0;
   box-sizing: border-box;
+  position: relative;
 }
 
 /* ============================================
    Figma 사이드바 컴포넌트들
    ============================================ */
-
-/* === 하트 프레임 === */
+/* === 하트 프레임 (정확한 Figma 설정) === */
 .figma-hearts-frame {
-  width: 100%;
-  height: 45.66px;
+  width: var(--figma-hearts-frame-width);
+  height: var(--figma-hearts-frame-height);
   background-color: var(--figma-text-white);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1px;
+  padding: 0;
   box-sizing: border-box;
+  margin: 0 auto;
+  margin-top: 1px;
 }
 
 .figma-hearts-text {
@@ -259,18 +279,20 @@
   line-height: 16px;
 }
 
-/* === 진행 상황 섹션 === */
+/* === 진행 상황 섹션 (정확한 Figma 설정) === */
 .figma-progress-section {
-  width: 100%;
-  height: 22.92px;
+  width: var(--figma-progress-section-width);
+  height: var(--figma-progress-section-height);
   background-color: var(--figma-text-white);
   border: 1px solid var(--figma-image-section-border);
-  border-radius: 8.71px;
+  border-radius: var(--figma-progress-radius);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1px;
+  padding: 0;
   box-sizing: border-box;
+  margin: 0 auto;
+  margin-top: 2px;
 }
 
 .figma-progress-text {
@@ -280,67 +302,73 @@
   color: var(--figma-text-dark);
   text-align: center;
   line-height: 21.09px;
-  letter-spacing: 0;
 }
-
-/* === 체력 섹션 === */
+/* === 체력 섹션 (정확한 Figma 설정) === */
 .figma-health-section {
-  width: 100%;
-  height: 78.58px;
+  width: var(--figma-health-section-width);
+  height: var(--figma-health-section-height);
   background-color: var(--figma-text-white);
   border: 1px solid var(--figma-image-section-border);
   border-radius: var(--figma-radius-medium);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1px;
+  padding: 0;
   box-sizing: border-box;
+  margin: 0 auto;
+  margin-top: 2px;
+  position: relative;
 }
 
 .figma-health-bar {
-  width: 15.14px;
-  height: 76.56px;
+  width: var(--figma-health-bar-width);
+  height: var(--figma-health-bar-height);
   background-color: var(--figma-health-bar);
   border-radius: var(--figma-radius-small);
 }
-
-/* === 컨트롤 버튼들 === */
+/* === 컨트롤 버튼들 (정확한 Figma 설정) === */
 .figma-controls-section {
-  width: 100%;
-  flex: 1;
+  width: var(--figma-control-buttons-width);
+  height: var(--figma-control-buttons-height);
   background-color: var(--figma-text-white);
   border: 1px solid var(--figma-image-section-border);
   border-radius: var(--figma-radius-medium);
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  padding: 1px;
+  gap: 1.5px;
+  padding: 0;
   box-sizing: border-box;
+  margin: 0 auto;
+  margin-top: 2px;
 }
 
 .figma-control-button {
-  width: 100%;
-  height: 24.92px;
-  border-radius: var(--figma-button-radius-large);
+  width: var(--figma-single-button-width);
+  height: var(--figma-single-button-height);
   border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   font-family: 'Inter', sans-serif;
-  font-weight: 600;
-  font-size: var(--figma-button-size);
   color: var(--figma-text-white);
-  line-height: 13.18px;
-  letter-spacing: 0;
+  margin: 0 auto;
 }
 
 .figma-control-button.start {
   background-color: var(--figma-button-green);
+  border-radius: var(--figma-button-radius-large);
+  font-weight: 600;
+  font-size: var(--figma-button-play-size);
+  line-height: 13.18px;
 }
 
 .figma-control-button.hint {
   background-color: var(--figma-button-yellow);
+  border-radius: var(--figma-button-radius-medium);
+  font-weight: 600;
+  font-size: var(--figma-button-hint-size);
+  line-height: 12.07px;
 }
 
 .figma-control-button.full {
@@ -348,7 +376,7 @@
   border: 1px solid var(--figma-button-blue-border);
   border-radius: var(--figma-button-radius-medium);
   font-weight: 700;
-  font-size: 8.97px;
+  font-size: var(--figma-button-full-size);
   line-height: 10.86px;
 }
 
