@@ -62,3 +62,43 @@ html, body {
     transform: none !important;
   }
 }
+
+/* ============================================
+   진짜 전체화면 모드 스타일
+   ============================================ */
+
+/* 전체화면 모드일 때 추가 스타일 */
+.figma-game-container.fullscreen-active {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-height: none !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  z-index: 9999 !important;
+  background: var(--figma-bg-main) !important;
+}
+
+/* 전체화면에서 스크롤바 완전 제거 */
+.fullscreen-active * {
+  overflow: hidden !important;
+}
+
+/* F11 전체화면 모드 지원 */
+:fullscreen .figma-game-container,
+:-webkit-full-screen .figma-game-container,
+:-moz-full-screen .figma-game-container,
+:-ms-fullscreen .figma-game-container {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 전체화면 버튼 강조 */
+.figma-control-button.full:hover {
+  background-color: #2952a3 !important;
+  transform: scale(1.05) !important;
+  transition: all 0.2s ease !important;
+}

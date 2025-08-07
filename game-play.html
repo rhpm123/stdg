@@ -979,6 +979,20 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     </script>
     
+    <!-- 전체화면 관리 시스템 -->
+    <script src="assets/js/fullscreen-manager.js"></script>
+    
+    <script>
+    // 페이지 로드 완료 후 메시지 표시
+    window.addEventListener('load', () => {
+        console.log('🎮 게임 페이지 로드 완료 - FULL 버튼을 클릭하면 전체화면 모드!');
+        
+        // 전체화면 지원 여부 체크
+        if (!window.fullscreenManager?.checkFullscreenSupport()) {
+            console.warn('당신의 브라우저는 전체화면 API를 지원하지 않습니다. F11 키를 사용해주세요.');
+        }
+    });
+    </script>
     
     </body>
     </html>
