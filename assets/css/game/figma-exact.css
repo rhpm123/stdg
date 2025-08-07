@@ -1,17 +1,17 @@
 /* ============================================
    Figma 디자인 완전 복제 CSS
-   📱🔄 Game Play - desktop (607x282px)
+   📱🔄 iPhone16 가로모드 (852×393px)
    ============================================ */
 
 :root {
-  /* === Figma 정확한 치수 === */
-  --figma-frame-width: 607px;
-  --figma-frame-height: 282px;
-  --figma-header-height: 27.95px;
-  --figma-main-width: 605.72px;
-  --figma-main-height: 250.10px;
-  --figma-image-section-width: 280.74px;
-  --figma-sidebar-width: 37.14px;
+  /* === 아이폰16 가로모드 치수 (852×393px) === */
+  --figma-frame-width: 852px;
+  --figma-frame-height: 393px;
+  --figma-header-height: 39px;
+  --figma-main-width: 840px;
+  --figma-main-height: 354px;
+  --figma-image-section-width: 394px;
+  --figma-sidebar-width: 52px;
   
   /* === Figma 정확한 색상 === */
   --figma-bg-main: #f2f2f2;
@@ -356,22 +356,29 @@
    반응형 오토레이아웃 구현
    ============================================ */
 
-/* 화면 너비에 따른 비례 확대/축소 */
-@media (max-width: 800px) {
+/* 아이폰16 가로모드 (852px) 기준 반응형 스케일링 */
+@media (max-width: 1000px) {
   .figma-game-container {
     transform: scale(0.8);
     transform-origin: center top;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 750px) {
   .figma-game-container {
     transform: scale(0.6);
     transform-origin: center top;
   }
 }
 
-@media (min-width: 1200px) {
+@media (max-width: 500px) {
+  .figma-game-container {
+    transform: scale(0.5);
+    transform-origin: center top;
+  }
+}
+
+@media (min-width: 1400px) {
   .figma-game-container {
     transform: scale(1.2);
     transform-origin: center top;
