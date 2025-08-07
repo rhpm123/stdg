@@ -1,0 +1,64 @@
+/* ============================================
+   화면 꽉 차게 표시를 위한 추가 CSS
+   ============================================ */
+
+/* 기본 리셋 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+/* 메인 게임 컨테이너를 화면 꽉 차게 표시 */
+.figma-game-container {
+  /* 고정 크기 대신 화면에 맞게 표시 */
+  width: 100vw !important;
+  height: calc(100vw / 2.17) !important; /* 아이폰16 비율 852:393 */
+  max-height: 100vh !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+/* 화면이 너무 세로로 길 경우 높이 기준으로 조정 */
+@media (max-aspect-ratio: 2.17/1) {
+  .figma-game-container {
+    width: calc(100vh * 2.17) !important;
+    height: 100vh !important;
+    margin: 0 auto !important;
+  }
+}
+
+/* 기존 transform 스케일링 무효화 */
+@media (max-width: 1000px) {
+  .figma-game-container {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 750px) {
+  .figma-game-container {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 500px) {
+  .figma-game-container {
+    transform: none !important;
+  }
+}
+
+@media (min-width: 1400px) {
+  .figma-game-container {
+    transform: none !important;
+  }
+}
