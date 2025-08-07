@@ -187,26 +187,30 @@
    ============================================ */
 
 .figma-main-game-area {
-  width: var(--figma-main-width);
-  height: var(--figma-main-height);
-  background-color: var(--figma-main-bg);
-  display: flex;
-  gap: 0;
-  position: relative;
-  margin: 0 auto;
+  /* 부모 컨테이너를 꽉 채우도록 수정 */
+  width: 100% !important;
+  height: 100% !important;
+  flex: 1 !important;
+  background-color: var(--figma-main-bg) !important;
+  display: flex !important;
+  gap: 0 !important;
+  position: relative !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 /* === 원본 이미지 섹션 === */
 .figma-original-section {
-  width: var(--figma-image-section-width);
-  height: 100%;
-  background-color: var(--figma-image-section-bg);
-  border: 1px solid var(--figma-image-section-border);
-  border-radius: var(--figma-radius-large);
-  padding: 10.03px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
+  /* flex로 부모를 채우도록 수정 */
+  flex: 1 !important;
+  height: 100% !important;
+  background-color: var(--figma-image-section-bg) !important;
+  border: 1px solid var(--figma-image-section-border) !important;
+  border-radius: var(--figma-radius-large) !important;
+  padding: 10.03px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
 }
 
 .figma-original-container {
@@ -221,15 +225,16 @@
 
 /* === 수정된 이미지 섹션 === */
 .figma-modified-section {
-  width: var(--figma-image-section-width);
-  height: 100%;
-  background-color: var(--figma-image-section-bg);
-  border: 1px solid var(--figma-image-section-border);
-  border-radius: var(--figma-radius-large);
-  padding: 10.03px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
+  /* flex로 부모를 채우도록 수정 */
+  flex: 1 !important;
+  height: 100% !important;
+  background-color: var(--figma-image-section-bg) !important;
+  border: 1px solid var(--figma-image-section-border) !important;
+  border-radius: var(--figma-radius-large) !important;
+  padding: 10.03px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
 }
 
 .figma-modified-container {
@@ -244,16 +249,18 @@
 
 /* === 오른쪽 사이드바 (정확한 Figma 설정) === */
 .figma-right-sidebar {
-  width: var(--figma-sidebar-exact-width);
-  height: var(--figma-sidebar-exact-height);
-  background-color: var(--figma-sidebar-bg);
-  border: 1px solid var(--figma-sidebar-border);
-  display: flex;
-  flex-direction: column;
-  gap: 1.5px;
-  padding: 0;
-  box-sizing: border-box;
-  position: relative;
+  /* 부모에 맞춰 유연하게 조정 */
+  width: 52px !important;
+  height: 100% !important;
+  flex: 0 0 52px !important;
+  background-color: var(--figma-sidebar-bg) !important;
+  border: 1px solid var(--figma-sidebar-border) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.5px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  position: relative !important;
 }
 
 /* ============================================
