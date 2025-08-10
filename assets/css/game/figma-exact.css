@@ -138,6 +138,56 @@
   height: 100%;
 }
 
+/* === 새로운 컸테이너 요소들 === */
+.figma-header-stats-container {
+  display: flex;
+  background-color: var(--figma-header-stats-bg);
+  border-radius: var(--figma-radius-medium);
+  padding: 4px 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.figma-header-user-container {
+  display: flex;
+  background-color: var(--figma-header-stats-bg);
+  border-radius: var(--figma-radius-medium);
+  padding: 4px 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.figma-hearts-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.figma-progress-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === 하트 요소 분리 스타일 === */
+.heart-icon {
+  display: inline;
+  font-size: inherit;
+  color: inherit;
+}
+
+.heart-count {
+  display: inline;
+  font-size: inherit;
+  color: inherit;
+  margin-left: 2px;
+  font-weight: 600;
+}
+
 .figma-stat-frame {
   display: flex;
   align-items: center;
@@ -409,6 +459,146 @@
   .figma-game-container {
     min-width: 400px;
     overflow-x: auto;
+  }
+}
+
+/* 태블릿 화면 (768px - 1024px) */
+@media (max-width: 1024px) and (min-width: 768px) {
+  .figma-game-container {
+    width: 95vw !important;
+    height: calc(95vw / 2.17) !important;
+    max-height: 90vh !important;
+  }
+  
+  .figma-header-stats-container,
+  .figma-header-user-container {
+    background-color: rgba(0, 0, 0, 0.8) !important;
+    border-radius: 6px !important;
+    padding: 4px 8px !important;
+  }
+  
+  .figma-stat-item {
+    font-size: calc(var(--figma-stat-size) * 0.9) !important;
+  }
+  
+  .figma-right-sidebar {
+    width: 42px !important;
+    flex: 0 0 42px !important;
+  }
+}
+
+/* 모바일 화면 (480px - 768px) */
+@media (max-width: 768px) and (min-width: 480px) {
+  .figma-game-container {
+    width: 98vw !important;
+    height: calc(98vw / 2.17) !important;
+    max-height: 85vh !important;
+  }
+  
+  .figma-header {
+    height: calc(var(--figma-header-height) * 0.8) !important;
+    padding: 2px 8px !important;
+  }
+  
+  .figma-game-title {
+    font-size: calc(var(--figma-title-size) * 0.85) !important;
+  }
+  
+  .figma-stat-item {
+    font-size: calc(var(--figma-stat-size) * 0.8) !important;
+  }
+  
+  .figma-username {
+    font-size: calc(var(--figma-username-size) * 0.85) !important;
+  }
+  
+  .figma-right-sidebar {
+    width: 36px !important;
+    flex: 0 0 36px !important;
+  }
+  
+  .figma-hearts-text {
+    font-size: 10px !important;
+  }
+  
+  .figma-progress-text {
+    font-size: calc(var(--figma-progress-size) * 0.8) !important;
+  }
+  
+  .figma-control-button {
+    width: 28px !important;
+    height: 30px !important;
+    font-size: 8px !important;
+  }
+}
+
+/* 소형 모바일 화면 (400px - 480px) */
+@media (max-width: 480px) and (min-width: 400px) {
+  .figma-game-container {
+    width: 100vw !important;
+    height: calc(100vw / 2.17) !important;
+    max-height: 80vh !important;
+  }
+  
+  .figma-header {
+    height: calc(var(--figma-header-height) * 0.7) !important;
+    padding: 1px 4px !important;
+  }
+  
+  .figma-game-title {
+    font-size: calc(var(--figma-title-size) * 0.7) !important;
+  }
+  
+  .figma-stat-item {
+    font-size: calc(var(--figma-stat-size) * 0.7) !important;
+    padding: 2px 4px !important;
+  }
+  
+  .figma-username {
+    font-size: calc(var(--figma-username-size) * 0.7) !important;
+  }
+  
+  .figma-user-avatar {
+    width: calc(var(--figma-avatar-radius) * 0.8) !important;
+    height: calc(var(--figma-avatar-radius) * 0.8) !important;
+  }
+  
+  .figma-right-sidebar {
+    width: 32px !important;
+    flex: 0 0 32px !important;
+  }
+  
+  .figma-hearts-text {
+    font-size: 8px !important;
+    padding: 1px 2px !important;
+  }
+  
+  .figma-progress-text {
+    font-size: calc(var(--figma-progress-size) * 0.7) !important;
+  }
+  
+  .figma-control-button {
+    width: 25px !important;
+    height: 26px !important;
+    font-size: 7px !important;
+    margin-bottom: 2px !important;
+  }
+}
+
+/* 대형 데스크톱 (1440px 이상) */
+@media (min-width: 1440px) {
+  .figma-game-container {
+    width: 85vw !important;
+    height: calc(85vw / 2.17) !important;
+    max-height: 95vh !important;
+  }
+  
+  .figma-header-stats-container,
+  .figma-header-user-container {
+    background-color: rgba(0, 0, 0, 0.9) !important;
+    border-radius: 8px !important;
+    padding: 6px 12px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
   }
 }
 
