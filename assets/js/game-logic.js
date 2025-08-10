@@ -587,6 +587,10 @@ function resumeGame() {
      console.log('✅ 체력바 시스템 리셋 및 재초기화 완료');
    }
    
+   // 타이머 표시 초기화
+   updateTimerDisplay();
+   console.log('⏰ 타이머 표시 초기화 완료');
+   
    updateUI();
    showMessage('게임이 리셋되었습니다.', 'success');
    console.log('🔄 게임 리셋');
@@ -600,36 +604,65 @@ function startTimer() {
     clearInterval(gameState.timerInterval);
   }
   
+  // 타이머 초기 표시 (게임 시작 시 00:00으로 시작)
+  updateTimerDisplay();
+  
   gameState.timerInterval = setInterval(() => {
     if (gameState.isGameActive && !gameState.isPaused) {
       updateElapsedTime();
       updateTimerDisplay();
     }
   }, 1000);
+  
+  console.log('⏰ 타이머 시작됨');
 }
 
 /**
  * 타이머 표시 업데이트
  */
 function updateTimerDisplay() {
+  // 경과 시간 계산 (MM:SS 형식)
+  const minutes = Math.floor(gameState.elapsedTime / 60000);
+  const seconds = Math.floor((gameState.elapsedTime % 60000) / 1000);
+  const timeText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+  
+  // 남은 시간 계산 (경고 표시용)
+  const remainingTime = Math.max(0, gameState.timeLimit - gameState.elapsedTime);
+  const isWarning = remainingTime <= gameState.timeWarningThreshold;
+  
+  // 기존 타이머 요소 업데이트 (호환성)
   const timerEl = document.getElementById('timer');
   if (timerEl) {
-    const remainingTime = Math.max(0, gameState.timeLimit - gameState.elapsedTime);
-    const minutes = Math.floor(remainingTime / 60000);
-    const seconds = Math.floor((remainingTime % 60000) / 1000);
+    timerEl.textContent = timeText;
     
-    const timeText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-    
-    // 시간이 30초 이하로 남았을 때 경고 색상
-    if (remainingTime <= gameState.timeWarningThreshold) {
+    // 경고 색상 적용
+    if (isWarning) {
       timerEl.style.color = '#e74c3c';
       timerEl.style.fontWeight = 'bold';
     } else {
       timerEl.style.color = '';
       timerEl.style.fontWeight = '';
     }
+  }
+  
+  // Figma 헤더 타이머 업데이트
+  const figmaHeaderTimer = document.getElementById('figmaHeaderTimer');
+  if (figmaHeaderTimer) {
+    figmaHeaderTimer.textContent = `⏰ ${timeText}`;
     
-    timerEl.textContent = timeText;
+    // 경고 색상 적용
+    if (isWarning) {
+      figmaHeaderTimer.style.color = '#e74c3c';
+      figmaHeaderTimer.style.fontWeight = 'bold';
+      figmaHeaderTimer.classList.add('timer-warning');
+    } else {
+      figmaHeaderTimer.style.color = '';
+      figmaHeaderTimer.style.fontWeight = '';
+      figmaHeaderTimer.classList.remove('timer-warning');
+    }
+    
+    console.log(`⏰ Figma 타이머 업데이트: ${timeText} (경고: ${isWarning})`);
+  }
     
     // ✅ 사이드바 타이머 동기화 (새로 추가된 로직)
     if (window.layoutManager && typeof window.layoutManager.syncToSidebar === 'function') {

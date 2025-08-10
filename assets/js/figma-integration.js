@@ -388,7 +388,8 @@ class FigmaGameIntegration {
         if (figmaId === 'figmaHeaderScore') {
           figmaEl.textContent = `🏆 ${originalText}`;
         } else if (figmaId === 'figmaHeaderTimer') {
-          figmaEl.textContent = `⏰ ${originalText}`;
+          // 타이머는 updateTimerDisplay()에서 직접 처리하므로 게임 상태 확인만
+          this.syncTimerState(figmaEl);
         } else if (figmaId === 'figmaHeaderHearts') {
           figmaEl.textContent = `❤️ ${originalText}`;
         } else if (figmaId === 'figmaProgressText') {
@@ -402,6 +403,37 @@ class FigmaGameIntegration {
         }
       }
     });
+  }
+  
+  /**
+   * 타이머 상태 동기화
+   */
+  syncTimerState(figmaTimerEl) {
+    if (!figmaTimerEl || typeof gameState === 'undefined') return;
+    
+    // 게임이 시작되지 않았으면 00:00으로 초기화
+    if (!gameState.isGameActive && gameState.elapsedTime === 0) {
+      figmaTimerEl.textContent = '⏰ 00:00';
+      figmaTimerEl.style.color = '';
+      figmaTimerEl.style.fontWeight = '';
+      figmaTimerEl.classList.remove('timer-warning');
+      return;
+    }
+    
+    // 게임이 일시정지되었으면 시각적 표시
+    if (gameState.isPaused) {
+      figmaTimerEl.classList.add('timer-paused');
+    } else {
+      figmaTimerEl.classList.remove('timer-paused');
+    }
+    
+    // updateTimerDisplay()가 호출되지 않을 경우를 위한 백업 업데이트
+    if (gameState.isGameActive && figmaTimerEl.textContent === '⏰ 00:00') {
+      const minutes = Math.floor(gameState.elapsedTime / 60000);
+      const seconds = Math.floor((gameState.elapsedTime % 60000) / 1000);
+      const timeText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      figmaTimerEl.textContent = `⏰ ${timeText}`;
+    }
   }
   
   /**

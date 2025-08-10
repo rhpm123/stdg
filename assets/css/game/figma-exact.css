@@ -735,6 +735,29 @@
   }
 }
 
+/* 타이머 경고 및 상태 스타일 */
+.figma-stat-item.timer-warning {
+  color: #e74c3c !important;
+  font-weight: bold !important;
+  animation: timer-warning 1s infinite alternate !important;
+}
+
+.figma-stat-item.timer-paused {
+  opacity: 0.6 !important;
+  text-decoration: line-through !important;
+}
+
+@keyframes timer-warning {
+  0% { 
+    color: #e74c3c; 
+    text-shadow: 0 0 5px rgba(231, 76, 60, 0.3);
+  }
+  100% { 
+    color: #c0392b; 
+    text-shadow: 0 0 10px rgba(231, 76, 60, 0.6);
+  }
+}
+
 /* ============================================
    인터랙션 및 호버 효과
    ============================================ */
