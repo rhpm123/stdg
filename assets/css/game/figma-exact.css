@@ -50,7 +50,7 @@
   --figma-hearts-frame-height: 47.326px;
   --figma-progress-section-width: 38.117px;
   --figma-progress-section-height: 21.588px;
-  --figma-health-section-width: 28.37px;
+  --figma-health-section-width: 25.144px;
   --figma-health-section-height: 132.18px;
   --figma-health-bar-width: 16.43px;
   --figma-health-bar-height: 130.12px;
@@ -373,9 +373,12 @@
   border: 1px solid var(--figma-image-section-border);
   border-radius: var(--figma-radius-medium);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0;
+  padding: 0.931px;
+  gap: 4.656px;
+  flex: 1 0 0;
   box-sizing: border-box;
   margin: 0 auto;
   margin-top: 2px;
