@@ -20,10 +20,14 @@ class FigmaGameIntegration {
         'figmaFullBtn': 'sidebarFullscreenBtn'
       },
       
-      // 이미지 컨테이너 매핑
+      // 컸테이너 매핑
       containers: {
         'figmaOriginalContainer': 'originalContainer',
-        'figmaModifiedContainer': 'modifiedContainer'
+        'figmaModifiedContainer': 'modifiedContainer',
+        'figmaHeaderStatsContainer': 'headerStatsContainer',
+        'figmaHeaderUserContainer': 'headerUserContainer',
+        'figmaHeartsContainer': 'heartsContainer',
+        'figmaProgressContainer': 'progressContainer'
       },
       
       // 통계 표시 매핑
@@ -33,8 +37,14 @@ class FigmaGameIntegration {
         'figmaHeaderHearts': 'lives',
         'figmaProgressText': 'found',
         'figmaHeartsText': 'sidebarLives'
+      },
+      
+      // 하트 요소 매핑 (새로운 구조)
+      heartElements: {
+        'heartIcon': 'heartDisplay',
+        'heartCount': 'heartCounter'
       }
-    };
+      };
     
     this.init();
   }
@@ -49,6 +59,7 @@ class FigmaGameIntegration {
       this.setupButtonSynchronization();
       this.setupImageContainerSynchronization();
       this.setupStatsSynchronization();
+      this.setupHeartElementsSynchronization();
       this.setupEventDelegation();
       
       // 주기적 동기화 시작 (1초마다)
@@ -124,6 +135,23 @@ class FigmaGameIntegration {
   setupStatsSynchronization() {
     // 통계 요소들은 주기적 동기화로 처리
     console.log('📊 통계 동기화 설정 완료 (주기적 업데이트)');
+  }
+  
+  /**
+   * 하트 요소 동기화 설정
+   */
+  setupHeartElementsSynchronization() {
+    // 하트 아이콘과 카운트 요소들에 대한 동기화 설정
+    Object.entries(this.elementMap.heartElements).forEach(([figmaClass, originalId]) => {
+      const heartElements = document.querySelectorAll(`.${figmaClass}`);
+      
+      heartElements.forEach((element) => {
+        // 주기적 동기화로 처리될 예정
+        console.log(`❤️ 하트 요소 매핑 설정: ${figmaClass} ↔ ${originalId}`);
+      });
+    });
+    
+    console.log('❤️ 하트 요소 동기화 설정 완료');
   }
   
   /**
