@@ -455,10 +455,78 @@
 }
 
 /* 매우 작은 화면에서 최소 크기 보장 */
-@media (max-width: 400px) {
+@media (max-width: 400px) and (min-width: 381px) {
   .figma-game-container {
-    min-width: 400px;
+    min-width: 380px;
     overflow-x: auto;
+  }
+}
+
+/* 극소형 화면 (380px 이하) - 요소 잘림 방지 */
+@media (max-width: 380px) {
+  .figma-game-container {
+    width: 100vw !important;
+    height: auto !important;
+    min-height: 350px !important;
+    max-height: none !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  
+  /* 헤더 높이 줄이기 */
+  .figma-header {
+    height: 35px !important;
+    padding: 2px 8px !important;
+  }
+  
+  /* 통계 요소 크기 줄이기 */
+  .figma-header-stats-container,
+  .figma-header-user-container {
+    padding: 2px 4px !important;
+    font-size: 10px !important;
+  }
+  
+  .figma-stat-item {
+    font-size: 10px !important;
+  }
+  
+  /* 사이드바 더 좁게 */
+  .figma-right-sidebar {
+    width: 35px !important;
+    flex: 0 0 35px !important;
+  }
+  
+  /* 사이드바 내부 요소 크기 조정 */
+  .figma-hearts-text,
+  .figma-progress-text {
+    font-size: 9px !important;
+    line-height: 1.1 !important;
+  }
+  
+  /* 하트 아이콘과 카운트 분리 요소 */
+  .heart-icon,
+  .heart-count {
+    font-size: 9px !important;
+  }
+  
+  /* 버튼 크기 줄이기 */
+  .figma-start-btn,
+  .figma-hint-btn,
+  .figma-full-btn {
+    width: 30px !important;
+    height: 20px !important;
+    font-size: 8px !important;
+    padding: 2px !important;
+  }
+  
+  /* 버튼 크기 줄이기 */
+  .figma-start-btn,
+  .figma-hint-btn,
+  .figma-full-btn {
+    width: 30px !important;
+    height: 20px !important;
+    font-size: 8px !important;
+    padding: 2px !important;
   }
 }
 
