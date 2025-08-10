@@ -367,7 +367,7 @@
 }
 /* === 체력 섹션 (정확한 Figma 설정) === */
 .figma-health-section {
-  width: var(--figma-health-section-width);
+    width: 100%; /* Fill 설정 */
   height: var(--figma-health-section-height);
   background-color: var(--figma-text-white);
   border: 1px solid var(--figma-image-section-border);
@@ -387,9 +387,10 @@
 
 .figma-health-bar {
   width: var(--figma-health-bar-width);
-  height: var(--figma-health-bar-height);
+  height: 100%; /* Fill 설정 */
   background-color: var(--figma-health-bar);
   border-radius: var(--figma-radius-small);
+  flex: 1; /* 유연한 크기 조정 */
 }
 /* === 컨트롤 버튼들 (정확한 Figma 설정) === */
 .figma-controls-section {
