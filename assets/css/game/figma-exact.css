@@ -833,6 +833,102 @@
   }
 }
 
+/* 정답 처리 및 게임 진행 애니메이션 */
+.score-increased {
+  animation: score-increase 0.8s ease-out !important;
+}
+
+.progress-updated {
+  animation: progress-update 0.6s ease-out !important;
+}
+
+.progress-complete {
+  color: #27ae60 !important;
+  font-weight: bold !important;
+  animation: progress-complete-glow 1s infinite alternate !important;
+}
+
+.progress-high {
+  color: #2980b9 !important;
+  font-weight: bold !important;
+}
+
+.progress-medium {
+  color: #f39c12 !important;
+  font-weight: 600 !important;
+}
+
+.game-completed {
+  animation: game-complete-celebration 2s ease-in-out !important;
+  color: #27ae60 !important;
+}
+
+/* 점수 증가 애니메이션 */
+@keyframes score-increase {
+  0% { 
+    transform: scale(1);
+    color: inherit;
+  }
+  50% { 
+    transform: scale(1.15);
+    color: #27ae60;
+    text-shadow: 0 0 15px rgba(39, 174, 96, 0.8);
+  }
+  100% { 
+    transform: scale(1);
+    color: inherit;
+  }
+}
+
+/* 진행 상황 업데이트 애니메이션 */
+@keyframes progress-update {
+  0% { 
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% { 
+    transform: scale(1.1) rotate(5deg);
+    opacity: 0.8;
+    color: #3498db;
+  }
+  100% { 
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* 진행 상황 완료 글로우 애니메이션 */
+@keyframes progress-complete-glow {
+  0% { 
+    text-shadow: 0 0 5px rgba(39, 174, 96, 0.5);
+    transform: scale(1);
+  }
+  100% { 
+    text-shadow: 0 0 20px rgba(39, 174, 96, 1);
+    transform: scale(1.03);
+  }
+}
+
+/* 게임 완료 축하 애니메이션 */
+@keyframes game-complete-celebration {
+  0%, 100% { 
+    transform: scale(1);
+    text-shadow: 0 0 5px rgba(39, 174, 96, 0.3);
+  }
+  25% { 
+    transform: scale(1.05);
+    text-shadow: 0 0 15px rgba(39, 174, 96, 0.7);
+  }
+  50% { 
+    transform: scale(1.1);
+    text-shadow: 0 0 25px rgba(39, 174, 96, 1);
+  }
+  75% { 
+    transform: scale(1.05);
+    text-shadow: 0 0 15px rgba(39, 174, 96, 0.7);
+  }
+}
+
 /* ============================================
    인터랙션 및 호버 효과
    ============================================ */

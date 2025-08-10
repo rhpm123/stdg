@@ -10,6 +10,7 @@ class FigmaGameIntegration {
   constructor() {
     this.isInitialized = false;
     this.syncInterval = null;
+    this.lastScore = 0; // 점수 변화 감지용
     
     // 요소 매핑 테이블
     this.elementMap = {
@@ -249,7 +250,7 @@ class FigmaGameIntegration {
           if (figmaId === 'figmaModifiedContainer') {
             figmaContainer.addEventListener('click', (e) => {
               console.log('🖱️ Figma 수정 이미지 클릭');
-              this.forwardClickEvent(e, figmaContainer, originalContainer);
+              this.handleFigmaImageClick(e, figmaContainer);
             });
           }
           
@@ -548,7 +549,123 @@ class FigmaGameIntegration {
   }
   
   /**
-   * 클릭 이벤트 전달
+   * Figma 이미지 클릭 처리
+   */
+  handleFigmaImageClick(event, figmaContainer) {
+    try {
+      // 게임 상태 확인
+      if (typeof gameState === 'undefined' || !gameState.isGameActive || gameState.isPaused) {
+        console.log('⚠️ 게임이 비활성화 상태 - 클릭 무시');
+        return;
+      }
+      
+      // 이미지 요소 확인
+      const figmaImg = figmaContainer.querySelector('img');
+      if (!figmaImg) {
+        console.error('❌ Figma 이미지를 찾을 수 없습니다.');
+        return;
+      }
+      
+      // Figma 컨테이너의 좌표 정보 계산
+      const figmaRect = figmaContainer.getBoundingClientRect();
+      const figmaImgRect = figmaImg.getBoundingClientRect();
+      
+      // 클릭 좌표 계산 (이미지 내 상대 좌표)
+      const relativeX = event.clientX - figmaImgRect.left;
+      const relativeY = event.clientY - figmaImgRect.top;
+      
+      console.log('🎯 Figma 클릭 좌표:', {
+        container: { x: event.clientX - figmaRect.left, y: event.clientY - figmaRect.top },
+        image: { x: relativeX, y: relativeY },
+        imageSize: { width: figmaImgRect.width, height: figmaImgRect.height }
+      });
+      
+      // 이미지 영역 내 클릭인지 확인
+      if (relativeX < 0 || relativeY < 0 || relativeX > figmaImgRect.width || relativeY > figmaImgRect.height) {
+        console.log('⚠️ 이미지 외부 클릭 - 무시');
+        return;
+      }
+      
+      // handleImageClick() 함수 호출을 위한 가상 이벤트 생성
+      const syntheticEvent = new MouseEvent('click', {
+        bubbles: true,
+        cancelable: true,
+        clientX: event.clientX,
+        clientY: event.clientY,
+        button: event.button,
+        buttons: event.buttons
+      });
+      
+      // figmaModifiedContainer를 modifiedContainer로 임시 매핑
+      this.createTemporaryMapping(figmaContainer, figmaImg, syntheticEvent);
+      
+    } catch (error) {
+      console.error('❌ Figma 이미지 클릭 처리 실패:', error);
+    }
+  }
+  
+  /**
+   * 임시 매핑 생성 및 handleImageClick 호출
+   */
+  createTemporaryMapping(figmaContainer, figmaImg, syntheticEvent) {
+    // 기존 modifiedContainer와 modifiedImage 백업
+    const originalModifiedContainer = document.getElementById('modifiedContainer');
+    const originalModifiedImage = document.getElementById('modifiedImage');
+    
+    // 임시 ID 설정
+    const tempContainerId = figmaContainer.id + '_temp';
+    const tempImageId = figmaImg.id + '_temp';
+    
+    // figmaContainer에 임시 매핑 ID 추가
+    figmaContainer.setAttribute('data-temp-id', 'modifiedContainer');
+    figmaImg.setAttribute('data-temp-id', 'modifiedImage');
+    
+    // 원본 ID 백업
+    if (originalModifiedContainer) {
+      originalModifiedContainer.setAttribute('data-backup-id', 'modifiedContainer');
+      originalModifiedContainer.id = 'modifiedContainer_backup';
+    }
+    if (originalModifiedImage) {
+      originalModifiedImage.setAttribute('data-backup-id', 'modifiedImage');
+      originalModifiedImage.id = 'modifiedImage_backup';
+    }
+    
+    // figma 요소에 임시 ID 적용
+    figmaContainer.id = 'modifiedContainer';
+    figmaImg.id = 'modifiedImage';
+    
+    try {
+      // handleImageClick 호출
+      if (typeof handleImageClick === 'function') {
+        console.log('🎯 handleImageClick 호출');
+        handleImageClick(syntheticEvent);
+      } else {
+        console.error('❌ handleImageClick 함수를 찾을 수 없습니다.');
+      }
+    } catch (error) {
+      console.error('❌ handleImageClick 호출 실패:', error);
+    } finally {
+      // ID 복원
+      figmaContainer.id = 'figmaModifiedContainer';
+      figmaImg.id = figmaImg.getAttribute('data-original-id') || '';
+      
+      if (originalModifiedContainer) {
+        originalModifiedContainer.id = 'modifiedContainer';
+        originalModifiedContainer.removeAttribute('data-backup-id');
+      }
+      if (originalModifiedImage) {
+        originalModifiedImage.id = 'modifiedImage';
+        originalModifiedImage.removeAttribute('data-backup-id');
+      }
+      
+      // 임시 속성 제거
+      figmaContainer.removeAttribute('data-temp-id');
+      figmaImg.removeAttribute('data-temp-id');
+    }
+  }
+  
+  /**
+   * 클릭 이벤트 전달 (기존 방식 - 호환성 유지)
    */
   forwardClickEvent(figmaEvent, figmaContainer, originalContainer) {
     try {
@@ -604,6 +721,9 @@ class FigmaGameIntegration {
     // 하트 시스템 업데이트 (게임 상태 변경 시)
     this.updateHeartSystemBasedOnGameState();
     
+    // 정답/오답 처리 상태 확인
+    this.checkAnswerEvents();
+    
     // 즉시 동기화 실행
     this.syncAllElements();
   }
@@ -647,6 +767,93 @@ class FigmaGameIntegration {
         this.updateStartButtonState('ready');
       }
     }
+  }
+  
+  /**
+   * 정답/오답 이벤트 확인 및 Figma UI 업데이트
+   */
+  checkAnswerEvents() {
+    if (typeof gameState === 'undefined') return;
+    
+    // 점수 변화 확인 (정답 시 점수 증가)
+    if (gameState.score !== this.lastScore) {
+      if (gameState.score > this.lastScore) {
+        this.handleCorrectAnswerFeedback();
+      }
+      this.lastScore = gameState.score;
+    }
+    
+    // 진행 상황 업데이트 (.figma-progress-text)
+    if (gameState.foundPoints && gameState.answerPoints) {
+      const progressText = `${gameState.foundPoints.length}/${gameState.answerPoints.length}`;
+      const figmaProgressText = document.getElementById('figmaProgressText');
+      if (figmaProgressText) {
+        figmaProgressText.textContent = progressText;
+        
+        // 진행률에 따른 시각적 피드백
+        const progressPercentage = (gameState.foundPoints.length / gameState.answerPoints.length) * 100;
+        if (progressPercentage === 100) {
+          figmaProgressText.classList.add('progress-complete');
+        } else if (progressPercentage >= 75) {
+          figmaProgressText.classList.add('progress-high');
+        } else if (progressPercentage >= 50) {
+          figmaProgressText.classList.add('progress-medium');
+        }
+      }
+    }
+    
+    // 게임 완료 확인
+    if (gameState.foundPoints && gameState.answerPoints && 
+        gameState.foundPoints.length === gameState.answerPoints.length) {
+      this.handleGameCompleteFeedback();
+    }
+  }
+  
+  /**
+   * 정답 피드백 처리
+   */
+  handleCorrectAnswerFeedback() {
+    // 점수 표시 애니메이션
+    const figmaHeaderScore = document.getElementById('figmaHeaderScore');
+    if (figmaHeaderScore) {
+      figmaHeaderScore.classList.add('score-increased');
+      setTimeout(() => {
+        figmaHeaderScore.classList.remove('score-increased');
+      }, 800);
+    }
+    
+    // 진행 상황 애니메이션
+    const figmaProgressText = document.getElementById('figmaProgressText');
+    if (figmaProgressText) {
+      figmaProgressText.classList.add('progress-updated');
+      setTimeout(() => {
+        figmaProgressText.classList.remove('progress-updated');
+      }, 600);
+    }
+    
+    console.log('✅ 정답 처리 - Figma UI 피드백 적용');
+  }
+  
+  /**
+   * 게임 완료 피드백 처리
+   */
+  handleGameCompleteFeedback() {
+    // 게임 시작 버튼 상태 변경
+    this.updateStartButtonState('completed');
+    
+    // 모든 Figma 통계 요소에 완료 스타일 적용
+    const figmaStatItems = document.querySelectorAll('.figma-stat-item');
+    figmaStatItems.forEach(item => {
+      item.classList.add('game-completed');
+    });
+    
+    // 진행 상황에 완료 스타일 적용
+    const figmaProgressText = document.getElementById('figmaProgressText');
+    if (figmaProgressText) {
+      figmaProgressText.classList.add('progress-complete');
+    }
+    
+    console.log('🎉 게임 완료 - Figma UI 완료 스타일 적용');
   }
   
   /**
