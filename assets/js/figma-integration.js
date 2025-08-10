@@ -391,13 +391,13 @@ class FigmaGameIntegration {
           // 타이머는 updateTimerDisplay()에서 직접 처리하므로 게임 상태 확인만
           this.syncTimerState(figmaEl);
         } else if (figmaId === 'figmaHeaderHearts') {
-          figmaEl.textContent = `❤️ ${originalText}`;
+          // 헤더 하트는 HeartSystem에서 직접 처리하므로 상태 확인만
+          this.syncHeartState(figmaEl, 'header');
         } else if (figmaId === 'figmaProgressText') {
           figmaEl.textContent = originalText;
         } else if (figmaId === 'figmaHeartsText') {
-          // 사이드바 하트 표시 (X12 형식으로 유지)
-          const heartCount = originalText.match(/\d+/)?.[0] || '3';
-          figmaEl.textContent = `❤️ X${heartCount}`;
+          // 사이드바 하트는 HeartSystem에서 직접 처리하므로 상태 확인만
+          this.syncHeartState(figmaEl, 'sidebar');
         } else {
           figmaEl.textContent = originalText;
         }
@@ -433,6 +433,51 @@ class FigmaGameIntegration {
       const seconds = Math.floor((gameState.elapsedTime % 60000) / 1000);
       const timeText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
       figmaTimerEl.textContent = `⏰ ${timeText}`;
+    }
+  }
+  
+  /**
+   * 하트 상태 동기화
+   */
+  syncHeartState(figmaHeartEl, location) {
+    if (!figmaHeartEl || typeof window.heartSystem === 'undefined') return;
+    
+    const heartSystem = window.heartSystem;
+    
+    // HeartSystem이 초기화되지 않았으면 초기화
+    if (!heartSystem.initialized) {
+      heartSystem.init();
+    }
+    
+    // 게임이 시작되지 않았으면 초기 상태로 설정
+    if (typeof gameState !== 'undefined' && !gameState.isGameActive && gameState.elapsedTime === 0) {
+      if (location === 'header') {
+        figmaHeartEl.textContent = `❤️ X${heartSystem.maxHearts}`;
+      } else if (location === 'sidebar') {
+        const heartIcon = figmaHeartEl.querySelector('.heart-icon');
+        const heartCount = figmaHeartEl.querySelector('.heart-count');
+        if (heartIcon && heartCount) {
+          heartIcon.textContent = '❤️ ';
+          heartCount.textContent = `X${heartSystem.maxHearts}`;
+        } else {
+          figmaHeartEl.textContent = `❤️ X${heartSystem.maxHearts}`;
+        }
+      }
+      
+      // 초기 상태 스타일 제거
+      figmaHeartEl.classList.remove('hearts-empty', 'heart-decreased');
+      return;
+    }
+    
+    // HeartSystem의 updateUI()가 호출되지 않을 경우를 위한 백업 업데이트
+    const currentText = figmaHeartEl.textContent;
+    const expectedText = `❤️ X${heartSystem.currentHearts}`;
+    
+    if (!currentText.includes(`X${heartSystem.currentHearts}`)) {
+      // HeartSystem의 updateUI 호출로 동기화
+      if (typeof heartSystem.updateUI === 'function') {
+        heartSystem.updateUI();
+      }
     }
   }
   
@@ -556,8 +601,31 @@ class FigmaGameIntegration {
     // 게임 시작 버튼 상태 업데이트
     this.updateStartButtonBasedOnGameState();
     
+    // 하트 시스템 업데이트 (게임 상태 변경 시)
+    this.updateHeartSystemBasedOnGameState();
+    
     // 즉시 동기화 실행
     this.syncAllElements();
+  }
+  
+  /**
+   * 게임 상태에 따른 하트 시스템 업데이트
+   */
+  updateHeartSystemBasedOnGameState() {
+    if (typeof window.heartSystem === 'undefined') return;
+    
+    const heartSystem = window.heartSystem;
+    
+    // 게임이 리셋되었으면 하트 시스템도 리셋
+    if (typeof gameState !== 'undefined') {
+      if (!gameState.isGameActive && gameState.elapsedTime === 0) {
+        heartSystem.reset();
+        console.log('💖 게임 리셋에 따른 하트 시스템 리셋');
+      }
+    }
+    
+    // UI 업데이트
+    heartSystem.updateUI();
   }
   
   /**

@@ -758,6 +758,81 @@
   }
 }
 
+/* 하트 시스템 애니메이션 및 상태 스타일 */
+.heart-decreased {
+  animation: heart-decrease 0.5s ease-out !important;
+}
+
+.hearts-empty {
+  color: #e74c3c !important;
+  font-weight: bold !important;
+  animation: hearts-empty-warning 1s infinite alternate !important;
+}
+
+/* 체력바 상태별 스타일 */
+.figma-health-bar.health-critical {
+  animation: health-critical-pulse 0.8s infinite alternate !important;
+}
+
+.figma-health-bar.health-warning {
+  animation: health-warning-glow 1.2s infinite alternate !important;
+}
+
+/* 하트 감소 애니메이션 */
+@keyframes heart-decrease {
+  0% { 
+    transform: scale(1);
+    color: inherit;
+  }
+  50% { 
+    transform: scale(1.2);
+    color: #e74c3c;
+    text-shadow: 0 0 10px rgba(231, 76, 60, 0.8);
+  }
+  100% { 
+    transform: scale(1);
+    color: inherit;
+  }
+}
+
+/* 하트 소진 경고 애니메이션 */
+@keyframes hearts-empty-warning {
+  0% { 
+    color: #e74c3c;
+    text-shadow: 0 0 5px rgba(231, 76, 60, 0.5);
+    transform: scale(1);
+  }
+  100% { 
+    color: #c0392b;
+    text-shadow: 0 0 15px rgba(231, 76, 60, 1);
+    transform: scale(1.05);
+  }
+}
+
+/* 체력바 위험 상태 애니메이션 */
+@keyframes health-critical-pulse {
+  0% { 
+    background-color: #e74c3c;
+    box-shadow: 0 0 5px rgba(231, 76, 60, 0.3);
+  }
+  100% { 
+    background-color: #c0392b;
+    box-shadow: 0 0 15px rgba(231, 76, 60, 0.8);
+  }
+}
+
+/* 체력바 경고 상태 애니메이션 */
+@keyframes health-warning-glow {
+  0% { 
+    background-color: #f39c12;
+    box-shadow: 0 0 3px rgba(243, 156, 18, 0.3);
+  }
+  100% { 
+    background-color: #e67e22;
+    box-shadow: 0 0 10px rgba(243, 156, 18, 0.6);
+  }
+}
+
 /* ============================================
    인터랙션 및 호버 효과
    ============================================ */

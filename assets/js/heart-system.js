@@ -60,6 +60,15 @@ class HeartSystem {
     // 사이드바 동기화용 텍스트 (기존 형태 유지)
     const heartText = '❤️'.repeat(this.currentHearts) + '🤍'.repeat(this.maxHearts - this.currentHearts);
     
+    // ✅ Figma 헤더 하트 업데이트
+    this.updateFigmaHeaderHearts();
+    
+    // ✅ Figma 사이드바 하트 업데이트  
+    this.updateFigmaSidebarHearts();
+    
+    // ✅ Figma 체력바 업데이트
+    this.updateFigmaHealthBar();
+    
     // ✅ 사이드바 생명 동기화 (새로 추가된 로직)
     if (window.layoutManager && typeof window.layoutManager.syncToSidebar === 'function') {
       // 사이드바도 세로 배치로 동기화
@@ -77,6 +86,103 @@ class HeartSystem {
       }
       
       console.log('💖 사이드바 하트 동기화 완료 (세로 배치)');
+    }
+  }
+
+  /**
+   * Figma 헤더 하트 업데이트
+   */
+  updateFigmaHeaderHearts() {
+    const figmaHeaderHearts = document.getElementById('figmaHeaderHearts');
+    if (figmaHeaderHearts) {
+      const heartText = `❤️ X${this.currentHearts}`;
+      figmaHeaderHearts.textContent = heartText;
+      
+      // 하트 감소 애니메이션
+      if (this.currentHearts < this.maxHearts) {
+        figmaHeaderHearts.classList.add('heart-decreased');
+        setTimeout(() => {
+          figmaHeaderHearts.classList.remove('heart-decreased');
+        }, 500);
+      }
+      
+      // 하트 소진 시 경고 스타일
+      if (this.currentHearts === 0) {
+        figmaHeaderHearts.classList.add('hearts-empty');
+      } else {
+        figmaHeaderHearts.classList.remove('hearts-empty');
+      }
+      
+      console.log(`💖 Figma 헤더 하트 업데이트: ${heartText}`);
+    }
+  }
+  
+  /**
+   * Figma 사이드바 하트 업데이트
+   */
+  updateFigmaSidebarHearts() {
+    const figmaHeartsText = document.getElementById('figmaHeartsText');
+    if (figmaHeartsText) {
+      // 기존 하트 아이콘과 카운트 span들 찾기
+      const heartIcon = figmaHeartsText.querySelector('.heart-icon');
+      const heartCount = figmaHeartsText.querySelector('.heart-count');
+      
+      if (heartIcon && heartCount) {
+        heartIcon.textContent = '❤️ ';
+        heartCount.textContent = `X${this.currentHearts}`;
+        
+        // 하트 감소 애니메이션
+        if (this.currentHearts < this.maxHearts) {
+          figmaHeartsText.classList.add('heart-decreased');
+          setTimeout(() => {
+            figmaHeartsText.classList.remove('heart-decreased');
+          }, 500);
+        }
+        
+        // 하트 소진 시 경고 스타일
+        if (this.currentHearts === 0) {
+          figmaHeartsText.classList.add('hearts-empty');
+        } else {
+          figmaHeartsText.classList.remove('hearts-empty');
+        }
+        
+        console.log(`💖 Figma 사이드바 하트 업데이트: ❤️ X${this.currentHearts}`);
+      } else {
+        // span 구조가 없으면 기본 텍스트로 설정
+        figmaHeartsText.textContent = `❤️ X${this.currentHearts}`;
+      }
+    }
+  }
+  
+  /**
+   * Figma 체력바 업데이트
+   */
+  updateFigmaHealthBar() {
+    const figmaHealthBar = document.querySelector('.figma-health-bar');
+    if (figmaHealthBar) {
+      // 하트 비율 계산 (0~100%)
+      const healthPercentage = (this.currentHearts / this.maxHearts) * 100;
+      
+      // 체력바 높이 조정
+      figmaHealthBar.style.height = `${healthPercentage}%`;
+      
+      // 체력 상태에 따른 색상 변경
+      if (healthPercentage <= 20) {
+        figmaHealthBar.style.backgroundColor = '#e74c3c'; // 빨간색 (위험)
+        figmaHealthBar.classList.add('health-critical');
+      } else if (healthPercentage <= 50) {
+        figmaHealthBar.style.backgroundColor = '#f39c12'; // 주황색 (경고)
+        figmaHealthBar.classList.remove('health-critical');
+        figmaHealthBar.classList.add('health-warning');
+      } else {
+        figmaHealthBar.style.backgroundColor = ''; // 기본 색상 (안전)
+        figmaHealthBar.classList.remove('health-critical', 'health-warning');
+      }
+      
+      // 애니메이션 효과
+      figmaHealthBar.style.transition = 'height 0.3s ease, background-color 0.3s ease';
+      
+      console.log(`💊 Figma 체력바 업데이트: ${healthPercentage}% (${this.currentHearts}/${this.maxHearts})`);
     }
   }
 
