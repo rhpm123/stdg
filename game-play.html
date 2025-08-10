@@ -73,22 +73,26 @@
         </div>
         
         <!-- 헤더 통계 (중앙) -->
-        <div class="figma-header-stats">
-          <div class="figma-stat-frame">
-            <span class="figma-stat-item" id="figmaHeaderScore">🏆 1250</span>
-          </div>
-          <div class="figma-stat-frame">
-            <span class="figma-stat-item" id="figmaHeaderTimer">⏰ 02:35</span>
-          </div>
-          <div class="figma-stat-frame">
-            <span class="figma-stat-item hearts" id="figmaHeaderHearts">❤️ X3</span>
+        <div class="figma-header-stats-container">
+          <div class="figma-header-stats">
+            <div class="figma-stat-frame">
+              <span class="figma-stat-item" id="figmaHeaderScore">🏆 1250</span>
+            </div>
+            <div class="figma-stat-frame">
+              <span class="figma-stat-item" id="figmaHeaderTimer">⏰ 02:35</span>
+            </div>
+            <div class="figma-stat-frame">
+              <span class="figma-stat-item hearts" id="figmaHeaderHearts">❤️ X3</span>
+            </div>
           </div>
         </div>
         
         <!-- 사용자 정보 (우측) -->
-        <div class="figma-header-user">
-          <div class="figma-user-avatar" id="figmaUserAvatar"></div>
-          <span class="figma-username" id="figmaUsername">사용자</span>
+        <div class="figma-header-user-container">
+          <div class="figma-header-user">
+            <div class="figma-user-avatar" id="figmaUserAvatar"></div>
+            <span class="figma-username" id="figmaUsername">사용자</span>
+          </div>
         </div>
       </div>
     </header>
@@ -113,12 +117,18 @@
       <aside class="figma-right-sidebar" role="complementary" aria-label="게임 정보 및 제어 패널">
         <!-- 하트 프레임 -->
         <div class="figma-hearts-frame">
-          <div class="figma-hearts-text" id="figmaHeartsText">❤️ X12</div>
+          <div class="figma-hearts-container">
+            <div class="figma-hearts-text" id="figmaHeartsText">
+              <span class="heart-icon">❤️ </span><span class="heart-count">X12</span>
+            </div>
+          </div>
         </div>
         
         <!-- 진행 상황 섹션 -->
         <div class="figma-progress-section">
-          <div class="figma-progress-text" id="figmaProgressText">3/7</div>
+          <div class="figma-progress-container">
+            <div class="figma-progress-text" id="figmaProgressText">3/7</div>
+          </div>
         </div>
         
         <!-- 체력 섹션 -->
