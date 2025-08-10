@@ -855,6 +855,52 @@ function closeGameOverModal() {
     }, 300);
   }
 }
+
+/**
+ * Figma UI 요소 업데이트
+ */
+function updateFigmaUIElements() {
+  try {
+    // FigmaGameIntegration 인스턴스가 있으면 동기화 실행
+    if (typeof window.figmaGameIntegration !== 'undefined' && window.figmaGameIntegration) {
+      window.figmaGameIntegration.syncAllElements();
+    }
+    
+    // 직접 점수 및 진행상황 업데이트 (백업)
+    updateFigmaScore();
+    updateFigmaProgress();
+    
+  } catch (error) {
+    console.warn('⚠️ Figma UI 업데이트 중 오류:', error);
+  }
+}
+
+/**
+ * Figma 점수 직접 업데이트
+ */
+function updateFigmaScore() {
+  const figmaHeaderScore = document.getElementById('figmaHeaderScore');
+  if (figmaHeaderScore && typeof gameState !== 'undefined') {
+    const formattedScore = `🏆 ${gameState.score || 0}`;
+    if (figmaHeaderScore.textContent !== formattedScore) {
+      figmaHeaderScore.textContent = formattedScore;
+    }
+  }
+}
+
+/**
+ * Figma 진행상황 직접 업데이트
+ */
+function updateFigmaProgress() {
+  const figmaProgressText = document.getElementById('figmaProgressText');
+  if (figmaProgressText && typeof gameState !== 'undefined' && gameState.foundPoints && gameState.answerPoints) {
+    const progressText = `${gameState.foundPoints.length}/${gameState.answerPoints.length}`;
+    if (figmaProgressText.textContent !== progressText) {
+      figmaProgressText.textContent = progressText;
+    }
+  }
+}
+
 /**
  * UI 업데이트
  */
@@ -870,6 +916,9 @@ function updateUI() {
   if (foundEl) {
     foundEl.textContent = `${gameState.foundPoints.length}/${gameState.answerPoints.length}`;
   }
+  
+  // ✅ Figma UI 요소 업데이트
+  updateFigmaUIElements();
   
   // 버튼 상태 업데이트
   const startBtn = document.getElementById('startBtn');

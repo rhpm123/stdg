@@ -387,7 +387,8 @@ class FigmaGameIntegration {
         
         // 특별한 형식 처리
         if (figmaId === 'figmaHeaderScore') {
-          figmaEl.textContent = `🏆 ${originalText}`;
+          // 점수는 별도 동기화 로직으로 처리
+          this.syncScoreState(figmaEl, originalText);
         } else if (figmaId === 'figmaHeaderTimer') {
           // 타이머는 updateTimerDisplay()에서 직접 처리하므로 게임 상태 확인만
           this.syncTimerState(figmaEl);
@@ -395,7 +396,8 @@ class FigmaGameIntegration {
           // 헤더 하트는 HeartSystem에서 직접 처리하므로 상태 확인만
           this.syncHeartState(figmaEl, 'header');
         } else if (figmaId === 'figmaProgressText') {
-          figmaEl.textContent = originalText;
+          // 진행상황은 별도 동기화 로직으로 처리
+          this.syncProgressState(figmaEl, originalText);
         } else if (figmaId === 'figmaHeartsText') {
           // 사이드바 하트는 HeartSystem에서 직접 처리하므로 상태 확인만
           this.syncHeartState(figmaEl, 'sidebar');
@@ -766,6 +768,104 @@ class FigmaGameIntegration {
       } else {
         this.updateStartButtonState('ready');
       }
+    }
+  }
+  
+  /**
+   * 점수 상태 동기화
+   */
+  syncScoreState(figmaScoreEl, originalScore) {
+    if (!figmaScoreEl) return;
+    
+    // gameState가 있으면 직접 사용, 없으면 원본 텍스트 사용
+    let currentScore = originalScore || '0';
+    
+    if (typeof gameState !== 'undefined') {
+      currentScore = gameState.score || 0;
+    }
+    
+    // 점수 형식 설정 (🏆 1250)
+    const formattedScore = `🏆 ${currentScore}`;
+    
+    // 점수가 변경되었으면 애니메이션 적용
+    if (figmaScoreEl.textContent !== formattedScore) {
+      const oldScore = parseInt(figmaScoreEl.textContent.replace(/[^0-9]/g, '')) || 0;
+      const newScore = parseInt(currentScore) || 0;
+      
+      figmaScoreEl.textContent = formattedScore;
+      
+      // 점수 변화 애니메이션
+      if (newScore > oldScore) {
+        figmaScoreEl.classList.add('score-increased');
+        setTimeout(() => {
+          figmaScoreEl.classList.remove('score-increased');
+        }, 800);
+      } else if (newScore < oldScore) {
+        figmaScoreEl.classList.add('score-decreased');
+        setTimeout(() => {
+          figmaScoreEl.classList.remove('score-decreased');
+        }, 600);
+      }
+      
+      console.log(`🏆 점수 업데이트: ${oldScore} → ${newScore}`);
+    }
+    
+    // 게임 시작 전 초기화
+    if (typeof gameState !== 'undefined' && !gameState.isGameActive && gameState.elapsedTime === 0) {
+      figmaScoreEl.textContent = '🏆 0';
+      figmaScoreEl.classList.remove('score-increased', 'score-decreased');
+    }
+  }
+  
+  /**
+   * 진행상황 상태 동기화  
+   */
+  syncProgressState(figmaProgressEl, originalProgress) {
+    if (!figmaProgressEl) return;
+    
+    let currentProgress = originalProgress || '0/0';
+    
+    // gameState가 있으면 직접 계산
+    if (typeof gameState !== 'undefined' && gameState.foundPoints && gameState.answerPoints) {
+      const found = gameState.foundPoints.length || 0;
+      const total = gameState.answerPoints.length || 0;
+      currentProgress = `${found}/${total}`;
+    }
+    
+    // 진행상황이 변경되었으면 애니메이션 적용
+    if (figmaProgressEl.textContent !== currentProgress) {
+      const oldProgress = figmaProgressEl.textContent;
+      figmaProgressEl.textContent = currentProgress;
+      
+      // 진행상황 업데이트 애니메이션
+      figmaProgressEl.classList.add('progress-updated');
+      setTimeout(() => {
+        figmaProgressEl.classList.remove('progress-updated');
+      }, 600);
+      
+      // 진행률에 따른 색상 변경
+      if (typeof gameState !== 'undefined' && gameState.foundPoints && gameState.answerPoints) {
+        const progressPercentage = (gameState.foundPoints.length / gameState.answerPoints.length) * 100;
+        
+        // 이전 클래스 제거
+        figmaProgressEl.classList.remove('progress-medium', 'progress-high', 'progress-complete');
+        
+        if (progressPercentage === 100) {
+          figmaProgressEl.classList.add('progress-complete');
+        } else if (progressPercentage >= 75) {
+          figmaProgressEl.classList.add('progress-high');
+        } else if (progressPercentage >= 50) {
+          figmaProgressEl.classList.add('progress-medium');
+        }
+      }
+      
+      console.log(`📊 진행상황 업데이트: ${oldProgress} → ${currentProgress}`);
+    }
+    
+    // 게임 시작 전 초기화
+    if (typeof gameState !== 'undefined' && !gameState.isGameActive && gameState.elapsedTime === 0) {
+      figmaProgressEl.textContent = '0/0';
+      figmaProgressEl.classList.remove('progress-medium', 'progress-high', 'progress-complete', 'progress-updated');
     }
   }
   

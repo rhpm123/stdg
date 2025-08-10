@@ -838,6 +838,10 @@
   animation: score-increase 0.8s ease-out !important;
 }
 
+.score-decreased {
+  animation: score-decrease 0.6s ease-out !important;
+}
+
 .progress-updated {
   animation: progress-update 0.6s ease-out !important;
 }
@@ -873,6 +877,23 @@
     transform: scale(1.15);
     color: #27ae60;
     text-shadow: 0 0 15px rgba(39, 174, 96, 0.8);
+  }
+  100% { 
+    transform: scale(1);
+    color: inherit;
+  }
+}
+
+/* 점수 감소 애니메이션 */
+@keyframes score-decrease {
+  0% { 
+    transform: scale(1);
+    color: inherit;
+  }
+  50% { 
+    transform: scale(0.9);
+    color: #e74c3c;
+    text-shadow: 0 0 10px rgba(231, 76, 60, 0.6);
   }
   100% { 
     transform: scale(1);
