@@ -23,11 +23,7 @@ class FigmaGameIntegration {
       // 컸테이너 매핑
       containers: {
         'figmaOriginalContainer': 'originalContainer',
-        'figmaModifiedContainer': 'modifiedContainer',
-        'figmaHeaderStatsContainer': 'headerStatsContainer',
-        'figmaHeaderUserContainer': 'headerUserContainer',
-        'figmaHeartsContainer': 'heartsContainer',
-        'figmaProgressContainer': 'progressContainer'
+        'figmaModifiedContainer': 'modifiedContainer'
       },
       
       // 통계 표시 매핑
@@ -41,8 +37,8 @@ class FigmaGameIntegration {
       
       // 하트 요소 매핑 (새로운 구조)
       heartElements: {
-        'heartIcon': 'heartDisplay',
-        'heartCount': 'heartCounter'
+        'heart-icon': 'heartDisplay',
+        'heart-count': 'heartCounter'
       }
       };
     
