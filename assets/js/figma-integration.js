@@ -270,11 +270,48 @@ class FigmaGameIntegration {
    * 이미지 동기화
    */
   syncImages() {
+    // Figma 컨테이너들 확인
+    const figmaOriginalContainer = document.getElementById('figmaOriginalContainer');
+    const figmaModifiedContainer = document.getElementById('figmaModifiedContainer');
+    
+    // 기존 이미지 요소들 (호환성)
+    const originalImg = document.getElementById('originalImage');
+    const modifiedImg = document.getElementById('modifiedImage');
+    
+    if (figmaOriginalContainer && figmaModifiedContainer) {
+      // Figma 이미지 요소들 가져오기
+      const figmaOriginalImg = figmaOriginalContainer.querySelector('img');
+      const figmaModifiedImg = figmaModifiedContainer.querySelector('img');
+      
+      // 기존 이미지에서 Figma 이미지로 동기화
+      if (originalImg && figmaOriginalImg && originalImg.src !== figmaOriginalImg.src) {
+        figmaOriginalImg.src = originalImg.src;
+        console.log('🔄 원본 이미지 동기화:', originalImg.src);
+      }
+      
+      if (modifiedImg && figmaModifiedImg && modifiedImg.src !== figmaModifiedImg.src) {
+        figmaModifiedImg.src = modifiedImg.src;
+        console.log('🔄 수정 이미지 동기화:', modifiedImg.src);
+      }
+      
+      // 컨테이너 표시 상태 관리
+      if (figmaOriginalImg && figmaOriginalImg.src) {
+        figmaOriginalContainer.style.visibility = 'visible';
+        figmaOriginalImg.style.display = 'block';
+      }
+      
+      if (figmaModifiedImg && figmaModifiedImg.src) {
+        figmaModifiedContainer.style.visibility = 'visible';
+        figmaModifiedImg.style.display = 'block';
+      }
+    }
+    
+    // 기존 매핑 시스템도 유지 (다른 컨테이너들을 위해)
     Object.entries(this.elementMap.containers).forEach(([figmaId, originalId]) => {
       const figmaContainer = document.getElementById(figmaId);
       const originalContainer = document.getElementById(originalId);
       
-      if (figmaContainer && originalContainer) {
+      if (figmaContainer && originalContainer && figmaId !== 'figmaOriginalContainer' && figmaId !== 'figmaModifiedContainer') {
         const originalImg = originalContainer.querySelector('img');
         const figmaImg = figmaContainer.querySelector('img');
         

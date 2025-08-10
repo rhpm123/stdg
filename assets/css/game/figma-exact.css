@@ -683,6 +683,17 @@
   border-radius: var(--figma-radius-medium);
 }
 
+/* 동적으로 생성되는 Figma 게임 이미지 스타일 */
+.figma-game-image {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border-radius: var(--figma-radius-medium) !important;
+  transition: opacity 0.3s ease !important;
+  cursor: pointer !important;
+}
+
 /* ============================================
    인터랙션 및 호버 효과
    ============================================ */

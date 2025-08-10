@@ -321,32 +321,109 @@ async function loadGameData() {
  * 이미지 표시
  */
 function displayImages(imageSet) {
+  // Figma 컨테이너 사용 (새로운 UI)
+  const figmaOriginalContainer = document.getElementById('figmaOriginalContainer');
+  const figmaModifiedContainer = document.getElementById('figmaModifiedContainer');
+  
+  // 기존 이미지 요소 (호환성 유지)
   const originalImg = document.getElementById('originalImage');
   const modifiedImg = document.getElementById('modifiedImage');
   const container = document.getElementById('imagesContainer');
   
-  if (!originalImg || !modifiedImg || !container) {
-    throw new Error('이미지 요소를 찾을 수 없습니다.');
-  }
-  
-  originalImg.src = imageSet.original_image_url;
-  modifiedImg.src = imageSet.modified_image_url;
-  
-  // 이미지 로딩 완료 대기
-  Promise.all([
-    new Promise(resolve => {
-      originalImg.onload = resolve;
-      originalImg.onerror = () => resolve();
-    }),
-    new Promise(resolve => {
-      modifiedImg.onload = resolve;
-      modifiedImg.onerror = () => resolve();
-    })
-  ]).then(() => {
-    container.style.display = 'block';
-    console.log('🖼️ 이미지 표시 완료');
-    updateUI();
+  console.log('🖼️ 이미지 표시 시작:', {
+    figmaOriginal: !!figmaOriginalContainer,
+    figmaModified: !!figmaModifiedContainer,
+    originalImg: !!originalImg,
+    modifiedImg: !!modifiedImg
   });
+  
+  // Figma 컨테이너가 있으면 새로운 방식 사용
+  if (figmaOriginalContainer && figmaModifiedContainer) {
+    // Figma 컨테이너 내부의 이미지 요소 가져오기 또는 생성
+    let figmaOriginalImg = figmaOriginalContainer.querySelector('img');
+    let figmaModifiedImg = figmaModifiedContainer.querySelector('img');
+    
+    // 이미지 요소가 없으면 생성
+    if (!figmaOriginalImg) {
+      figmaOriginalImg = document.createElement('img');
+      figmaOriginalImg.className = 'game-image figma-game-image';
+      figmaOriginalImg.alt = '원본 이미지';
+      figmaOriginalImg.style.width = '100%';
+      figmaOriginalImg.style.height = '100%';
+      figmaOriginalImg.style.objectFit = 'contain';
+      figmaOriginalContainer.appendChild(figmaOriginalImg);
+    }
+    
+    if (!figmaModifiedImg) {
+      figmaModifiedImg = document.createElement('img');
+      figmaModifiedImg.className = 'game-image figma-game-image';
+      figmaModifiedImg.alt = '수정된 이미지';
+      figmaModifiedImg.style.width = '100%';
+      figmaModifiedImg.style.height = '100%';
+      figmaModifiedImg.style.objectFit = 'contain';
+      figmaModifiedContainer.appendChild(figmaModifiedImg);
+    }
+    
+    // 이미지 URL 설정
+    figmaOriginalImg.src = imageSet.original_image_url;
+    figmaModifiedImg.src = imageSet.modified_image_url;
+    
+    // 이미지 로딩 완료 대기
+    Promise.all([
+      new Promise(resolve => {
+        figmaOriginalImg.onload = resolve;
+        figmaOriginalImg.onerror = () => resolve();
+      }),
+      new Promise(resolve => {
+        figmaModifiedImg.onload = resolve;
+        figmaModifiedImg.onerror = () => resolve();
+      })
+    ]).then(() => {
+      // 이미지 표시
+      figmaOriginalImg.style.display = 'block';
+      figmaModifiedImg.style.display = 'block';
+      
+      // 컨테이너 표시
+      figmaOriginalContainer.style.visibility = 'visible';
+      figmaModifiedContainer.style.visibility = 'visible';
+      
+      console.log('✅ Figma 이미지 표시 완료');
+      
+      // 기존 이미지도 호환성을 위해 업데이트 (숨김 상태로)
+      if (originalImg && modifiedImg) {
+        originalImg.src = imageSet.original_image_url;
+        modifiedImg.src = imageSet.modified_image_url;
+        originalImg.style.display = 'none';
+        modifiedImg.style.display = 'none';
+      }
+      
+      updateUI();
+    });
+  } else {
+    // 기존 방식 사용 (호환성)
+    if (!originalImg || !modifiedImg || !container) {
+      throw new Error('이미지 요소를 찾을 수 없습니다.');
+    }
+    
+    originalImg.src = imageSet.original_image_url;
+    modifiedImg.src = imageSet.modified_image_url;
+    
+    // 이미지 로딩 완료 대기
+    Promise.all([
+      new Promise(resolve => {
+        originalImg.onload = resolve;
+        originalImg.onerror = () => resolve();
+      }),
+      new Promise(resolve => {
+        modifiedImg.onload = resolve;
+        modifiedImg.onerror = () => resolve();
+      })
+    ]).then(() => {
+      container.style.display = 'block';
+      console.log('🖼️ 기존 이미지 표시 완료');
+      updateUI();
+    });
+  }
 }
 
 /**
