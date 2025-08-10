@@ -78,12 +78,17 @@ class FigmaGameIntegration {
       const originalBtn = document.getElementById(originalId);
       
       if (figmaBtn && originalBtn) {
-        // Figma 버튼 클릭 시 원본 버튼 클릭 트리거
-        figmaBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          console.log(`🎯 Figma 버튼 클릭: ${figmaId} → ${originalId}`);
-          originalBtn.click();
-        });
+        // 게임 시작 버튼에 대한 특별한 처리
+        if (figmaId === 'figmaStartBtn') {
+          this.setupStartButtonHandler(figmaBtn, originalBtn);
+        } else {
+          // 기본 버튼 클릭 이벤트 전달
+          figmaBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            console.log(`🎯 Figma 버튼 클릭: ${figmaId} → ${originalId}`);
+            originalBtn.click();
+          });
+        }
         
         // 초기 상태 동기화
         this.syncButtonState(figmaBtn, originalBtn);
@@ -91,6 +96,135 @@ class FigmaGameIntegration {
         console.log(`🔗 버튼 연동 완료: ${figmaId} ↔ ${originalId}`);
       }
     });
+  }
+  
+  /**
+   * 게임 시작 버튼 전용 핸들러 설정
+   */
+  setupStartButtonHandler(figmaStartBtn, originalStartBtn) {
+    figmaStartBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      console.log('🎯 Figma 게임 시작 버튼 클릭!');
+      
+      // 게임 시작 전 필수 조건 확인
+      if (!this.canStartGame()) {
+        console.log('❌ 게임 시작 조건 미충족');
+        return;
+      }
+      
+      // 버튼 상태를 진행 중으로 변경
+      this.updateStartButtonState('starting');
+      
+      // 게임 시작 함수 호출
+      try {
+        if (typeof startGame === 'function') {
+          console.log('🚀 게임 시작 함수 호출');
+          startGame();
+          
+          // 게임 시작 성공 시 버튼 상태 변경
+          setTimeout(() => {
+            this.updateStartButtonState('playing');
+          }, 500);
+        } else {
+          throw new Error('startGame 함수를 찾을 수 없습니다.');
+        }
+      } catch (error) {
+        console.error('❌ 게임 시작 실패:', error);
+        // 에러 시 버튼 상태 복원
+        this.updateStartButtonState('ready');
+        
+        // 사용자에게 에러 메시지 표시
+        if (typeof showMessage === 'function') {
+          showMessage('게임 시작에 실패했습니다. 페이지를 새로고침해 주세요.', 'error');
+        }
+      }
+    });
+    
+    console.log('✅ 게임 시작 버튼 전용 핸들러 설정 완료');
+  }
+  
+  /**
+   * 게임 시작 가능 여부 확인
+   */
+  canStartGame() {
+    // 이미지가 로드되었는지 확인
+    const figmaOriginalContainer = document.getElementById('figmaOriginalContainer');
+    const figmaModifiedContainer = document.getElementById('figmaModifiedContainer');
+    
+    if (figmaOriginalContainer && figmaModifiedContainer) {
+      const originalImg = figmaOriginalContainer.querySelector('img');
+      const modifiedImg = figmaModifiedContainer.querySelector('img');
+      
+      if (!originalImg || !modifiedImg || !originalImg.src || !modifiedImg.src) {
+        if (typeof showMessage === 'function') {
+          showMessage('이미지 로딩을 기다리는 중입니다...', 'warning');
+        }
+        return false;
+      }
+    }
+    
+    // 게임 상태 확인
+    if (typeof gameState !== 'undefined') {
+      if (gameState.isGameActive) {
+        if (typeof showMessage === 'function') {
+          showMessage('게임이 이미 진행 중입니다.', 'warning');
+        }
+        return false;
+      }
+      
+      // 정답 데이터 확인
+      if (!gameState.answerPoints || gameState.answerPoints.length === 0) {
+        if (typeof showMessage === 'function') {
+          showMessage('게임 데이터를 먼저 로딩해주세요.', 'error');
+        }
+        return false;
+      }
+    }
+    
+    return true;
+  }
+  
+  /**
+   * 게임 시작 버튼 상태 업데이트
+   */
+  updateStartButtonState(state) {
+    const figmaStartBtn = document.getElementById('figmaStartBtn');
+    if (!figmaStartBtn) return;
+    
+    switch (state) {
+      case 'ready':
+        figmaStartBtn.textContent = 'PLAY';
+        figmaStartBtn.disabled = false;
+        figmaStartBtn.classList.remove('starting', 'playing');
+        figmaStartBtn.classList.add('ready');
+        break;
+        
+      case 'starting':
+        figmaStartBtn.textContent = '시작 중...';
+        figmaStartBtn.disabled = true;
+        figmaStartBtn.classList.remove('ready', 'playing');
+        figmaStartBtn.classList.add('starting');
+        break;
+        
+      case 'playing':
+        figmaStartBtn.textContent = '게임 진행 중';
+        figmaStartBtn.disabled = true;
+        figmaStartBtn.classList.remove('ready', 'starting');
+        figmaStartBtn.classList.add('playing');
+        break;
+        
+      case 'completed':
+        figmaStartBtn.textContent = '완료';
+        figmaStartBtn.disabled = true;
+        figmaStartBtn.classList.remove('ready', 'starting', 'playing');
+        figmaStartBtn.classList.add('completed');
+        break;
+        
+      default:
+        console.warn('⚠️ 알 수 없는 버튼 상태:', state);
+    }
+    
+    console.log(`🔄 게임 시작 버튼 상태 변경: ${state}`);
   }
   
   /**
@@ -209,6 +343,12 @@ class FigmaGameIntegration {
    * 개별 버튼 상태 동기화
    */
   syncButtonState(figmaBtn, originalBtn) {
+    // 게임 시작 버튼은 별도 로직으로 처리
+    if (figmaBtn.id === 'figmaStartBtn') {
+      this.updateStartButtonBasedOnGameState();
+      return;
+    }
+    
     // 활성화/비활성화 상태 동기화
     figmaBtn.disabled = originalBtn.disabled;
     
@@ -216,10 +356,8 @@ class FigmaGameIntegration {
     if (!figmaBtn.dataset.keepText) {
       const originalText = originalBtn.textContent || originalBtn.innerHTML;
       if (originalText && !originalText.includes('💡') && !originalText.includes('FULL')) {
-        // PLAY, HINT, FULL 텍스트는 유지
-        if (figmaBtn.classList.contains('start')) {
-          figmaBtn.textContent = 'PLAY';
-        } else if (figmaBtn.classList.contains('hint')) {
+        // HINT, FULL 텍스트는 유지
+        if (figmaBtn.classList.contains('hint')) {
           figmaBtn.textContent = 'HINT';
         } else if (figmaBtn.classList.contains('full')) {
           figmaBtn.textContent = 'FULL';
@@ -382,8 +520,33 @@ class FigmaGameIntegration {
    */
   handleGameStateChange(gameState) {
     console.log('🎮 게임 상태 변경 감지:', gameState);
+    
+    // 게임 시작 버튼 상태 업데이트
+    this.updateStartButtonBasedOnGameState();
+    
     // 즉시 동기화 실행
     this.syncAllElements();
+  }
+  
+  /**
+   * 게임 상태에 따른 시작 버튼 업데이트
+   */
+  updateStartButtonBasedOnGameState() {
+    if (typeof gameState === 'undefined') return;
+    
+    if (gameState.isGameActive && !gameState.isPaused) {
+      this.updateStartButtonState('playing');
+    } else if (gameState.isGameActive && gameState.isPaused) {
+      this.updateStartButtonState('ready');
+    } else {
+      // 게임이 완료되었는지 확인
+      if (gameState.foundPoints && gameState.answerPoints && 
+          gameState.foundPoints.length === gameState.answerPoints.length) {
+        this.updateStartButtonState('completed');
+      } else {
+        this.updateStartButtonState('ready');
+      }
+    }
   }
   
   /**
