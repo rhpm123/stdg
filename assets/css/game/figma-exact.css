@@ -4,18 +4,19 @@
    ============================================ */
 
 :root {
-  /* === 아이폰16 가로모드 치수 (852×393px) === */
+    /* === 데스크톱 최적화 치수 === */
   --figma-frame-width: 852px;
   --figma-frame-height: 393px;
-  --figma-header-height: 39px;
+    --figma-header-height: 29.022px;
   --figma-main-width: 840px;
   --figma-main-height: 354px;
-  --figma-image-section-width: 394px;
-  --figma-sidebar-width: 52px;
+  --figma-image-section-width: 416.388px;
+  --figma-sidebar-width: 38.117px;
   
   /* === Figma 정확한 색상 === */
   --figma-bg-main: #f2f2f2;
   --figma-header-bg: #667eea;
+  --figma-header-stats-bg: #000000;
   --figma-main-bg: #ffffff;
   --figma-image-section-bg: #f5f5f5;
   --figma-image-section-border: #e6e6e6;
@@ -33,22 +34,22 @@
   --figma-text-red: #ff3333;
   
   /* === Figma 폰트 크기 === */
-  --figma-title-size: 17.74px;
-  --figma-stat-size: 13.96px;
-  --figma-username-size: 11.96px;
-  --figma-progress-size: 17.42px;
-  --figma-button-play-size: 10.89px;
-  --figma-button-hint-size: 9.97px;
-  --figma-button-full-size: 8.97px;
+  --figma-title-size: 18.422px;
+  --figma-stat-size: 14.495px;
+  --figma-username-size: 12.425px;
+  --figma-progress-size: 18.095px;
+  --figma-button-play-size: 11.309px;
+  --figma-button-hint-size: 10.354px;
+  --figma-button-full-size: 9.318px;
   --figma-hearts-size: 21.77px;
   
   /* === Figma 사이드바 정확한 치수 === */
-  --figma-sidebar-exact-width: 40.53px;
-  --figma-sidebar-exact-height: 346.72px;
-  --figma-hearts-frame-width: 35.55px;
-  --figma-hearts-frame-height: 45.75px;
-  --figma-progress-section-width: 37.05px;
-  --figma-progress-section-height: 23.20px;
+  --figma-sidebar-exact-width: 38.117px;
+  --figma-sidebar-exact-height: 346.976px;
+  --figma-hearts-frame-width: 36.394px;
+  --figma-hearts-frame-height: 47.326px;
+  --figma-progress-section-width: 38.117px;
+  --figma-progress-section-height: 21.588px;
   --figma-health-section-width: 28.37px;
   --figma-health-section-height: 132.18px;
   --figma-health-bar-width: 16.43px;
@@ -59,13 +60,13 @@
   --figma-single-button-height: 42.84px;
   
   /* === Figma 코너 라디우스 === */
-  --figma-radius-large: 11.96px;
-  --figma-radius-medium: 7.98px;
+  --figma-radius-large: 12.425px;
+  --figma-radius-medium: 8.283px;
   --figma-radius-small: 3px;
-  --figma-avatar-radius: 13.96px;
-  --figma-button-radius-large: 19.60px;
-  --figma-button-radius-medium: 17.95px;
-  --figma-progress-radius: 8.71px;
+  --figma-avatar-radius: 14.495px;
+  --figma-button-radius-large: 20.357px;
+  --figma-button-radius-medium: 18.637px;
+  --figma-progress-radius: 9.048px;
 
 /* ============================================
    Figma 메인 프레임 레이아웃
