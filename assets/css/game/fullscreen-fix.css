@@ -11,6 +11,10 @@ html, body {
   overflow-x: hidden !important;
   width: 100% !important;
   height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
 }
 
 /* 게임 컨테이너 추가 강제 설정 */
@@ -20,6 +24,10 @@ html, body {
   left: 0 !important;
   right: 0 !important;
   bottom: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+  min-height: 100vh !important;
 }
 
 /* 다른 컨테이너나 래퍼에서 오는 여백 제거 */
