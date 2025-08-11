@@ -1,4 +1,136 @@
 /**
+ * 게임 데이터 로딩 및 이미지 표시 시스템
+ * 작성일: 2025-01-17
+ * 목적: Supabase에서 이미지 데이터를 가져와 화면에 표시
+ */
+
+/**
+ * 게임 데이터를 로딩하고 이미지를 화면에 표시하는 메인 함수
+ */
+async function loadGameData() {
+  try {
+    console.log('🎮 게임 데이터 로딩 시작...');
+    
+    // 로딩 상태 표시
+    showLoading && showLoading(true, '이미지 데이터 로딩 중...');
+    
+    // API에서 이미지 세트 가져오기
+    const imageSets = await window.fetchImageSets();
+    
+    if (!imageSets || imageSets.length === 0) {
+      throw new Error('이미지 세트 데이터가 없습니다.');
+    }
+    
+    console.log('📦 이미지 세트 로딩 성공:', imageSets.length, '개');
+    
+    // 첫 번째 이미지 세트 사용
+    const currentImageSet = imageSets[0];
+    
+    // 게임 상태에 현재 이미지 세트 저장
+    if (window.gameState) {
+      window.gameState.currentImageSet = currentImageSet;
+      window.gameState.imageSetId = currentImageSet.id;
+    }
+    
+    // 이미지 요소 가져오기
+    const originalImg = document.getElementById('originalImage');
+    const modifiedImg = document.getElementById('modifiedImage');
+    
+    if (!originalImg || !modifiedImg) {
+      throw new Error('이미지 요소를 찾을 수 없습니다.');
+    }
+    
+    // 이미지 URL 설정
+    originalImg.src = currentImageSet.original_image_url;
+    modifiedImg.src = currentImageSet.modified_image_url;
+    
+    console.log('🖼️ 이미지 URL 설정 완료:', {
+      original: currentImageSet.original_image_url,
+      modified: currentImageSet.modified_image_url
+    });
+    
+    // 이미지 로딩 완료 후 표시
+    await Promise.all([
+      waitForImageLoad(originalImg),
+      waitForImageLoad(modifiedImg)
+    ]);
+    
+    // 이미지 표시
+    originalImg.style.display = 'block';
+    modifiedImg.style.display = 'block';
+    
+    console.log('✅ 이미지 표시 완료!');
+    
+    // 정답 데이터 로딩
+    await loadAnswerData(currentImageSet.id);
+    
+    // 로딩 상태 해제
+    showLoading && showLoading(false);
+    
+    // 성공 메시지
+    showMessage && showMessage('🎮 게임이 준비되었습니다!', 'success');
+    
+  } catch (error) {
+    console.error('❌ 게임 데이터 로딩 실패:', error);
+    
+    // 로딩 상태 해제
+    showLoading && showLoading(false);
+    
+    // 에러 메시지 표시
+    showMessage && showMessage(`게임 로딩 실패: ${error.message}`, 'error');
+    
+    // 재시도 버튼 표시 (선택적)
+    console.log('💡 재시도하려면 새로고침하세요.');
+  }
+}
+
+/**
+ * 이미지 로딩 완료를 기다리는 헬퍼 함수
+ */
+function waitForImageLoad(img) {
+  return new Promise((resolve, reject) => {
+    if (img.complete && img.naturalHeight !== 0) {
+      resolve();
+    } else {
+      img.onload = () => resolve();
+      img.onerror = () => reject(new Error(`이미지 로딩 실패: ${img.src}`));
+    }
+  });
+}
+
+/**
+ * 정답 데이터를 로딩하는 함수
+ */
+async function loadAnswerData(imageSetId) {
+  try {
+    console.log('🎯 정답 데이터 로딩 시작...', imageSetId);
+    
+    const answerData = await window.fetchAnswerPoints(imageSetId);
+    
+    if (!answerData || !answerData.regions) {
+      throw new Error('정답 데이터가 올바르지 않습니다.');
+    }
+    
+    // 게임 상태에 정답 데이터 저장
+    if (window.gameState) {
+      window.gameState.answerPoints = answerData.regions;
+      window.gameState.foundPoints = [];
+      window.gameState.totalAnswers = answerData.regions.length;
+    }
+    
+    console.log('✅ 정답 데이터 로딩 완료:', answerData.regions.length, '개 영역');
+    
+  } catch (error) {
+    console.error('❌ 정답 데이터 로딩 실패:', error);
+    throw error;
+  }
+}
+
+// 전역 함수로 노출
+window.loadGameData = loadGameData;
+window.loadAnswerData = loadAnswerData;
+
+
  * 틀린그림찾기 게임 - 메인 게임 로직
  * 게임의 핵심 동작을 담당합니다.
  */
