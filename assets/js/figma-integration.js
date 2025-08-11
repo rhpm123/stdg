@@ -82,6 +82,10 @@ class FigmaGameIntegration {
         // 게임 시작 버튼에 대한 특별한 처리
         if (figmaId === 'figmaStartBtn') {
           this.setupStartButtonHandler(figmaBtn, originalBtn);
+        } else if (figmaId === 'figmaHintBtn') {
+          this.setupHintButtonHandler(figmaBtn, originalBtn);
+        } else if (figmaId === 'figmaFullBtn') {
+          this.setupFullscreenButtonHandler(figmaBtn);
         } else {
           // 기본 버튼 클릭 이벤트 전달
           figmaBtn.addEventListener('click', (e) => {
@@ -142,6 +146,173 @@ class FigmaGameIntegration {
     });
     
     console.log('✅ 게임 시작 버튼 전용 핸들러 설정 완료');
+  }
+  
+  /**
+   * 힙트 버튼 전용 핸들러 설정
+   */
+  setupHintButtonHandler(figmaHintBtn, originalHintBtn) {
+    figmaHintBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      console.log('💡 Figma 힙트 버튼 클릭!');
+      
+      // 게임 상태 확인
+      if (typeof gameState === 'undefined' || !gameState.isGameActive || gameState.isPaused) {
+        console.log('⚠️ 게임이 비활성화 상태 - 힙트 사용 불가');
+        if (typeof showMessage === 'function') {
+          showMessage('게임이 진행 중일 때만 힙트를 사용할 수 있습니다.', 'error');
+        }
+        return;
+      }
+      
+      // 힙트 버튼 상태 확인
+      if (figmaHintBtn.disabled) {
+        console.log('⚠️ 힙트 버튼이 비활성화됨');
+        if (typeof showMessage === 'function') {
+          showMessage('힙트를 모두 사용했습니다.', 'warning');
+        }
+        return;
+      }
+      
+      // 힙트 기능 호출
+      try {
+        if (typeof showHint === 'function') {
+          console.log('🚀 showHint 함수 호출');
+          showHint();
+          
+          // 힙트 사용 후 버튼 상태 업데이트
+          this.updateHintButtonState();
+        } else {
+          throw new Error('showHint 함수를 찾을 수 없습니다.');
+        }
+      } catch (error) {
+        console.error('❌ 힙트 사용 실패:', error);
+        if (typeof showMessage === 'function') {
+          showMessage('힙트 사용에 실패했습니다.', 'error');
+        }
+      }
+    });
+    
+    console.log('✅ 힙트 버튼 전용 핸들러 설정 완료');
+  }
+  
+  /**
+   * 전체화면 버튼 전용 핸들러 설정
+   */
+  setupFullscreenButtonHandler(figmaFullBtn) {
+    figmaFullBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      console.log('🖼️ Figma 전체화면 버튼 클릭!');
+      
+      try {
+        // 전체화면 관리자 확인
+        if (typeof window.fullscreenManager !== 'undefined' && window.fullscreenManager) {
+          console.log('🚀 fullscreenManager 토글 호출');
+          window.fullscreenManager.toggleFullscreen();
+        } else {
+          console.warn('⚠️ fullscreenManager를 찾을 수 없음 - 대체 방법 사용');
+          
+          // 대체 방법: 직접 Fullscreen API 호출
+          if (document.fullscreenElement) {
+            // 전체화면 종료
+            document.exitFullscreen().then(() => {
+              figmaFullBtn.textContent = 'FULL';
+              console.log('🖼️ 전체화면 모드 종료');
+            }).catch(err => {
+              console.error('❌ 전체화면 종료 실패:', err);
+            });
+          } else {
+            // 전체화면 시작
+            const gameContainer = document.querySelector('.figma-game-container') || document.body;
+            gameContainer.requestFullscreen().then(() => {
+              figmaFullBtn.textContent = 'EXIT';
+              console.log('🖼️ 전체화면 모드 시작');
+            }).catch(err => {
+              console.error('❌ 전체화면 시작 실패:', err);
+              if (typeof showMessage === 'function') {
+                showMessage('전체화면을 원하시면 F11 키를 눌러주세요!', 'info');
+              }
+            });
+          }
+        }
+      } catch (error) {
+        console.error('❌ 전체화면 전환 실패:', error);
+        if (typeof showMessage === 'function') {
+          showMessage('전체화면 전환에 실패했습니다.', 'error');
+        }
+      }
+    });
+    
+    // 전체화면 상태 변경 감지
+    document.addEventListener('fullscreenchange', () => {
+      this.updateFullscreenButtonState(figmaFullBtn);
+    });
+    
+    console.log('✅ 전체화면 버튼 전용 핸들러 설정 완료');
+  }
+  
+  /**
+   * 힙트 버튼 상태 업데이트
+   */
+  updateHintButtonState() {
+    const figmaHintBtn = document.getElementById('figmaHintBtn');
+    if (!figmaHintBtn) return;
+    
+    // 기존 힙트 버튼 상태와 동기화
+    const originalHintBtn = document.getElementById('hintBtn');
+    if (originalHintBtn) {
+      figmaHintBtn.disabled = originalHintBtn.disabled;
+      
+      // 힙트 개수 정보 추출 시도
+      const hintText = originalHintBtn.textContent;
+      if (hintText && hintText.includes('(')) {
+        // "힙트 (3/5)" 형식에서 숫자 추출
+        const match = hintText.match(/\((\d+)\/(\d+)\)/);
+        if (match) {
+          const remaining = parseInt(match[1]);
+          const total = parseInt(match[2]);
+          
+          if (remaining > 0) {
+            figmaHintBtn.textContent = `HINT(${remaining})`;
+            figmaHintBtn.classList.remove('disabled');
+          } else {
+            figmaHintBtn.textContent = 'HINT(0)';
+            figmaHintBtn.classList.add('disabled');
+          }
+        }
+      } else {
+        figmaHintBtn.textContent = figmaHintBtn.disabled ? 'HINT(0)' : 'HINT';
+      }
+      
+      // 비활성화 시각적 피드백
+      if (figmaHintBtn.disabled) {
+        figmaHintBtn.style.opacity = '0.5';
+        figmaHintBtn.classList.add('disabled');
+      } else {
+        figmaHintBtn.style.opacity = '1';
+        figmaHintBtn.classList.remove('disabled');
+      }
+    }
+    
+    console.log('💡 힙트 버튼 상태 업데이트 완료');
+  }
+  
+  /**
+   * 전체화면 버튼 상태 업데이트
+   */
+  updateFullscreenButtonState(figmaFullBtn) {
+    if (!figmaFullBtn) return;
+    
+    const isFullscreen = !!(document.fullscreenElement ||
+                          document.webkitFullscreenElement ||
+                          document.mozFullScreenElement ||
+                          document.msFullscreenElement);
+    
+    figmaFullBtn.textContent = isFullscreen ? 'EXIT' : 'FULL';
+    figmaFullBtn.setAttribute('aria-label', 
+      isFullscreen ? '전체화면 종료' : '전체화면 모드');
+    
+    console.log(`🖼️ 전체화면 버튼 상태: ${isFullscreen ? '활성' : '비활성'}`);
   }
   
   /**
@@ -347,6 +518,18 @@ class FigmaGameIntegration {
     // 게임 시작 버튼은 별도 로직으로 처리
     if (figmaBtn.id === 'figmaStartBtn') {
       this.updateStartButtonBasedOnGameState();
+      return;
+    }
+    
+    // 힙트 버튼은 별도 로직으로 처리
+    if (figmaBtn.id === 'figmaHintBtn') {
+      this.updateHintButtonState();
+      return;
+    }
+    
+    // 전체화면 버튼은 별도 로직으로 처리
+    if (figmaBtn.id === 'figmaFullBtn') {
+      this.updateFullscreenButtonState(figmaBtn);
       return;
     }
     
