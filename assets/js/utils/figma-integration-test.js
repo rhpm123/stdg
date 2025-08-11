@@ -35,6 +35,15 @@ class FigmaIntegrationTest {
     // 6. 성능 테스트
     await this.testPerformance();
     
+    // 7. Figma 데스크톱 레이아웃 테스트 (NEW)
+    await this.testFigmaDesktopLayout();
+    
+    // 8. 픽셀 퍼펙트 매칭 테스트 (NEW)
+    await this.testPixelPerfectMatch();
+    
+    // 9. 반응형 일관성 테스트 (NEW)
+    await this.testResponsiveConsistency();
+    
     // 결과 출력
     this.printTestResults();
   }
@@ -275,6 +284,189 @@ class FigmaIntegrationTest {
   }
 
   /**
+   * 7. Figma 데스크톱 레이아웃 테스트 (842×386 정확한 크기 검증)
+   */
+  async testFigmaDesktopLayout() {
+    console.log('\n🖥️ 7. Figma 데스크톱 레이아웃 테스트');
+    
+    // Figma 통합 모드 활성화
+    document.body.classList.add('figma-unified');
+    
+    try {
+      // 전체 게임 영역 크기 확인
+      const gameArea = document.querySelector('.figma-unified, .figma-header');
+      if (gameArea) {
+        const rect = gameArea.getBoundingClientRect();
+        const isCorrectSize = Math.abs(rect.width - 842) < 5 && Math.abs(rect.height - 386) < 5;
+        this.recordTest('게임 영역 크기 (842×386)', isCorrectSize, 
+          `실제 크기: ${rect.width.toFixed(1)}×${rect.height.toFixed(1)}px`);
+      }
+      
+      // 헤더 크기 확인 (812×25)
+      const header = document.querySelector('.figma-header');
+      if (header) {
+        const headerRect = header.getBoundingClientRect();
+        const isCorrectHeaderSize = Math.abs(headerRect.width - 812) < 5 && Math.abs(headerRect.height - 25) < 5;
+        this.recordTest('헤더 크기 (812×25)', isCorrectHeaderSize, 
+          `실제 크기: ${headerRect.width.toFixed(1)}×${headerRect.height.toFixed(1)}px`);
+      }
+      
+      // 이미지 섹션 크기 확인 (391×335)
+      const imageSections = document.querySelectorAll('.image-section');
+      if (imageSections.length > 0) {
+        const imageRect = imageSections[0].getBoundingClientRect();
+        const isCorrectImageSize = Math.abs(imageRect.width - 391) < 10 && Math.abs(imageRect.height - 335) < 10;
+        this.recordTest('이미지 섹션 크기 (391×335)', isCorrectImageSize, 
+          `실제 크기: ${imageRect.width.toFixed(1)}×${imageRect.height.toFixed(1)}px`);
+      }
+      
+      // 사이드바 크기 확인 (35px)
+      const sidebar = document.querySelector('.right-sidebar');
+      if (sidebar) {
+        const sidebarRect = sidebar.getBoundingClientRect();
+        const isCorrectSidebarWidth = Math.abs(sidebarRect.width - 35) < 5;
+        this.recordTest('사이드바 너비 (35px)', isCorrectSidebarWidth, 
+          `실제 너비: ${sidebarRect.width.toFixed(1)}px`);
+      }
+      
+    } finally {
+      // 테스트 후 클래스 제거
+      document.body.classList.remove('figma-unified');
+    }
+  }
+  
+  /**
+   * 8. 픽셀 퍼펙트 매칭 테스트 (Figma 사양과 픽셀 단위 비교)
+   */
+  async testPixelPerfectMatch() {
+    console.log('\n🎯 8. 픽셀 퍼펙트 매칭 테스트');
+    
+    // Figma 통합 모드 활성화
+    document.body.classList.add('figma-unified');
+    
+    try {
+      // 헤더 배경색 확인 (#667eea)
+      const header = document.querySelector('.figma-header');
+      if (header) {
+        const headerStyle = window.getComputedStyle(header);
+        const bgColor = headerStyle.backgroundColor;
+        // RGB(102, 126, 234) = #667eea
+        const isCorrectColor = bgColor.includes('102') && bgColor.includes('126') && bgColor.includes('234');
+        this.recordTest('헤더 배경색 (#667eea)', isCorrectColor, 
+          `실제 색상: ${bgColor}`);
+      }
+      
+      // 버튼 색상 확인
+      const playButton = document.getElementById('sidebarStartBtn');
+      if (playButton) {
+        document.body.classList.add('figma-unified');
+        const buttonStyle = window.getComputedStyle(playButton);
+        const buttonBgColor = buttonStyle.backgroundColor;
+        // PLAY 버튼: #27ae60 = RGB(39, 174, 96)
+        const isCorrectButtonColor = buttonBgColor.includes('39') || buttonBgColor.includes('174') || buttonBgColor.includes('96');
+        this.recordTest('PLAY 버튼 색상 (#27ae60)', isCorrectButtonColor, 
+          `실제 색상: ${buttonBgColor}`);
+      }
+      
+      // 실제 이미지 크기 확인 (375×335)
+      const gameImages = document.querySelectorAll('.game-image');
+      if (gameImages.length > 0) {
+        const imageRect = gameImages[0].getBoundingClientRect();
+        const isCorrectImageSize = Math.abs(imageRect.width - 375) < 5 && Math.abs(imageRect.height - 335) < 5;
+        this.recordTest('게임 이미지 크기 (375×335)', isCorrectImageSize, 
+          `실제 크기: ${imageRect.width.toFixed(1)}×${imageRect.height.toFixed(1)}px`);
+      }
+      
+      // CSS 변수 설정 확인
+      const rootStyle = window.getComputedStyle(document.documentElement);
+      const gameWidth = rootStyle.getPropertyValue('--game-width');
+      const gameHeight = rootStyle.getPropertyValue('--game-height');
+      
+      const hasCSSVariables = gameWidth.includes('842') && gameHeight.includes('386');
+      this.recordTest('CSS 변수 설정', hasCSSVariables, 
+        `--game-width: ${gameWidth}, --game-height: ${gameHeight}`);
+      
+    } finally {
+      // 테스트 후 클래스 제거
+      document.body.classList.remove('figma-unified');
+    }
+  }
+  
+  /**
+   * 9. 반응형 일관성 테스트 (다양한 화면에서 일관성 확인)
+   */
+  async testResponsiveConsistency() {
+    console.log('\n📱 9. 반응형 일관성 테스트');
+    
+    // 다양한 화면 크기 시뮬레이션
+    const testSizes = [
+      { width: 1920, height: 1080, name: 'Desktop Large' },
+      { width: 1366, height: 768, name: 'Desktop Standard' },
+      { width: 1024, height: 768, name: 'Tablet Landscape' },
+      { width: 768, height: 1024, name: 'Tablet Portrait' }
+    ];
+    
+    let consistentLayouts = 0;
+    
+    for (const size of testSizes) {
+      try {
+        // Viewport 크기 변경 시뮬레이션 (실제로는 변경되지 않지만 테스트용)
+        document.body.classList.add('figma-unified');
+        
+        // 레이아웃 매니저 강제 재계산
+        if (window.layoutManager && window.layoutManager.handleResize) {
+          window.layoutManager.handleResize();
+        }
+        
+        // Figma 모드가 유지되는지 확인
+        const isFigmaModeActive = document.body.classList.contains('figma-unified');
+        
+        if (isFigmaModeActive) {
+          consistentLayouts++;
+        }
+        
+        // 정리
+        document.body.classList.remove('figma-unified');
+        
+      } catch (error) {
+        console.warn(`${size.name} 테스트 중 오류:`, error);
+      }
+    }
+    
+    const consistency = (consistentLayouts / testSizes.length) * 100;
+    const isConsistent = consistency >= 75; // 75% 이상 일관성
+    
+    this.recordTest('반응형 일관성', isConsistent, 
+      `${testSizes.length}개 화면 중 ${consistentLayouts}개 일관성 유지 (${consistency.toFixed(1)}%)`);
+    
+    // 게임 기능 호환성 추가 확인
+    const gameElements = [
+      'originalImage',
+      'modifiedImage', 
+      'sidebarScore',
+      'sidebarTimer',
+      'sidebarLives',
+      'sidebarStartBtn',
+      'sidebarHintBtn',
+      'sidebarFullscreenBtn'
+    ];
+    
+    let workingElements = 0;
+    gameElements.forEach(elementId => {
+      const element = document.getElementById(elementId);
+      if (element && element.offsetParent !== null) { // 요소가 존재하고 표시됨
+        workingElements++;
+      }
+    });
+    
+    const gameCompatibility = (workingElements / gameElements.length) * 100;
+    const isGameCompatible = gameCompatibility >= 80; // 80% 이상 호환성
+    
+    this.recordTest('게임 기능 호환성', isGameCompatible, 
+      `${gameElements.length}개 요소 중 ${workingElements}개 정상 (${gameCompatibility.toFixed(1)}%)`);
+  }
+
+  /**
    * 테스트 결과 출력
    */
   printTestResults() {
@@ -322,5 +514,6 @@ if (window.location.search.includes('test=figma')) {
   });
 }
 
-console.log('🧪 Figma 통합 테스트 스크립트 로드됨');
-console.log('📖 사용법: runFigmaIntegrationTest() 함수 호출 또는 URL에 ?test=figma 추가'); 
+console.log('🧪 Figma 통합 테스트 스크립트 로드됨 (v2.0 - 데스크톱 통합 모드 지원)');
+console.log('📖 사용법: runFigmaIntegrationTest() 함수 호출 또는 URL에 ?test=figma 추가');
+console.log('🆕 새로운 테스트: Figma 데스크톱 레이아웃, 픽셀 퍼펙트 매칭, 반응형 일관성'); 

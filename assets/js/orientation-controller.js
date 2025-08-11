@@ -1083,16 +1083,123 @@ class OrientationController {
   }
   
   /**
+   * Figma 데스크톱 통합 모드 활성화
+   */
+  enableFigmaDesktopMode() {
+    try {
+      // body에 figma-unified 클래스 추가
+      document.body.classList.add('figma-unified');
+      
+      // gameState 업데이트
+      if (typeof gameState !== 'undefined' && gameState.orientation) {
+        gameState.orientation.figmaMode = true;
+        gameState.orientation.layoutMode = 'figma-unified';
+        
+        // figmaDesktop 프리셋 적용
+        if (gameState.orientation.presets && gameState.orientation.presets.figmaDesktop) {
+          const preset = gameState.orientation.presets.figmaDesktop;
+          Object.assign(gameState.orientation, preset);
+        }
+      }
+      
+      console.log('🖥️ Figma 데스크톱 통합 모드 활성화');
+      return true;
+    } catch (error) {
+      console.error('❌ Figma 데스크톱 모드 활성화 실패:', error);
+      return false;
+    }
+  }
+  
+  /**
+   * Figma 모드 자동 감지 및 활성화
+   */
+  detectAndActivateFigmaMode() {
+    try {
+      // URL 파라미터 확인
+      const urlParams = new URLSearchParams(window.location.search);
+      const hasFigmaParam = urlParams.has('figma') || urlParams.get('test') === 'figma';
+      
+      // 화면 크기 기반 감지 (선택적)
+      const isDesktopSize = window.innerWidth >= 842 && window.innerHeight >= 386;
+      
+      if (hasFigmaParam || isDesktopSize) {
+        return this.enableFigmaDesktopMode();
+      }
+      
+      return false;
+    } catch (error) {
+      console.error('❌ Figma 모드 자동 감지 실패:', error);
+      return false;
+    }
+  }
+  
+  /**
+   * 전체화면과 Figma 모드 연동 토글
+   * @returns {Promise<boolean>} 성공 여부
+   */
+  async toggleFullscreenWithFigma() {
+    try {
+      if (document.fullscreenElement) {
+        // 전체화면 종료 시 Figma 모드 유지
+        await document.exitFullscreen();
+        console.log('🔙 전체화면 종료 (Figma 모드 유지)');
+        return true;
+      } else {
+        // 전체화면 진입 시 Figma 모드 활성화
+        this.enableFigmaDesktopMode();
+        await document.documentElement.requestFullscreen();
+        console.log('🎆 전체화면 + Figma 통합 모드 활성화');
+        return true;
+      }
+    } catch (error) {
+      console.error('❌ 전체화면 + Figma 모드 토글 실패:', error);
+      return false;
+    }
+  }
+  
+  /**
+   * 레이아웃 전환 애니메이션 적용
+   * @param {number} duration 애니메이션 지속 시간 (밀리초)
+   */
+  applyLayoutTransition(duration = 300) {
+    try {
+      const elements = [
+        document.querySelector('.main-layout-wrapper'),
+        document.querySelector('.game-header-top'),
+        document.querySelector('.images-container'),
+        document.querySelector('.right-sidebar')
+      ];
+      
+      elements.forEach(element => {
+        if (element) {
+          element.style.transition = `all ${duration}ms ease-in-out`;
+          
+          // 애니메이션 완료 후 transition 제거
+          setTimeout(() => {
+            element.style.transition = '';
+          }, duration + 50);
+        }
+      });
+      
+      console.log(`🎭 레이아웃 전환 애니메이션 적용 (${duration}ms)`);
+    } catch (error) {
+      console.error('❌ 레이아웃 전환 애니메이션 적용 실패:', error);
+    }
+  }
+  
+  /**
    * Figma 디자인 모드 비활성화
    */
   disableFigmaMode() {
     try {
-      // body에서 figma-landscape-mode 클래스 제거
+      // 모든 Figma 관련 클래스 제거
       document.body.classList.remove('figma-landscape-mode');
+      document.body.classList.remove('figma-unified');
       
       // gameState 업데이트
       if (typeof gameState !== 'undefined' && gameState.orientation) {
         gameState.orientation.figmaMode = false;
+        gameState.orientation.layoutMode = 'auto';
       }
       
       console.log('🔄 Figma 디자인 모드 비활성화');
@@ -1140,32 +1247,48 @@ if (typeof window !== 'undefined' &&
 if (typeof window !== 'undefined') {
   console.log('✅ OrientationController 통합 모듈 로드 완료 - ES6 import 제거됨');
   
-  // FULL 버튼 이벤트 핸들러 설정
+  // FULL 버튼 이벤트 핸들러 설정 (Figma 통합 모드 지원)
   document.addEventListener('DOMContentLoaded', () => {
     const fullscreenBtn = document.getElementById('sidebarFullscreenBtn');
     if (fullscreenBtn) {
       fullscreenBtn.addEventListener('click', async () => {
         try {
-          if (window.orientationController && 
-              typeof window.orientationController.toggleFullscreen === 'function') {
-            const success = await window.orientationController.toggleFullscreen();
+          if (window.orientationController) {
+            // 레이아웃 전환 애니메이션 적용
+            window.orientationController.applyLayoutTransition(300);
+            
+            // Figma 모드와 연동된 전체화면 토글
+            const success = await window.orientationController.toggleFullscreenWithFigma();
             
             if (success) {
-              console.log('🎆 FULL 버튼: 전체화면 전환 성공');
+              console.log('🎆 FULL 버튼: Figma 통합 모드 + 전체화면 전환 성공');
             } else {
-              console.log('⚠️ FULL 버튼: 전체화면 전환 실패');
+              console.log('⚠️ FULL 버튼: 전환 실패, 기본 토글 시도');
+              // 대안: 기본 전체화면 토글
+              await window.orientationController.toggleFullscreen();
             }
           } else {
-            console.error('❌ OrientationController가 없거나 toggleFullscreen 메서드가 없습니다');
+            console.error('❌ OrientationController가 초기화되지 않았습니다');
           }
         } catch (error) {
           console.error('❌ FULL 버튼 클릭 처리 중 오류:', error);
         }
       });
       
-      console.log('🔘 FULL 버튼 이벤트 핸들러 등록 완료');
+      console.log('🔘 FULL 버튼 이벤트 핸들러 등록 완료 (Figma 통합 모드 지원)');
     } else {
       console.warn('⚠️ FULL 버튼(sidebarFullscreenBtn)을 찾을 수 없습니다');
+    }
+    
+    // 자동 Figma 모드 감지 및 활성화
+    if (window.orientationController && 
+        typeof window.orientationController.detectAndActivateFigmaMode === 'function') {
+      setTimeout(() => {
+        const activated = window.orientationController.detectAndActivateFigmaMode();
+        if (activated) {
+          console.log('🎯 자동 Figma 모드 감지 및 활성화 완료');
+        }
+      }, 100);
     }
   });
 }

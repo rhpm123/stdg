@@ -69,6 +69,20 @@ let gameState = {
         compactSidebar: true,      // 컴팩트 사이드바 모드
         maxImageSize: true,        // 이미지 최대화
         figmaMode: true            // Figma 디자인 모드 활성화
+      },
+      figmaDesktop: {
+        layoutMode: 'figma-unified',    // Figma 통합 레이아웃 모드
+        dimensions: { width: 842, height: 386 },  // 전체 게임 영역 크기
+        headerHeight: 25,              // 헤더 높이
+        sidebarWidth: 35,              // 사이드바 너비
+        imageSize: { width: 375, height: 335 },   // 실제 이미지 크기
+        bottomBarMode: 'hidden',       // bottom-bar 숨김 (사이드바 사용)
+        enableFullscreen: true,        // 전체화면 지원
+        showOrientationOverlay: false, // 회전 안내 불필요
+        figmaMode: true,              // Figma 디자인 모드 활성화
+        pixelPerfect: true,           // 픽셀 퍼펙트 모드
+        unifiedLayout: true,          // 데스크톱/모바일 통일 레이아웃
+        animationDuration: 300        // 레이아웃 전환 애니메이션 (0.3초)
       }
     }
   }

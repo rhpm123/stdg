@@ -217,7 +217,382 @@ class PerformanceMonitor {
 }
 
 // 전역 인스턴스 생성
+
+// 전역 인스턴스 생성
 const performanceMonitor = new PerformanceMonitor();
+
+/**
+ * 게임 성능 최적화 확장 모듈
+ */
+class GamePerformanceOptimizer {
+  constructor() {
+    this.imageCache = new Map();
+    this.preloadQueue = [];
+    this.isPreloading = false;
+    this.touchPerformance = {
+      lastTouchTime: 0,
+      touchResponseThreshold: 16 // 60fps = 16.67ms
+    };
+    this.particlePool = [];
+    this.maxParticlePoolSize = 50;
+    
+    this.initializeOptimizations();
+    console.log('🚀 게임 성능 최적화 모듈 초기화 완료');
+  }
+  
+  /**
+   * 최적화 초기화
+   */
+  initializeOptimizations() {
+    this.setupImagePreloading();
+    this.setupParticlePool();
+    this.optimizeTouchHandling();
+    this.setupMemoryCleanup();
+  }
+  
+  /**
+   * 이미지 preloading 시스템
+   */
+  setupImagePreloading() {
+    // Service Worker를 통한 이미지 캐싱
+    if ('serviceWorker' in navigator) {
+      this.registerServiceWorker();
+    }
+    
+    // 이미지 preload 전략
+    this.preloadCriticalImages();
+  }
+  
+  /**
+   * Critical 이미지 preload
+   */
+  async preloadCriticalImages() {
+    const criticalImages = [
+      '/api/image-sets', // 게임 이미지 목록
+    ];
+    
+    for (const imageUrl of criticalImages) {
+      try {
+        await this.preloadImage(imageUrl);
+      } catch (error) {
+        console.warn('⚠️ 이미지 preload 실패:', imageUrl, error);
+      }
+    }
+  }
+  
+  /**
+   * 개별 이미지 preload
+   */
+  preloadImage(url) {
+    return new Promise((resolve, reject) => {
+      if (this.imageCache.has(url)) {
+        resolve(this.imageCache.get(url));
+        return;
+      }
+      
+      const img = new Image();
+      img.onload = () => {
+        this.imageCache.set(url, img);
+        resolve(img);
+      };
+      img.onerror = reject;
+      img.src = url;
+    });
+  }
+  
+  /**
+   * 파티클 오브젝트 풀 설정
+   */
+  setupParticlePool() {
+    for (let i = 0; i < this.maxParticlePoolSize; i++) {
+      const particle = this.createParticleElement();
+      particle.style.display = 'none';
+      this.particlePool.push(particle);
+    }
+  }
+  
+  /**
+   * 파티클 요소 생성
+   */
+  createParticleElement() {
+    const particle = document.createElement('div');
+    particle.className = 'optimized-particle';
+    particle.style.position = 'absolute';
+    particle.style.pointerEvents = 'none';
+    particle.style.willChange = 'transform, opacity';
+    particle.style.borderRadius = '50%';
+    return particle;
+  }
+  
+  /**
+   * 파티클 가져오기 (풀에서)
+   */
+  getParticleFromPool() {
+    for (let particle of this.particlePool) {
+      if (particle.style.display === 'none') {
+        return particle;
+      }
+    }
+    
+    // 풀이 모두 사용 중이면 새로 생성
+    const newParticle = this.createParticleElement();
+    this.particlePool.push(newParticle);
+    return newParticle;
+  }
+  
+  /**
+   * 파티클 반환 (풀로)
+   */
+  returnParticleToPool(particle) {
+    particle.style.display = 'none';
+    particle.style.transform = 'scale(0)';
+    particle.style.opacity = '0';
+    particle.className = 'optimized-particle';
+    
+    if (particle.parentNode) {
+      particle.parentNode.removeChild(particle);
+    }
+  }
+  
+  /**
+   * 터치 핸들링 최적화
+   */
+  optimizeTouchHandling() {
+    // Passive event listeners for better performance
+    const passiveEvents = ['touchstart', 'touchmove', 'touchend'];
+    
+    passiveEvents.forEach(eventType => {
+      document.addEventListener(eventType, (e) => {
+        this.handleOptimizedTouch(e);
+      }, { passive: true });
+    });
+  }
+  
+  /**
+   * 최적화된 터치 핸들링
+   */
+  handleOptimizedTouch(event) {
+    const now = performance.now();
+    const timeSinceLastTouch = now - this.touchPerformance.lastTouchTime;
+    
+    // 너무 빠른 연속 터치 제한 (디바운싱)
+    if (timeSinceLastTouch < this.touchPerformance.touchResponseThreshold) {
+      return;
+    }
+    
+    this.touchPerformance.lastTouchTime = now;
+    
+    // 터치 지연 시간 측정
+    if (event.type === 'touchend') {
+      const touchLatency = now - (event.timeStamp || now);
+      if (touchLatency > 50) {
+        console.warn('⚠️ 터치 지연 감지:', touchLatency + 'ms');
+      }
+    }
+  }
+  
+  /**
+   * 메모리 정리 설정
+   */
+  setupMemoryCleanup() {
+    // 5분마다 메모리 정리
+    setInterval(() => {
+      this.performMemoryCleanup();
+    }, 5 * 60 * 1000);
+    
+    // 페이지 숨김 시 정리
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        this.performMemoryCleanup();
+      }
+    });
+  }
+  
+  /**
+   * 메모리 정리 실행
+   */
+  performMemoryCleanup() {
+    console.log('🧹 메모리 정리 시작...');
+    
+    // 이미지 캐시 정리 (사용하지 않는 이미지)
+    const maxCacheSize = 20;
+    if (this.imageCache.size > maxCacheSize) {
+      const entries = Array.from(this.imageCache.entries());
+      const toDelete = entries.slice(0, entries.length - maxCacheSize);
+      
+      toDelete.forEach(([url]) => {
+        this.imageCache.delete(url);
+      });
+      
+      console.log(`🗑️ 이미지 캐시 정리: ${toDelete.length}개 항목 삭제`);
+    }
+    
+    // 파티클 풀 정리
+    const unusedParticles = this.particlePool.filter(p => p.style.display === 'none');
+    if (unusedParticles.length > this.maxParticlePoolSize) {
+      const toRemove = unusedParticles.slice(this.maxParticlePoolSize);
+      toRemove.forEach(particle => {
+        const index = this.particlePool.indexOf(particle);
+        if (index > -1) {
+          this.particlePool.splice(index, 1);
+        }
+      });
+      
+      console.log(`🗑️ 파티클 풀 정리: ${toRemove.length}개 요소 삭제`);
+    }
+    
+    // 강제 가비지 컬렉션 힌트 (지원되는 경우)
+    if (window.gc) {
+      window.gc();
+    }
+    
+    console.log('✅ 메모리 정리 완료');
+  }
+  
+  /**
+   * Service Worker 등록
+   */
+  async registerServiceWorker() {
+    try {
+      const registration = await navigator.serviceWorker.register('/sw.js');
+      console.log('✅ Service Worker 등록 성공:', registration);
+    } catch (error) {
+      console.warn('⚠️ Service Worker 등록 실패:', error);
+    }
+  }
+  
+  /**
+   * 성능 벤치마크 실행
+   */
+  async runPerformanceBenchmark() {
+    console.log('🏃‍♂️ 성능 벤치마크 시작...');
+    
+    const benchmarks = {
+      imageLoading: await this.benchmarkImageLoading(),
+      clickResponse: await this.benchmarkClickResponse(),
+      particleRendering: await this.benchmarkParticleRendering(),
+      memoryUsage: this.benchmarkMemoryUsage()
+    };
+    
+    console.log('📊 성능 벤치마크 결과:', benchmarks);
+    return benchmarks;
+  }
+  
+  /**
+   * 이미지 로딩 벤치마크
+   */
+  async benchmarkImageLoading() {
+    const startTime = performance.now();
+    const testImage = '/favicon.ico'; // 작은 테스트 이미지
+    
+    try {
+      await this.preloadImage(testImage);
+      const endTime = performance.now();
+      return {
+        duration: endTime - startTime,
+        success: true
+      };
+    } catch (error) {
+      return {
+        duration: -1,
+        success: false,
+        error: error.message
+      };
+    }
+  }
+  
+  /**
+   * 클릭 응답 벤치마크
+   */
+  async benchmarkClickResponse() {
+    const testClicks = 10;
+    const durations = [];
+    
+    for (let i = 0; i < testClicks; i++) {
+      const startTime = performance.now();
+      
+      // 가상 클릭 이벤트 생성
+      const event = new MouseEvent('click', {
+        clientX: Math.random() * window.innerWidth,
+        clientY: Math.random() * window.innerHeight
+      });
+      
+      // 클릭 처리 시뮬레이션
+      this.handleOptimizedTouch(event);
+      
+      const endTime = performance.now();
+      durations.push(endTime - startTime);
+      
+      // 다음 테스트까지 잠시 대기
+      await new Promise(resolve => setTimeout(resolve, 10));
+    }
+    
+    const avgDuration = durations.reduce((a, b) => a + b) / durations.length;
+    return {
+      averageResponseTime: avgDuration,
+      minResponseTime: Math.min(...durations),
+      maxResponseTime: Math.max(...durations)
+    };
+  }
+  
+  /**
+   * 파티클 렌더링 벤치마크
+   */
+  async benchmarkParticleRendering() {
+    const startTime = performance.now();
+    const testParticles = 20;
+    const particles = [];
+    
+    // 파티클 생성 테스트
+    for (let i = 0; i < testParticles; i++) {
+      const particle = this.getParticleFromPool();
+      particles.push(particle);
+    }
+    
+    // 파티클 반환 테스트
+    particles.forEach(particle => {
+      this.returnParticleToPool(particle);
+    });
+    
+    const endTime = performance.now();
+    
+    return {
+      duration: endTime - startTime,
+      particlesPerSecond: (testParticles / (endTime - startTime)) * 1000
+    };
+  }
+  
+  /**
+   * 메모리 사용량 벤치마크
+   */
+  benchmarkMemoryUsage() {
+    if (!performance.memory) {
+      return { supported: false };
+    }
+    
+    return {
+      supported: true,
+      usedJSHeapSize: Math.round(performance.memory.usedJSHeapSize / 1024 / 1024),
+      totalJSHeapSize: Math.round(performance.memory.totalJSHeapSize / 1024 / 1024),
+      jsHeapSizeLimit: Math.round(performance.memory.jsHeapSizeLimit / 1024 / 1024),
+      cacheSize: this.imageCache.size,
+      particlePoolSize: this.particlePool.length
+    };
+  }
+}
+
+// 전역 성능 최적화 인스턴스 생성
+const gamePerformanceOptimizer = new GamePerformanceOptimizer();
+
+// 전역 접근을 위한 export
+if (typeof window !== 'undefined') {
+  window.performanceMonitor = performanceMonitor;
+  window.gamePerformanceOptimizer = gamePerformanceOptimizer;
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { PerformanceMonitor, GamePerformanceOptimizer };
+}
 
 // 모듈 내보내기
 if (typeof module !== 'undefined' && module.exports) {

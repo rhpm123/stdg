@@ -35,6 +35,11 @@ class LayoutManager {
     this.previousFigmaMode = false;
     this.figmaTransitionInProgress = false;
     
+    // Figma 데스크톱 통합 모드 관리
+    this.figmaDesktopMode = false;
+    this.previousFigmaDesktopMode = false;
+    this.figmaDesktopTransitionInProgress = false;
+    
     
     // 히스테리시스 마진 설정 (±20px)
     this.hysteresisMargin = 20;
@@ -294,6 +299,9 @@ class LayoutManager {
       
       // Figma 모드 상태 감지 및 처리
       this.checkFigmaMode();
+      
+      // Figma 데스크톱 모드 상태 감지 및 처리
+      this.checkFigmaDesktopMode();
       
       const endTime = performance.now();
       const afterWidth = this.sidebarWidth[this.deviceType];
@@ -753,7 +761,201 @@ class LayoutManager {
   }
   
   /**
-   * Figma 레이아웃 최적화
+   * Figma 데스크톱 모드 자동 감지
+   */
+  checkFigmaDesktopMode() {
+    try {
+      // 순환 참조 방지
+      if (this.figmaDesktopTransitionInProgress) {
+        return;
+      }
+      
+      // gameState에서 Figma 모드 상태 확인
+      const currentFigmaDesktopMode = !!(
+        (typeof gameState !== 'undefined' && 
+         gameState.orientation && 
+         gameState.orientation.layoutMode === 'figma-unified') ||
+        document.body.classList.contains('figma-unified')
+      );
+      
+      // 상태 변화 감지
+      if (this.figmaDesktopMode !== currentFigmaDesktopMode) {
+        console.log('🔄 Figma 데스크톱 모드 변화 감지:', {
+          이전: this.figmaDesktopMode,
+          현재: currentFigmaDesktopMode
+        });
+        
+        this.previousFigmaDesktopMode = this.figmaDesktopMode;
+        this.figmaDesktopMode = currentFigmaDesktopMode;
+        
+        // 전환 처리
+        this.handleFigmaDesktopTransition();
+      }
+    } catch (error) {
+      console.error('❌ Figma 데스크톱 모드 감지 실패:', error);
+    }
+  }
+  
+  /**
+   * Figma 데스크톱 모드 전환 처리
+   */
+  handleFigmaDesktopTransition() {
+    try {
+      // 전환 진행 중 플래그 설정
+      this.figmaDesktopTransitionInProgress = true;
+      
+      if (this.figmaDesktopMode) {
+        // Figma 데스크톱 모드 활성화
+        this.enableFigmaDesktopLayoutMode();
+      } else {
+        // Figma 데스크톱 모드 비활성화
+        this.disableFigmaDesktopLayoutMode();
+      }
+      
+      // 전환 완료 후 플래그 해제
+      setTimeout(() => {
+        this.figmaDesktopTransitionInProgress = false;
+      }, 350); // 애니메이션 시간 + 여유시간
+      
+    } catch (error) {
+      console.error('❌ Figma 데스크톱 모드 전환 처리 실패:', error);
+      this.figmaDesktopTransitionInProgress = false;
+    }
+  }
+  
+  /**
+   * Figma 데스크톱 레이아웃 모드 활성화
+   */
+  enableFigmaDesktopLayoutMode() {
+    try {
+      console.log('🖥️ Figma 데스크톱 레이아웃 모드 활성화 중...');
+      
+      // 부드러운 전환을 위한 애니메이션 설정
+      document.body.style.transition = 'all 0.3s ease-in-out';
+      
+      // Figma 데스크톱 레이아웃 최적화 적용
+      this.optimizeFigmaDesktopLayout();
+      
+      // 기존 레이아웃 모드 비활성화
+      this.currentMode = 'figma-desktop';
+      
+      // 애니메이션 완료 후 transition 제거
+      setTimeout(() => {
+        document.body.style.transition = '';
+      }, 300);
+      
+      console.log('✅ Figma 데스크톱 레이아웃 모드 활성화 완료');
+    } catch (error) {
+      console.error('❌ Figma 데스크톱 레이아웃 모드 활성화 실패:', error);
+    }
+  }
+  
+  /**
+   * Figma 데스크톱 레이아웃 모드 비활성화
+   */
+  disableFigmaDesktopLayoutMode() {
+    try {
+      console.log('🔄 Figma 데스크톱 레이아웃 모드 비활성화 중...');
+      
+      // 부드러운 전환을 위한 애니메이션 설정
+      document.body.style.transition = 'all 0.3s ease-in-out';
+      
+      // CSS 변수 원래대로 복원
+      const root = document.documentElement;
+      root.style.removeProperty('--game-width');
+      root.style.removeProperty('--game-height');
+      root.style.removeProperty('--figma-header-height');
+      root.style.removeProperty('--figma-sidebar-width');
+      
+      // 기본 레이아웃 모드로 복원
+      this.determineInitialMode();
+      
+      // 현재 모드에 따른 레이아웃 적용
+      if (this.currentMode === 'sidebar') {
+        this.applySidebarMode();
+      } else {
+        this.applyBottomBarMode();
+      }
+      
+      // 애니메이션 완료 후 transition 제거
+      setTimeout(() => {
+        document.body.style.transition = '';
+      }, 300);
+      
+      console.log('✅ Figma 데스크톱 레이아웃 모드 비활성화 완료');
+    } catch (error) {
+      console.error('❌ Figma 데스크톱 레이아웃 모드 비활성화 실패:', error);
+    }
+  }
+  
+  /**
+   * Figma 데스크톱 레이아웃 최적화
+   */
+  optimizeFigmaDesktopLayout() {
+    try {
+      const root = document.documentElement;
+      
+      // Figma 디자인 사양에 맞는 CSS 변수 설정
+      root.style.setProperty('--game-width', '842px');
+      root.style.setProperty('--game-height', '386px');
+      root.style.setProperty('--figma-header-height', '25px');
+      root.style.setProperty('--figma-sidebar-width', '35px');
+      
+      // 이미지 컨테이너 정확한 위치 설정
+      const imagesContainer = document.querySelector('.images-container');
+      if (imagesContainer) {
+        // Figma 사양: 787×335px (메인 게임 영역에서 사이드바 제외)
+        imagesContainer.style.width = '787px';
+        imagesContainer.style.height = '335px';
+        imagesContainer.style.display = 'flex';
+        imagesContainer.style.gap = '5px';
+      }
+      
+      // 이미지 섹션 정확한 크기 설정
+      const imageSections = document.querySelectorAll('.image-section');
+      imageSections.forEach(section => {
+        section.style.width = '391px';
+        section.style.height = '335px';
+        section.style.maxWidth = '391px';
+        section.style.maxHeight = '335px';
+      });
+      
+      // 실제 이미지 크기 설정
+      const gameImages = document.querySelectorAll('.game-image');
+      gameImages.forEach(image => {
+        image.style.width = '375px';
+        image.style.height = '335px';
+        image.style.maxWidth = '375px';
+        image.style.maxHeight = '335px';
+      });
+      
+      // 사이드바 고정 크기 설정
+      const sidebar = document.querySelector('.right-sidebar');
+      if (sidebar) {
+        sidebar.style.width = '35px';
+        sidebar.style.minWidth = '35px';
+        sidebar.style.maxWidth = '35px';
+        sidebar.style.height = '335px';
+      }
+      
+      // 메인 레이아웃 래퍼 설정
+      const mainLayoutWrapper = document.querySelector('.main-layout-wrapper');
+      if (mainLayoutWrapper) {
+        mainLayoutWrapper.style.width = '822px';
+        mainLayoutWrapper.style.height = '335px';
+        mainLayoutWrapper.style.display = 'grid';
+        mainLayoutWrapper.style.gridTemplateColumns = '1fr 35px';
+        mainLayoutWrapper.style.gap = '0';
+      }
+      
+      console.log('🖥️ Figma 데스크톱 레이아웃 최적화 완료');
+    } catch (error) {
+      console.error('❌ Figma 데스크톱 레이아웃 최적화 실패:', error);
+    }
+  }
+  
+  /**
+   * Figma 레이아웃 최적화 (기존 모바일 Figma 모드용)
    */
   optimizeFigmaLayout() {
     try {
