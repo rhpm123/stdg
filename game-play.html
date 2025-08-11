@@ -687,7 +687,7 @@
       const requiredModules = ['gameState', 'healthBarSystem', 'gameLogic'];
       
       for (const moduleName of requiredModules) {
-                const maxRetries = 15; // 3초 타임아웃 (200ms * 15)
+                        const maxRetries = 25; // 5초 타임아웃 (200ms * 25) - 더 많은 시간 제공
         let retryCount = 0;
         
         while (retryCount < maxRetries) {
@@ -726,7 +726,7 @@
       const moduleMap = {
         'gameState': () => typeof window.gameState !== 'undefined',
         'healthBarSystem': () => typeof window.healthBarSystem !== 'undefined',
-        'gameLogic': () => typeof window.gameLogic !== 'undefined' || typeof window.loadGameData === 'function'
+                'gameLogic': () => typeof window.gameLogic !== 'undefined' || typeof window.loadGameData === 'function' || typeof loadGameData === 'function' || typeof startGame === 'function'
       };
       
       const checkFunction = moduleMap[moduleName];
