@@ -11,6 +11,8 @@ class FigmaGameIntegration {
     this.isInitialized = false;
     this.syncInterval = null;
     this.lastScore = 0; // 점수 변화 감지용
+    this.lastButtonStates = {}; // 버튼 상태 변화 감지용
+    this.lastGameState = null; // 게임 상태 변화 감지용
     
     // 요소 매핑 테이블
     this.elementMap = {
@@ -149,51 +151,51 @@ class FigmaGameIntegration {
   }
   
   /**
-   * 힙트 버튼 전용 핸들러 설정
+   * 힌트 버튼 전용 핸들러 설정
    */
   setupHintButtonHandler(figmaHintBtn, originalHintBtn) {
     figmaHintBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      console.log('💡 Figma 힙트 버튼 클릭!');
+      console.log('💡 Figma 힌트 버튼 클릭!');
       
       // 게임 상태 확인
       if (typeof gameState === 'undefined' || !gameState.isGameActive || gameState.isPaused) {
-        console.log('⚠️ 게임이 비활성화 상태 - 힙트 사용 불가');
+        console.log('⚠️ 게임이 비활성화 상태 - 힌트 사용 불가');
         if (typeof showMessage === 'function') {
-          showMessage('게임이 진행 중일 때만 힙트를 사용할 수 있습니다.', 'error');
+          showMessage('게임이 진행 중일 때만 힌트를 사용할 수 있습니다.', 'error');
         }
         return;
       }
       
-      // 힙트 버튼 상태 확인
+      // 힌트 버튼 상태 확인
       if (figmaHintBtn.disabled) {
-        console.log('⚠️ 힙트 버튼이 비활성화됨');
+        console.log('⚠️ 힌트 버튼이 비활성화됨');
         if (typeof showMessage === 'function') {
-          showMessage('힙트를 모두 사용했습니다.', 'warning');
+          showMessage('힌트를 모두 사용했습니다.', 'warning');
         }
         return;
       }
       
-      // 힙트 기능 호출
+      // 힌트 기능 호출
       try {
         if (typeof showHint === 'function') {
           console.log('🚀 showHint 함수 호출');
           showHint();
           
-          // 힙트 사용 후 버튼 상태 업데이트
+          // 힌트 사용 후 버튼 상태 업데이트
           this.updateHintButtonState();
         } else {
           throw new Error('showHint 함수를 찾을 수 없습니다.');
         }
       } catch (error) {
-        console.error('❌ 힙트 사용 실패:', error);
+        console.error('❌ 힌트 사용 실패:', error);
         if (typeof showMessage === 'function') {
-          showMessage('힙트 사용에 실패했습니다.', 'error');
+          showMessage('힌트 사용에 실패했습니다.', 'error');
         }
       }
     });
     
-    console.log('✅ 힙트 버튼 전용 핸들러 설정 완료');
+    console.log('✅ 힌트 버튼 전용 핸들러 설정 완료');
   }
   
   /**
@@ -252,21 +254,21 @@ class FigmaGameIntegration {
   }
   
   /**
-   * 힙트 버튼 상태 업데이트
+   * 힌트 버튼 상태 업데이트
    */
   updateHintButtonState() {
     const figmaHintBtn = document.getElementById('figmaHintBtn');
     if (!figmaHintBtn) return;
     
-    // 기존 힙트 버튼 상태와 동기화
+    // 기존 힌트 버튼 상태와 동기화
     const originalHintBtn = document.getElementById('hintBtn');
     if (originalHintBtn) {
       figmaHintBtn.disabled = originalHintBtn.disabled;
       
-      // 힙트 개수 정보 추출 시도
+      // 힌트 개수 정보 추출 시도
       const hintText = originalHintBtn.textContent;
       if (hintText && hintText.includes('(')) {
-        // "힙트 (3/5)" 형식에서 숫자 추출
+        // "힌트 (3/5)" 형식에서 숫자 추출
         const match = hintText.match(/\((\d+)\/(\d+)\)/);
         if (match) {
           const remaining = parseInt(match[1]);
@@ -294,7 +296,7 @@ class FigmaGameIntegration {
       }
     }
     
-    console.log('💡 힙트 버튼 상태 업데이트 완료');
+    console.log('💡 힌트 버튼 상태 업데이트 완료');
   }
   
   /**
@@ -396,6 +398,8 @@ class FigmaGameIntegration {
         console.warn('⚠️ 알 수 없는 버튼 상태:', state);
     }
     
+    // 상태 저장 및 로그 출력 (상태가 변한 경우에만)
+    figmaStartBtn.setAttribute('data-current-state', state);
     console.log(`🔄 게임 시작 버튼 상태 변경: ${state}`);
   }
   
@@ -481,7 +485,7 @@ class FigmaGameIntegration {
     
     this.syncInterval = setInterval(() => {
       this.syncAllElements();
-    }, 1000); // 1초마다 동기화
+        }, 5000); // 5초마다 동기화 (무한 로그 방지)
   }
   
   /**
@@ -521,7 +525,7 @@ class FigmaGameIntegration {
       return;
     }
     
-    // 힙트 버튼은 별도 로직으로 처리
+    // 힌트 버튼은 별도 로직으로 처리
     if (figmaBtn.id === 'figmaHintBtn') {
       this.updateHintButtonState();
       return;

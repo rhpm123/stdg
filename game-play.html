@@ -898,12 +898,13 @@
     window.addEventListener('beforeunload', () => {
       hideAnswerPoints();
     });
-// 게임 시작 버튼 이벤트 리스너 추가
+// 게임 시작 버튼 이벤트 리스너 추가 (실제 존재하는 버튼들로 수정)
 document.addEventListener('DOMContentLoaded', () => {
-  const startBtn = document.getElementById('sidebarStartBtn');
-  if (startBtn) {
-    startBtn.addEventListener('click', () => {
-      console.log('🎮 게임 시작 버튼 클릭됨!');
+  // Figma 시작 버튼
+  const figmaStartBtn = document.getElementById('figmaStartBtn');
+  if (figmaStartBtn) {
+    figmaStartBtn.addEventListener('click', () => {
+      console.log('🎮 Figma 게임 시작 버튼 클릭됨!');
       if (typeof startGame === 'function') {
         startGame();
       } else {
@@ -911,18 +912,27 @@ document.addEventListener('DOMContentLoaded', () => {
         showMessage('게임 시작 함수가 로드되지 않았습니다. 페이지를 새로고침해 주세요.', 'error');
       }
     });
-    console.log('✅ 게임 시작 버튼 이벤트 리스너 등록 완료');
-  } else {
-    console.error('게임 시작 버튼(sidebarStartBtn)을 찾을 수 없습니다.');
+    console.log('✅ Figma 게임 시작 버튼 이벤트 리스너 등록 완료');
   }
   
-  // 게임 데이터 자동 로딩
-  if (typeof loadGameData === 'function') {
-    loadGameData();
-    console.log('🔄 게임 데이터 로딩 시작');
-  } else {
-    console.error('loadGameData 함수가 정의되지 않았습니다.');
+  // 기존 시작 버튼
+  const startBtn = document.getElementById('startBtn');
+  if (startBtn) {
+    console.log('✅ 기존 게임 시작 버튼 확인됨');
   }
+  
+  // 게임 데이터 자동 로딩 (안전한 방식으로 수정)
+  setTimeout(() => {
+    if (typeof loadGameData === 'function') {
+      loadGameData();
+      console.log('🔄 게임 데이터 로딩 시작');
+    } else if (typeof window.loadGameData === 'function') {
+      window.loadGameData();
+      console.log('🔄 게임 데이터 로딩 시작 (window)');
+    } else {
+      console.warn('⚠️ loadGameData 함수를 찾을 수 없음 - 자동 초기화 시스템이 처리합니다.');
+    }
+  }, 100); // 100ms 지연으로 안전한 로딩
 });
 
 
