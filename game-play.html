@@ -5,48 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>틀린그림찾기 게임</title>
   
-  <!-- 캐시 무력화 스크립트 (개발용) -->
-  <script src="assets/js/cache-buster.js"></script>
   
-  <!-- JavaScript 강제 실행 스크립트 (개발용) -->
-  <script src="assets/js/force-js-execution.js"></script>
-  
-  <!-- 응급 CSS 주입 스크립트 (개발용) -->
-  <script src="assets/js/emergency-css-injection.js"></script>
-  
-  <!-- CSS 모듈 (성능 최적화됨) -->
-  <!-- 최적화된 CSS 로더 -->
-  <link rel="stylesheet" href="assets/css/game/optimal.css">
-  <!-- Figma 정확한 디자인 CSS -->
-  <!-- Figma 정확한 디자인 CSS -->
+  <!-- 게임 스타일시트 -->
   <link rel="stylesheet" href="assets/css/game/figma-exact.css">
-  
-  <!-- 화면 꼉 차게 표시를 위한 추가 CSS -->
   <link rel="stylesheet" href="assets/css/game/fullscreen-fix.css">
   
-  
-  <!-- Figma 통합 테스트 스크립트 (개발 모드) -->
-    <script src="assets/js/utils/figma-integration-test.js"></script>
-    
-    <!-- Figma 모드 강제 활성화 스크립트 -->
-    <script>
-      // URL에 figma 파라미터가 있으면 즉시 Figma 모드 활성화
-      if (window.location.search.includes('figma') || window.location.search.includes('test=figma')) {
-        document.addEventListener('DOMContentLoaded', () => {
-          document.body.classList.add('figma-unified');
-          console.log('🎨 Figma 통합 모드 활성화 완료!');
-          
-                    // 전체화면 모드도 즉시 활성화
-          setTimeout(() => {
-            if (document.documentElement.requestFullscreen) {
-              document.documentElement.requestFullscreen().catch(err => {
-                console.log('전체화면 요청 실패:', err);
-              });
-            }
-          }, 1000);
-        });
-      }
-    </script>
   </head>
   <body>
   <!-- 회전 안내 오버레이 -->
@@ -182,43 +145,20 @@
     </div>
   </div>
   
-            <!-- JavaScript 모듈들 -->
-  <!-- Supabase 클라이언트 -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  
-  <!-- 모듈 로드 순서: 의존성에 따라 순서대로 로드 -->
-  <!-- 유틸리티 모듈들 (의존성 순서: CommonUtils → DOMUtils → EventUtils) -->
-  <script src="assets/js/utils/common-utils.js"></script>
-  <script src="assets/js/utils/dom-utils.js"></script>
-  <script src="assets/js/utils/event-utils.js"></script>
-  <!-- 모듈 로더 (utils 모듈들 로드 후 실행) -->
-  <script src="assets/js/module-loader.js"></script>
-  
-  <!-- 통합 디바운스 관리자 -->
-  <script src="assets/js/utils/debounce-manager.js"></script>
-  
-  <!-- 로그 레벨 관리 시스템 -->
-  <script src="assets/js/utils/logger.js"></script>
-  
-  <!-- 성능 모니터링 시스템 -->
-  <script src="assets/js/utils/performance-monitor.js"></script>
-  
-  <!-- 게임 스크립트들 -->
-  <script src="assets/js/layout-manager.js"></script>
-  <script src="assets/js/game-state.js"></script>
-  <script src="assets/js/orientation-controller.js"></script>
-  <script src="assets/js/heart-system.js"></script>
-  <script src="assets/js/health-bar-system.js"></script>
-  
-  <!-- Figma 통합 시스템 -->
-  <script src="assets/js/figma-integration.js"></script>
-  <script src="assets/js/coordinate-utils.js"></script>
-  <script src="assets/js/api-client.js"></script>
-  <script src="assets/js/game-logic.js"></script>
-  <script src="assets/js/click-handler.js"></script>
-  <script src="assets/js/answer-display.js"></script>
-  
-  <!-- 메인 게임 초기화 -->
+            <!-- 핵심 JavaScript 모듈들 -->
+            <!-- Supabase 클라이언트 -->
+            <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+            
+            <!-- 기본 유틸리티 -->
+            <script src="assets/js/utils/common-utils.js"></script>
+            
+            <!-- 핵심 게임 스크립트들 -->
+            <script src="assets/js/layout-manager.js"></script>
+            <script src="assets/js/game-state.js"></script>
+            <script src="assets/js/orientation-controller.js"></script>
+            <script src="assets/js/api-client.js"></script>
+            <script src="assets/js/game-logic.js"></script>
+            
   <script>
     console.log('🎮 게임 시작!');
     
