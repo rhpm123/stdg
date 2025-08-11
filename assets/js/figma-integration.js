@@ -485,7 +485,7 @@ class FigmaGameIntegration {
     
     this.syncInterval = setInterval(() => {
       this.syncAllElements();
-        }, 5000); // 5초마다 동기화 (무한 로그 방지)
+    }, 5000); // 5초마다 동기화 (무한 로그 방지)
   }
   
   /**
